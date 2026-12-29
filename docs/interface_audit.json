@@ -1,0 +1,126 @@
+{
+  "coordinate_convention": {
+    "description": "Unified right-handed keyboard coordinate system viewed from the top (switch side), centered on the 15u x 5u (285.75 x 95.25 mm) MX keywell.",
+    "axes": "+X right (Backspace/Enter), -X left (Esc/Tab), +Y rear/top (number row/USB), -Y front/bottom (spacebar), +Z up (toward keycaps)",
+    "waffling60_transform": "X_kb = -(X_alt + 142.500), Y_kb = Y_alt - 47.315, Z_rel_pcb_bot = -Z_alt (rigid 180 deg rotation about Y; PCB bottom face Z=0, PCB switch/top face Z=+1.5914)",
+    "dalco_transform": "X_kb = X_raw - 147.9692, Y_kb = Y_raw - 52.7610, Z unchanged"
+  },
+  "waffling60_mxhs": {
+    "substrate_thickness_mm": 1.5914,
+    "nominal_thickness_mm": 1.6,
+    "outline_bbox_kb_mm": {
+      "x": [-142.373, 142.361],
+      "main_body_x": [-142.35, 142.35],
+      "y": [-47.1, 47.1],
+      "center_kb_mm": [0.0, 0.0]
+    },
+    "corner_radii_mm": 2.0,
+    "components_kb_mm": {
+      "CON301_usb_c": {
+        "x_range": [-128.775, -119.835],
+        "y_range": [40.76, 48.66],
+        "center": [-124.305, 44.71],
+        "size_xyz_mm": [8.94, 7.9, 4.21],
+        "z_rel_pcb_bot_mm": [-3.21, 1.0],
+        "max_protrusion_below_pcb_bot_mm": 3.21,
+        "overhang_past_pcb_rear_edge_mm": 1.56
+      },
+      "CON302_jst_sh": {
+        "part": "SM04B-SRSS-TB",
+        "x_range": [-97.0838, -92.1338],
+        "y_range": [26.9411, 32.9411],
+        "center": [-94.6088, 29.9411],
+        "size_xyz_mm": [4.95, 6.0, 2.96],
+        "z_rel_pcb_bot_mm": [-2.955, 0.005],
+        "max_protrusion_below_pcb_bot_mm": 2.955,
+        "mating_opening_direction_kb": "+X"
+      },
+      "U301_mcu": {
+        "x_range": [-94.5177, -84.6182],
+        "y_range": [6.3853, 16.2848],
+        "center": [-89.5679, 11.3351],
+        "size_xyz_mm": [9.8995, 9.8995, 0.5],
+        "max_protrusion_below_pcb_bot_mm": 0.5
+      },
+      "kailh_socket_mx": {
+        "count": 66,
+        "max_protrusion_below_pcb_bot_mm": 1.8086
+      }
+    }
+  },
+  "waffling60_db": {
+    "substrate_thickness_mm": 1.5914,
+    "outline_bbox_kb_mm": {
+      "x": [-142.35, 142.35],
+      "y": [-47.111, 47.1]
+    },
+    "components_kb_mm": {
+      "CON304_jst_sh": {
+        "part": "SM04B-SRSS-TB",
+        "x_range": [-97.0838, -92.1338],
+        "y_range": [26.9411, 32.9411],
+        "center": [-94.6088, 29.9411],
+        "size_xyz_mm": [4.95, 6.0, 2.96],
+        "z_rel_pcb_bot_mm": [-2.955, 0.005],
+        "max_protrusion_below_pcb_bot_mm": 2.955,
+        "mating_opening_direction_kb": "+X"
+      },
+      "U301_mcu": {
+        "center": [-90.53, 10.364],
+        "max_protrusion_below_pcb_bot_mm": 0.5
+      }
+    },
+    "max_bottom_protrusion_mm": 2.955
+  },
+  "udb_c3": {
+    "source_file": "ref/udb_c3.step",
+    "pcb_dimensions_mm": {"length_x": 18.0, "width_y": 16.5, "thickness_z": 1.6, "corner_radius_mm": 2.0},
+    "m2_mounting_holes": {
+      "centers_rel_pcb_center_mm": [[-7.0, -6.25], [-7.0, 6.25], [7.0, -6.25], [7.0, 6.25]],
+      "pitch_x_mm": 14.0,
+      "pitch_y_mm": 12.5,
+      "hole_diameter_mm": 2.2
+    },
+    "usb_c_receptacle": {
+      "part": "HRO__TYPE-C-31-M-12",
+      "width_x_mm": 8.94,
+      "depth_y_mm": 7.9,
+      "shell_height_z_mm": 3.21,
+      "x_center_rel_m2_pattern_mm": -0.002,
+      "y_range_rel_pcb_center_mm": [0.35, 8.25],
+      "shell_z_center_rel_pcb_bot_mm_step": 3.255,
+      "shell_z_center_rel_pcb_bot_mm_flush": 3.205
+    },
+    "jst_sh_4pin_header": {
+      "width_x_mm": 6.0,
+      "depth_y_mm": 4.95,
+      "height_z_mm": 2.9,
+      "y_range_rel_pcb_center_mm": [-7.8, -2.85],
+      "z_rel_pcb_bot_mm_step": [1.65, 4.55],
+      "opening_direction": "-Y"
+    },
+    "component_z_extents_rel_pcb_bot_mm": {"z_min": 0.0, "z_max_step": 4.86}
+  },
+  "dalco_plate": {
+    "thickness_mm": 1.5,
+    "main_body_mm": [285.75, 95.25],
+    "mx_switch_cutout": {"width_mm": 14.0, "height_mm": 14.0, "corner_radius_mm": 0.5},
+    "stabilizer_cutouts": {
+      "housing_size_mm": [6.75, 14.0],
+      "2u_backspace_center_kb_mm": [123.825, 37.6],
+      "2u_lshift_centers_kb_mm": [[-133.3818, -20.0501], [-109.5058, -20.05]],
+      "2u_enter_centers_kb_mm": [[109.5057, -1.0001], [133.3817, -1.0]],
+      "7u_spacebar_centers_kb_mm": [[-57.15, -37.1001], [57.15, -37.1001]]
+    },
+    "recommended_tabs": {
+      "count": 5,
+      "rear_x_mm": [-104.775, 0.0, 104.775],
+      "front_x_mm": [-104.775, 104.775]
+    }
+  },
+  "warnings": [
+    "ref/waffling60/pcb_holes.json has corrupted coordinates (Y divided by 10). Never use it for CAD.",
+    "CON301 on waffling60-MXHS-ANSI overhangs +1.560 mm past PCB rear edge to Y_kb=+48.660.",
+    "CON302/CON304 opens +X toward keyboard center; udb_c3 JST opens -Y toward front."
+  ]
+}

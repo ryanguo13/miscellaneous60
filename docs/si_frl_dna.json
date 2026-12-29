@@ -1,0 +1,229 @@
+{
+  "coordinate_frame": {
+    "source_files": {
+      "top": "ref/SpaceInvadersFRL/case/SI FRL - Top (WKL).step (1 solid, 395 faces)",
+      "bottom": "ref/SpaceInvadersFRL/case/SI FRL - Bottom.step (1 solid, 220 faces)"
+    },
+    "si_bounds": {
+      "X_min": -5.525,
+      "X_max": 363.1375,
+      "width_X": 368.6625,
+      "X_center": 178.80625,
+      "Y_min_front": 9.764735,
+      "Y_max_rear": 142.014735,
+      "depth_Y": 132.25,
+      "Y_center": 75.889735,
+      "Z_seam": -1.5,
+      "Z_top_max": 9.0,
+      "Z_bot_min": -22.04144,
+      "Z_bot_pin_tip": -0.5
+    },
+    "normalization": {
+      "dX_left": "X_si - (-5.525)",
+      "dX_right": "363.1375 - X_si",
+      "dX_center": "X_si - 178.80625",
+      "dY_front": "Y_si - 9.764735",
+      "dY_rear": "142.014735 - Y_si",
+      "Z_rel_seam": "Z_si - (-1.5)"
+    },
+    "tilted_bottom_frame_7p5deg": {
+      "origin_si": [178.80625, 122.64717, -22.04144],
+      "description": "Origin at rear bevel/bottom-plane intersection at case centerline X_center.",
+      "u_axis_right": [1.0, 0.0, 0.0],
+      "v_axis_rearward_along_plane": [0.0, 0.991445, -0.130526],
+      "w_axis_inward_normal": [0.0, 0.130526, 0.991445],
+      "plane_equation_si": "0*X - 0.130526*Y - 0.991445*Z = 5.844203 (outward normal)"
+    }
+  },
+  "top_exterior": {
+    "height_above_seam": 10.5,
+    "Z_si_range": [-1.5, 9.0],
+    "Z_rel_seam_range": [0.0, 10.5],
+    "outer_corner_radii": {
+      "front_left_right": {
+        "radius": 10.0,
+        "center_L_si": [4.475, 19.764735],
+        "center_R_si": [353.1375, 19.764735],
+        "center_norm": {"dX_edge": 10.0, "dY_front": 10.0}
+      },
+      "rear_left_right": {
+        "radius": 1.0,
+        "center_L_si": [-4.525, 141.014735],
+        "center_R_si": [362.1375, 141.014735],
+        "center_norm": {"dX_edge": 1.0, "dY_rear": 1.0}
+      }
+    },
+    "top_chamfer_front_left_right": {
+      "size_xy": 5.0,
+      "size_z": 5.0,
+      "angle_deg": 45.0,
+      "Z_si_range": [4.0, 9.0],
+      "Z_rel_seam_range": [5.5, 10.5],
+      "front_corner_cones": "semi_angle=45.0°, refR=7.5 (transitions from R10 at Z_rel=5.5 to R5 at Z_rel=10.5)",
+      "vertical_wall_height_below_chamfer": {
+        "from_seam_chamfer_top_Z_rel": 0.4,
+        "to_5mm_chamfer_bottom_Z_rel": 5.5,
+        "flat_vertical_span": 5.1
+      }
+    },
+    "top_rear_chamfer": {
+      "size_y": 0.4,
+      "size_z": 0.4,
+      "angle_deg": 45.0,
+      "Z_si_range": [8.6, 9.0],
+      "Z_rel_seam_range": [10.1, 10.5],
+      "dX_left_range": [4.6, 364.0625]
+    },
+    "rear_corner_chamfer_transition_R1": {
+      "cad_order": "1) 5.0x45 deg chamfer applied to front/left/right top edges extending all the way to the rear wall (Y_max), 2) 0.4x45 deg chamfer applied to rear top edge.",
+      "left_rear_chamfer_vertices_norm": [
+        {"dX_left": 0.0, "dY_rear": 1.0, "Z_rel_seam": 5.5},
+        {"dX_left": 1.0, "dY_rear": 0.0, "Z_rel_seam": 6.5},
+        {"dX_left": 4.6, "dY_rear": 0.0, "Z_rel_seam": 10.1},
+        {"dX_left": 5.0, "dY_rear": 0.4, "Z_rel_seam": 10.5}
+      ],
+      "R1_cylinder_intersection_curve": "Exact ELLIPSE on R1.0 cylinder from (dX_left=0.0, dY_rear=1.0, Z_rel=5.5) to (dX_left=1.0, dY_rear=0.0, Z_rel=6.5). No corner cone on rear R1 corners."
+    },
+    "bottom_seam_chamfer": {
+      "size": 0.4,
+      "angle_deg": 45.0,
+      "Z_rel_seam_range": [0.0, 0.4],
+      "scope": "Continuous around entire outer perimeter including R10 front and R1 rear corners."
+    },
+    "keywell_opening": {
+      "outer_bounds_norm": {"dX_left": 10.0, "dX_right": 10.0, "dY_front": 12.0, "dY_rear": 24.0},
+      "inner_corner_radius": 1.1,
+      "top_inner_chamfer": {"size": 0.4, "angle_deg": 45.0},
+      "ceiling_Z_rel_seam": 3.5,
+      "top_lip_thickness_Z": 7.0,
+      "blocker_width": 18.05,
+      "blocker_depth": 19.05,
+      "blocker_corner_radius": 1.1
+    }
+  },
+  "bottom_exterior": {
+    "design_insight": "Every exterior under-bevel (front bevel, rear bevel, and front-side chamfer) is an exact 45 deg chamfer measured relative to the 7.5 deg tilted bottom plane (interior angle 135 deg). The side wings have a flat horizontal shelf at Z_rel_seam = -8.68018.",
+    "yz_profile_intersections_norm": {
+      "front_seam_edge": {"dY_front": 0.0, "Z_rel_seam": 0.0},
+      "front_wall_to_52p5_bevel": {"dY_front": 0.0, "Z_rel_seam": -2.19553},
+      "front_bevel_to_7p5_bottom": {"dY_front": 2.97433, "Z_rel_seam": -6.07176},
+      "bottom_7p5_to_37p5_rear_bevel": {"dY_front": 112.88244, "dY_rear": 19.36756, "Z_rel_seam": -20.54144},
+      "rear_bevel_to_rear_wall": {"dY_rear": 0.0, "Z_rel_seam": -5.68018},
+      "rear_seam_edge": {"dY_rear": 0.0, "Z_rel_seam": 0.0}
+    },
+    "bevel_chamfer_sizes_normal_to_7p5_plane": {
+      "front_52p5_bevel": {"leg_45_normal_to_7p5": 3.45484, "chord_length": 4.88588},
+      "rear_37p5_bevel": {"leg_45_normal_to_7p5": 17.26209, "chord_length": 24.41228},
+      "front_side_bevel": {"leg_45_normal_to_7p5": 3.0, "X_width": 3.0, "chord_length": 4.24264}
+    },
+    "outer_vertical_wall_heights": {
+      "top_seam_chamfer": {"size": 0.4, "angle_deg": 45.0},
+      "front_total_from_seam": 2.19553,
+      "side_along_wing": 5.68018,
+      "rear_total_from_seam": 5.68018
+    },
+    "total_assembled_case_heights": {
+      "front_outer_wall_dYF_0": {"total": 12.6955, "top": 10.5, "bottom": 2.1955},
+      "front_bevel_bottom_dYF_2p9743": {"total": 16.5718, "top": 10.5, "bottom": 6.0718},
+      "lowest_ridge_rear_bevel_dYR_19p3676": {"total": 31.0414, "top": 10.5, "bottom": 20.5414},
+      "rear_outer_wall_dYR_0": {"total": 16.1802, "top": 10.5, "bottom": 5.6802}
+    }
+  },
+  "side_wings": {
+    "outer_45_bevel_X_width": 3.0,
+    "outer_45_bevel_Z_drop": 3.0,
+    "outer_45_bevel_start_Z_rel_seam": -5.68018,
+    "flat_shelf_dX_edge_range": [3.0, 20.0],
+    "flat_shelf_width_X": 17.0,
+    "flat_shelf_Z_rel_seam": -8.68018,
+    "inner_45_bevel_start_dX_edge": 20.0,
+    "inner_45_bevel_angle_deg": 45.0,
+    "planform_taper_slope_dX_per_dY": 0.131652,
+    "front_start_shelf_dY_front": 22.78726,
+    "rear_end_shelf_dY_rear": 3.90968
+  },
+  "usb_bay": {
+    "orientation": "Cut parallel to 7.5 deg tilted bottom plane",
+    "bottom_width_at_w_0": 36.23392,
+    "top_cheek_to_fillet_chord_width": 12.41354,
+    "upper_corner_fillet_radius": 4.33,
+    "roof_height_w_above_7p5_plane": 13.1784,
+    "roof_flat_width_X_nominal": 6.29,
+    "bay_back_wall_v_from_rear_bevel_ridge": -4.2799,
+    "usb_c_port_opening": {
+      "overall_width_X": 9.95,
+      "overall_height_w": 4.16,
+      "corner_fillet_radius": 1.83,
+      "center_w_above_7p5_plane": 8.5984,
+      "wall_thickness_at_usb_c_along_v": 1.0494
+    }
+  },
+  "alignment_pins": {
+    "count": 6,
+    "pin_bottom": {"length": 8.0, "width": 2.0, "end_radius": 1.0, "height_above_seam": 1.0},
+    "slot_top": {"length": 8.3, "width": 2.3, "end_radius": 1.15, "depth_above_seam": 1.2},
+    "radial_clearance": 0.15,
+    "vertical_clearance": 0.2,
+    "offsets": {
+      "left_right_dX_edge": 4.0125,
+      "front_dY_front": 5.0125,
+      "rear_dY_rear": 17.0125
+    }
+  },
+  "m3_screws": {
+    "count": 8,
+    "thread_spec": "M3x0.5",
+    "top_tap_drill_dia": 2.529,
+    "top_cyl_depth": 8.0,
+    "bot_thru_dia": 3.3,
+    "bot_thru_len": 3.0,
+    "bot_cb_dia": 6.0,
+    "offsets": {
+      "corner_FL_FR_dX_edge": 6.8051,
+      "corner_FL_FR_dY_front": 8.1026,
+      "mid_FM1_FM2_dY_front": 6.525,
+      "rear_all_dY_rear": 8.1026,
+      "rear_RL_RR_dX_edge": 6.8051
+    }
+  },
+  "plate_tabs": {
+    "count_si": 9,
+    "thread_spec": "M2.5x0.45",
+    "tap_drill_dia": 2.0755,
+    "tap_depth": 5.0,
+    "offset_from_keywell_wall": 3.225,
+    "pocket_clear_width": 7.0,
+    "pocket_total_width": 9.0,
+    "pocket_depth_from_keywell": 6.325,
+    "pocket_depth_into_cavity_wall": 4.35,
+    "mouth_fillet_r": 1.0,
+    "back_corner_fillet_r": 3.0
+  },
+  "rubber_feet": {
+    "count": 4,
+    "diameter": 8.5,
+    "depth_normal_to_7p5_plane": 0.6,
+    "dist_from_adjacent_bevel_edge_in_7p5_plane": 8.0,
+    "front_dX_edge": 17.0,
+    "rear_rim_clearance_to_inner_wing_bevel": 3.75
+  },
+  "internal_cavity": {
+    "seam_v_groove": {"top_chamfer": 0.4, "bottom_chamfer": 0.4, "total_height": 0.8},
+    "wall_thicknesses_si": {
+      "left": 8.025,
+      "right": 8.025,
+      "front": 10.025,
+      "rear_upper": 22.025,
+      "keywell_ledge_inset": 1.975
+    },
+    "corner_radius_top_cavity": 3.0,
+    "corner_radius_bottom_front": 5.0,
+    "corner_radius_bottom_rear": 3.0,
+    "front_floor_steps_si": [
+      {"dY_front_range": [10.025, 12.525], "Z_rel_seam": -5.5},
+      {"dY_front_range": [12.525, 15.025], "Z_rel_seam": -6.0},
+      {"dY_front_range": [15.025, 17.525], "Z_rel_seam": -6.5},
+      {"dY_front_range": [17.525, 109.072], "Z_rel_seam": -7.0}
+    ]
+  }
+}
