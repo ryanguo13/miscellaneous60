@@ -1,0 +1,10 @@
+{
+    "autodeskProduct": "Fusion",
+    "type": "script",
+    "author": "Miscellaneous60 Engineering",
+    "description": {
+        "": "Automated studio pipeline for Miscellaneous60: imports CNC or JLC 3DP STEP assemblies, applies realistic appearances and physical materials, runs native interference analysis, exports physical properties JSON report, saves an archive .f3d scene, and renders 5 studio PNG viewpoints."
+    },
+    "supportedOS": "windows|mac",
+    "editEnabled": true
+}
