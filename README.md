@@ -146,6 +146,31 @@ uv run --python 3.12 --with cadquery --with matplotlib --with numpy python scrip
 
 ---
 
+## JLC 3D Printing Prototype Variant (Heat-Set Inserts / 热熔螺母代装)
+
+A dedicated parallel 3D-printable variant is provided under `export/3dp_jlc/` without altering any CNC files:
+
+- **Unified Top Case Inserts (`13× JLC M3×4×3`)**: Single factory-installed SKU (`Ø3.60 × 5.00 mm` blind holes; `8×` case mounts + `5×` plate tabs). All radial walls verified `≥ 3.05 mm` (`FM1/FM2` shifted to `Y = -53.475`, rear tabs shifted to `Y = +53.000`), top wall `≥ 2.70 mm`.
+- **Bottom Case UDB C3 Inserts (`4× M2×3.2×3.0`)**: `Ø3.00 × 3.80 mm` blind holes on solid raised mounting strips (`w = 5.50`) with a central solder relief trench (`w = 5.00`, zero fragile `Ø4.0` bosses), leaving `1.70 mm` solid floor.
+- **M3 Button-Head Relief**: `5× Ø7.50 × 0.80 mm` circular relief pockets on the Bottom rim clearing `ISO 7380` M3 plate-screw heads by `0.65 mm`.
+- **MJF/SLS PA12 Tolerances**: Alignment slots widened to `8.60 × 2.60 × 1.40 mm`, M3 thru/CB widened to `Ø3.50 / Ø6.40 mm`, rear USB-C cutout widened to `10.40 × 4.65 mm` (`R2.05`).
+- **Verification**: **42 / 42 PASS** ([verification_3dp_report.md](docs/verification_3dp_report.md)) — all `.stl`/`.3mf` meshes verified watertight (`ΔV ≤ 0.0003%`), `0.000000 mm³` interference including virtual M3 BHCS heads.
+- **Estimated Weight (shells + 17 brass inserts + 1.5 mm Al plate)**: MJF PA12 **`538.31 g`** | SLA 9000R **`618.18 g`** | CNC Al 6061 **`1,331.44 g`**.
+- **Order Guide & Attachment**: [docs/jlc_3dp_guide.md](docs/jlc_3dp_guide.md) | [docs/drawings/misc60_jlc_3dp_insert_callout.pdf](docs/drawings/misc60_jlc_3dp_insert_callout.pdf)
+
+| JLC3DP Heat-Set Insert Callout Map (17 Inserts) | MJF PA12 + Knurled Brass Inserts Exploded Render |
+| :---: | :---: |
+| ![JLC3DP Insert Callout Map](renders/07_jlc_3dp_inserts_map.png) | ![MJF PA12 Exploded Render](renders/08_jlc_3dp_pa12_iso.png) |
+
+---
+
+## Autodesk Fusion 360 Studio Script & MCP Setup
+
+- **Automation script**: [scripts/fusion360_studio_pipeline.py](scripts/fusion360_studio_pipeline.py) (+ `.manifest`) — imports either the CNC or JLC 3DP STEP assembly into Fusion 360, assigns physical materials & appearances, runs native `design.analyzeInterference()`, writes `docs/fusion360_report.json` (mass/volume/CoM/interference), captures 5 `1600×1000` viewport renders into `renders/fusion360/`, and saves a ready-to-render `.f3d` file.
+- **Workflow & MCP Guide**: [docs/fusion360_workflow.md](docs/fusion360_workflow.md) — covers `Shift+S` script execution, local/cloud raytracing, 2D drawings, 3-axis CNC CAM setup, JLC3DP checks, and `~/.gemini/config/mcp_config.json` setup for live Fusion MCP integration.
+
+---
+
 ## Attribution & Licenses
 
 This project builds on the following open-hardware keyboard designs — please respect each upstream project's license when redistributing or manufacturing derivatives:
