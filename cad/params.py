@@ -252,10 +252,10 @@ ALIGNMENT_PINS = [
     # (id, x, y, orientation)
     ("left",    CASE_X_MIN + 4.500,  0.000,               "Y"),  # Centered on keywell Y=0
     ("right",   CASE_X_MAX - 4.500,  0.000,               "Y"),
-    ("front_L", -105.000,            CASE_Y_MIN + 5.750,  "X"),  # Between FL & FM1, clear of cavity
-    ("front_R", +105.000,            CASE_Y_MIN + 5.750,  "X"),
-    ("rear_L",  -105.000,            CASE_Y_MAX - 16.500, "X"),  # Between RL & RM1, 6.1 mm past cavity
-    ("rear_R",  +105.000,            CASE_Y_MAX - 16.500, "X"),
+    ("front_L", -76.500,             CASE_Y_MIN + 5.750,  "X"),  # Between FM1 (±55) & FL tab pocket (±98.275)
+    ("front_R", +76.500,             CASE_Y_MIN + 5.750,  "X"),
+    ("rear_L",  -76.500,             CASE_Y_MAX - 16.500, "X"),  # Between RM1 (±55) & RL tab pocket (±98.275)
+    ("rear_R",  +76.500,             CASE_Y_MAX - 16.500, "X"),
 ]
 
 # 8x M3x0.5 Case Screws (4 front + 4 rear, uniform M3x8 cap head BOM)
@@ -378,6 +378,22 @@ def verify_params() -> None:
     # Rear tab RL clears CON301 USB-C and CON302 JST-SH
     rl_tab_x_min = -BLOCKER_X_CENTER - PLATE_TAB_W / 2.0
     assert rl_tab_x_min - WAFFLING_CON301_USB_BOUNDS[1] >= 5.0, "RL tab too close to CON301"
+
+    # Alignment pin slots clear plate tab relief pockets and M3 counterbores
+    for pid, px, py, orient in ALIGNMENT_PINS:
+        hx = (SLOT_LEN if orient == "X" else SLOT_W) / 2.0
+        hy = (SLOT_W if orient == "X" else SLOT_LEN) / 2.0
+        for tid, tx, ty, side in PLATE_TABS:
+            thx = (PLATE_TAB_W + 2.0 * PLATE_TAB_POCKET_CLEARANCE) / 2.0
+            ty_min = (CAVITY_Y_MAX if side == "REAR" else ty - 3.0 - PLATE_TAB_POCKET_CLEARANCE)
+            ty_max = (ty + 3.0 + PLATE_TAB_POCKET_CLEARANCE if side == "REAR" else CAVITY_Y_MIN)
+            overlap_x = (px + hx > tx - thx - 2.0) and (px - hx < tx + thx + 2.0)
+            overlap_y = (py + hy > ty_min - 2.0) and (py - hy < ty_max + 2.0)
+            assert not (overlap_x and overlap_y), f"Pin {pid} too close to tab pocket {tid}"
+        for sid, sx, sy in M3_SCREWS:
+            dx = max(0.0, abs(px - sx) - hx)
+            dy = max(0.0, abs(py - sy) - hy)
+            assert math.hypot(dx, dy) >= M3_CB_DIA / 2.0 + 2.0, f"Pin {pid} too close to M3 {sid}"
 
     # Front cavity floor step minimum wall thickness >= 2.0 mm
     for y_step_max, z_floor in BOT_FLOOR_STEPS:
