@@ -1,0 +1,451 @@
+{
+  "results": [
+    {
+      "category": "Validity",
+      "name": "top_case BRep valid & solid count",
+      "measured": "valid=True, solids=1, vol=132621.0 mm^3",
+      "requirement": "valid=True, solids=1",
+      "passed": true
+    },
+    {
+      "category": "Validity",
+      "name": "bottom_case BRep valid & solid count",
+      "measured": "valid=True, solids=1, vol=337978.4 mm^3",
+      "requirement": "valid=True, solids=1",
+      "passed": true
+    },
+    {
+      "category": "Validity",
+      "name": "plate BRep valid & solid count",
+      "measured": "valid=True, solids=1, vol=22524.9 mm^3",
+      "requirement": "valid=True, solids=1",
+      "passed": true
+    },
+    {
+      "category": "Validity",
+      "name": "udb_c3_mounted BRep valid & solid count",
+      "measured": "valid=True, solids=9, vol=604.1 mm^3",
+      "requirement": "valid=True, solids=9",
+      "passed": true
+    },
+    {
+      "category": "Validity",
+      "name": "waffling60_envelope BRep valid & solid count",
+      "measured": "valid=True, solids=5, vol=83649.4 mm^3",
+      "requirement": "valid=True, solids=5",
+      "passed": true
+    },
+    {
+      "category": "Envelope",
+      "name": "Assembled outer W x D",
+      "measured": "306.750 x 132.250 mm",
+      "requirement": "306.750 x 132.250 mm (\u00b10.02)",
+      "passed": true
+    },
+    {
+      "category": "Interference",
+      "name": "top_case vs bottom_case",
+      "measured": "0.000000 mm^3",
+      "requirement": "< 1e-04 mm^3",
+      "passed": true
+    },
+    {
+      "category": "Interference",
+      "name": "plate vs top_case",
+      "measured": "0.000000 mm^3",
+      "requirement": "< 1e-04 mm^3",
+      "passed": true
+    },
+    {
+      "category": "Interference",
+      "name": "plate vs bottom_case",
+      "measured": "0.000000 mm^3",
+      "requirement": "< 1e-04 mm^3",
+      "passed": true
+    },
+    {
+      "category": "Interference",
+      "name": "udb_c3 vs bottom_case",
+      "measured": "0.000000 mm^3",
+      "requirement": "< 1e-04 mm^3",
+      "passed": true
+    },
+    {
+      "category": "Interference",
+      "name": "udb_c3 vs top_case",
+      "measured": "0.000000 mm^3",
+      "requirement": "< 1e-04 mm^3",
+      "passed": true
+    },
+    {
+      "category": "Interference",
+      "name": "waffling60_envelope vs bottom_case",
+      "measured": "0.000000 mm^3",
+      "requirement": "< 1e-04 mm^3",
+      "passed": true
+    },
+    {
+      "category": "Interference",
+      "name": "waffling60_envelope vs top_case",
+      "measured": "0.000000 mm^3",
+      "requirement": "< 1e-04 mm^3",
+      "passed": true
+    },
+    {
+      "category": "Interference",
+      "name": "waffling60_envelope vs plate",
+      "measured": "0.000000 mm^3",
+      "requirement": "< 1e-04 mm^3",
+      "passed": true
+    },
+    {
+      "category": "Interference",
+      "name": "udb_c3 vs waffling60_envelope",
+      "measured": "0.000000 mm^3",
+      "requirement": "< 1e-04 mm^3",
+      "passed": true
+    },
+    {
+      "category": "Interference",
+      "name": "component con301_usb vs case/udb",
+      "measured": "bot=0.000000, top=0.000000, udb=0.000000 mm^3",
+      "requirement": "< 1e-04 mm^3",
+      "passed": true
+    },
+    {
+      "category": "Interference",
+      "name": "component con302_jst vs case/udb",
+      "measured": "bot=0.000000, top=0.000000, udb=0.000000 mm^3",
+      "requirement": "< 1e-04 mm^3",
+      "passed": true
+    },
+    {
+      "category": "Interference",
+      "name": "component kailh_sockets vs case/udb",
+      "measured": "bot=0.000000, top=0.000000, udb=0.000000 mm^3",
+      "requirement": "< 1e-04 mm^3",
+      "passed": true
+    },
+    {
+      "category": "Interference",
+      "name": "component u301_mcu vs case/udb",
+      "measured": "bot=0.000000, top=0.000000, udb=0.000000 mm^3",
+      "requirement": "< 1e-04 mm^3",
+      "passed": true
+    },
+    {
+      "category": "Concentricity",
+      "name": "8x M3 tap (top) vs thru (bot)",
+      "measured": "n=(8,8), max_err=0.00000 mm",
+      "requirement": "n=(8,8), < 0.02 mm",
+      "passed": true
+    },
+    {
+      "category": "Concentricity",
+      "name": "8x M3 tap (top) vs counterbore (bot)",
+      "measured": "n=(8,8), max_err=0.00000 mm",
+      "requirement": "n=(8,8), < 0.02 mm",
+      "passed": true
+    },
+    {
+      "category": "Concentricity",
+      "name": "5x M2.5 plate holes vs top taps",
+      "measured": "n=(5,5), max_err=0.00000 mm",
+      "requirement": "n=(5,5), < 0.02 mm",
+      "passed": true
+    },
+    {
+      "category": "Concentricity",
+      "name": "4x M2 UDB C3 holes vs bot taps",
+      "measured": "n=(4,4), max_err=0.00000 mm",
+      "requirement": "n=(4,4), < 0.02 mm",
+      "passed": true
+    },
+    {
+      "category": "Concentricity",
+      "name": "6x alignment pin vs slot centers",
+      "measured": "max_err=0.00000 mm, rad_clr=0.150 mm, vert_clr=0.200 mm",
+      "requirement": "ctr < 0.01, rad >= 0.14, vert >= 0.19 mm",
+      "passed": true
+    },
+    {
+      "category": "Clearance",
+      "name": "Bezel lip (Z_TOP - Z_PLATE_TOP)",
+      "measured": "7.700 mm",
+      "requirement": ">= 7.50 mm",
+      "passed": true
+    },
+    {
+      "category": "Clearance",
+      "name": "MX plate-top to PCB-top",
+      "measured": "5.0000 mm",
+      "requirement": "5.000 \u00b1 0.010 mm",
+      "passed": true
+    },
+    {
+      "category": "Clearance",
+      "name": "Kailh socket bottom -> main floor",
+      "measured": "2.600 mm (step2=1.600, step1_z=-9.000)",
+      "requirement": ">= 2.00 mm (main)",
+      "passed": true
+    },
+    {
+      "category": "Clearance",
+      "name": "CON302/304 JST-SH -> floor",
+      "measured": "1.454 mm",
+      "requirement": ">= 1.00 mm",
+      "passed": true
+    },
+    {
+      "category": "Clearance",
+      "name": "CON301 onboard USB-C -> rear wall",
+      "measured": "bot=0.840 mm, top=0.840 mm",
+      "requirement": ">= 0.50 mm",
+      "passed": true
+    },
+    {
+      "category": "Clearance",
+      "name": "UDB C3 USB-C shell vs obround slot",
+      "measured": "offset=0.00000 mm, clr_u=0.530, clr_w=0.520, slot=10.00x4.25",
+      "requirement": "offset < 0.10 mm, clr >= 0.30 mm",
+      "passed": true
+    },
+    {
+      "category": "Clearance",
+      "name": "USB-C plug pocket opening",
+      "measured": "18.85 x 12.76 mm (up=4.00, down=8.76)",
+      "requirement": ">= 12.0 x 6.5 mm",
+      "passed": true
+    },
+    {
+      "category": "Clearance",
+      "name": "USB-C outward cable path",
+      "measured": "hits=0 (clear > 30 mm)",
+      "requirement": "0 hits",
+      "passed": true
+    },
+    {
+      "category": "Clearance",
+      "name": "JST-SH cable path (CON302 -> UDB C3)",
+      "measured": "len=97.1 mm, hits=(0,0), gap=2.60, plug_clr=13.9 mm",
+      "requirement": "0 hits, gap >= 1.50, plug >= 10 mm",
+      "passed": true
+    },
+    {
+      "category": "Clearance",
+      "name": "M2.5 button head above Z_SEAM",
+      "measured": "head_z=-2.820 mm, clr=0.180 mm",
+      "requirement": "> 0.00 mm",
+      "passed": true
+    },
+    {
+      "category": "Wall/DFM",
+      "name": "Top M3 blind hole -> outer surface",
+      "measured": "5.200 mm",
+      "requirement": ">= 1.50 mm",
+      "passed": true
+    },
+    {
+      "category": "Wall/DFM",
+      "name": "Bottom M3 CB shoulder thickness",
+      "measured": "3.000 mm",
+      "requirement": ">= 2.00 mm",
+      "passed": true
+    },
+    {
+      "category": "Wall/DFM",
+      "name": "Bottom M3 CB -> outer edge",
+      "measured": "3.805 mm",
+      "requirement": ">= 2.50 mm",
+      "passed": true
+    },
+    {
+      "category": "Wall/DFM",
+      "name": "Top M2.5 blind hole -> Z_TOP",
+      "measured": "2.700 mm",
+      "requirement": ">= 2.00 mm",
+      "passed": true
+    },
+    {
+      "category": "Wall/DFM",
+      "name": "Bottom M2 blind hole -> w=0 plane",
+      "measured": "2.000 mm",
+      "requirement": ">= 1.40 mm",
+      "passed": true
+    },
+    {
+      "category": "Wall/DFM",
+      "name": "Front cavity floor step min wall",
+      "measured": "step1(-48.4)=2.95, step2(-42.8)=2.69, main(-37.8)=2.35 mm",
+      "requirement": ">= 2.00 mm",
+      "passed": true
+    },
+    {
+      "category": "Wall/DFM",
+      "name": "USB-C port wall thickness",
+      "measured": "1.500 mm",
+      "requirement": ">= 1.20 mm",
+      "passed": true
+    },
+    {
+      "category": "Wall/DFM",
+      "name": "Rubber foot pocket -> floor/cavity",
+      "measured": "4.104 mm",
+      "requirement": ">= 2.00 mm",
+      "passed": true
+    }
+  ],
+  "meta": {
+    "mass_estimates": {
+      "top_case": {
+        "volume_mm3": 132621.0,
+        "mass_al6061_g": 358.08,
+        "solids": 1
+      },
+      "bottom_case": {
+        "volume_mm3": 337978.36,
+        "mass_al6061_g": 912.54,
+        "solids": 1
+      },
+      "plate": {
+        "volume_mm3": 22524.88,
+        "mass_al6061_g": 60.82,
+        "solids": 1
+      },
+      "udb_c3_mounted": {
+        "volume_mm3": 604.11,
+        "mass_al6061_g": 1.63,
+        "solids": 9
+      },
+      "waffling60_envelope": {
+        "volume_mm3": 83649.45,
+        "mass_al6061_g": 225.85,
+        "solids": 5
+      }
+    },
+    "geometry": {
+      "top_bbox": {
+        "x": [
+          -153.375,
+          153.375
+        ],
+        "y": [
+          -60.125,
+          72.125
+        ],
+        "z": [
+          -3.0,
+          7.7
+        ]
+      },
+      "bot_bbox": {
+        "x": [
+          -153.375,
+          153.375
+        ],
+        "y": [
+          -60.125,
+          72.125
+        ],
+        "z": [
+          -25.27,
+          -2.0
+        ]
+      },
+      "plate_bbox": {
+        "x": [
+          -142.875,
+          142.875
+        ],
+        "y": [
+          -54.625,
+          55.5
+        ],
+        "z": [
+          -1.5,
+          0.0
+        ]
+      },
+      "alignment_pins": [
+        {
+          "id": "left",
+          "pin_ctr": [
+            -148.875,
+            0.0
+          ],
+          "slot_ctr": [
+            -148.875,
+            0.0
+          ],
+          "pin_h": 1.0,
+          "slot_d": 1.2
+        },
+        {
+          "id": "right",
+          "pin_ctr": [
+            148.875,
+            0.0
+          ],
+          "slot_ctr": [
+            148.875,
+            0.0
+          ],
+          "pin_h": 1.0,
+          "slot_d": 1.2
+        },
+        {
+          "id": "front_L",
+          "pin_ctr": [
+            -76.5,
+            -54.375
+          ],
+          "slot_ctr": [
+            -76.5,
+            -54.375
+          ],
+          "pin_h": 1.0,
+          "slot_d": 1.2
+        },
+        {
+          "id": "front_R",
+          "pin_ctr": [
+            76.5,
+            -54.375
+          ],
+          "slot_ctr": [
+            76.5,
+            -54.375
+          ],
+          "pin_h": 1.0,
+          "slot_d": 1.2
+        },
+        {
+          "id": "rear_L",
+          "pin_ctr": [
+            -76.5,
+            55.625
+          ],
+          "slot_ctr": [
+            -76.5,
+            55.625
+          ],
+          "pin_h": 1.0,
+          "slot_d": 1.2
+        },
+        {
+          "id": "rear_R",
+          "pin_ctr": [
+            76.5,
+            55.625
+          ],
+          "slot_ctr": [
+            76.5,
+            55.625
+          ],
+          "pin_h": 1.0,
+          "slot_d": 1.2
+        }
+      ]
+    }
+  }
+}
