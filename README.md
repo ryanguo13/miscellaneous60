@@ -164,10 +164,24 @@ A dedicated parallel 3D-printable variant is provided under `export/3dp_jlc/` wi
 
 ---
 
-## Autodesk Fusion 360 Studio Script & MCP Setup
+## Live Autodesk Fusion 360 Verification & Raytraced Studio Renders
 
-- **Automation script**: [scripts/fusion360_studio_pipeline.py](scripts/fusion360_studio_pipeline.py) (+ `.manifest`) — imports either the CNC or JLC 3DP STEP assembly into Fusion 360, assigns physical materials & appearances, runs native `design.analyzeInterference()`, writes `docs/fusion360_report.json` (mass/volume/CoM/interference), captures 5 `1600×1000` viewport renders into `renders/fusion360/`, and saves a ready-to-render `.f3d` file.
-- **Workflow & MCP Guide**: [docs/fusion360_workflow.md](docs/fusion360_workflow.md) — covers `Shift+S` script execution, local/cloud raytracing, 2D drawings, 3-axis CNC CAM setup, JLC3DP checks, and `~/.gemini/config/mcp_config.json` setup for live Fusion MCP integration.
+Both the CNC 6061-T6 (`17` solids) and JLC3DP heat-set insert (`34` solids, `17×` brass inserts) assemblies were verified live inside **Autodesk Fusion `2706.1.17`** (ASM kernel, Python `3.14.7`) via local MCP (`http://127.0.0.1:27182/mcp`):
+
+- **Cross-Kernel Agreement (ASM vs OCCT):** **`17/17`** & **`34/34`** valid solids, max **`|ΔV| ≤ 0.000998%`**, bbox delta **`0.0000 mm`**.
+- **Native Interference (`analyzeInterference`):** **`0.0000 mm³`** cross-part structural overlap on both variants (`17×` intentional press-in insert overlaps on 3DP; `6` CNC / `23` 3DP zero-volume flush contacts verified).
+- **CAM & Additive Readiness:** **`4`** native `adsk.cam` CNC Milling setups (`+Z`, flipped `-Z` cavities, indexed `7.5003°` USB-C bay); watertight high-refinement Fusion STLs (`ΔV ≤ 0.0033%`, matching Euler numbers); all 3 JLC3DP build envelopes pass (`≥ 23.25 mm` margin).
+- **Full Report:** [docs/fusion360_professional_test_report.md](docs/fusion360_professional_test_report.md)
+- **Editable `.f3d` Archives:** [misc60_cnc_studio.f3d](renders/fusion360/cnc/misc60_cnc_studio.f3d) (`2.05 MB`) | [misc60_3dp_studio.f3d](renders/fusion360/3dp/misc60_3dp_studio.f3d) (`2.17 MB`)
+- **Automation & Scripts:** [scripts/fusion360_studio_pipeline.py](scripts/fusion360_studio_pipeline.py) (in-app `Shift+S`) · [scripts/fusion_mcp_client.py](scripts/fusion_mcp_client.py) · [scripts/fusion_test_cnc.py](scripts/fusion_test_cnc.py) · [scripts/fusion_test_3dp.py](scripts/fusion_test_3dp.py) · [docs/fusion360_workflow.md](docs/fusion360_workflow.md)
+
+| CNC 6061-T6 Hero (Raytraced, `1681×800`) | CNC Rear USB-C Bay (Raytraced, `1681×800`) |
+| :---: | :---: |
+| ![CNC Hero Raytraced](renders/fusion360/cnc/01_hero_iso_raytraced.png) | ![CNC Rear USB-C Bay Raytraced](renders/fusion360/cnc/04_rear_usb_bay_raytraced.png) |
+
+| JLC3DP PA12 Hero (Raytraced, `1681×800`) | JLC3DP Brass Heat-Set Inserts Closeup |
+| :---: | :---: |
+| ![JLC3DP Hero Raytraced](renders/fusion360/3dp/01_hero_iso_raytraced.png) | ![JLC3DP Brass Heat-Set Inserts Closeup](renders/fusion360/3dp/06_inserts_closeup.png) |
 
 ---
 

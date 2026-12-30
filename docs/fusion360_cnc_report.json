@@ -1,0 +1,2109 @@
+{
+  "schema_version": "1.0.0",
+  "pipeline": "misc60_fusion360_cnc_test_suite",
+  "timestamp_utc": "2026-12-30T03:34:10.107629+00:00",
+  "fusion_version": "2706.1.17",
+  "step_path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\export\\misc60_assembly.step",
+  "document_safety": {
+    "pre_existing_docs": [
+      {
+        "index": 0,
+        "name": "Untitled",
+        "isModified": true,
+        "isSaved": false,
+        "dataFile": null
+      }
+    ],
+    "pre_existing_count": 1,
+    "imported_doc_closed": true,
+    "close_error": null,
+    "post_existing_docs": [
+      {
+        "index": 0,
+        "name": "Untitled",
+        "isModified": true,
+        "isSaved": false,
+        "dataFile": null
+      }
+    ],
+    "post_existing_count": 1,
+    "pre_existing_docs_intact": true,
+    "independent_post_ping_docs": [
+      {
+        "name": "Untitled",
+        "isModified": true,
+        "isSaved": false
+      }
+    ]
+  },
+  "viewport_grid_control": {
+    "original_on": false,
+    "original_source": "ViewLayoutGridOnCommand",
+    "disable_result": {
+      "method": "ViewLayoutGridOnCommand (already in target state)",
+      "target": false,
+      "before": false,
+      "after": false,
+      "success": true
+    },
+    "restore_result": {
+      "method": "ViewLayoutGridOnCommand (already in target state)",
+      "target": false,
+      "before": false,
+      "after": false,
+      "success": true
+    }
+  },
+  "status": "ok",
+  "logs": [
+    "[  2.84s] Imported STEP into new doc: Untitled",
+    "[  3.26s] Classified 17 solids: roles={'top_case': 1, 'bottom_case': 1, 'plate': 1, 'pcb': 12, 'usb_shell': 2}, groups={'top_case': 1, 'bottom_case': 1, 'plate': 1, 'udb_c3_mounted': 9, 'waffling60_envelope': 5}",
+    "[  3.27s] B-Rep audit done: 17 solids, all_valid=True, total_vol=577.3778 cm^3",
+    "[  3.74s] Interference Run A: 4 pairs (164.8925 mm^3); Run B: 10 pairs (coinc=6, vol=4)",
+    "[  3.76s] Layout grid disable: {'method': 'ViewLayoutGridOnCommand (already in target state)', 'target': False, 'before': False, 'after': False, 'success': True}",
+    "[  5.00s] DFM 01 captured: ok=True, bytes=159632",
+    "[  5.33s] DFM 02 captured: ok=True, bytes=258774",
+    "[  5.58s] DFM 06 captured: ok=True, bytes=331020",
+    "[  5.87s] DFM 03 captured: ok=True, bytes=54772",
+    "[  6.14s] DFM 04 captured: ok=True, bytes=98941",
+    "[  6.43s] DFM 05 captured: ok=True, bytes=103699, optimal_r=0.07999999999999959",
+    "[  6.50s] Cleared 1 temporary DFM analyses; restored all 17 bodies visible.",
+    "[  7.04s] CAM Setup created: Setup1_TopCase_Exterior",
+    "[  7.13s] CAM Setup created: Setup2_TopCase_Cavity",
+    "[  7.23s] CAM Setup created: Setup3_BottomCase_Cavity",
+    "[  7.31s] CAM Setup created: Setup4_BottomCase_USB_7p5deg",
+    "[  8.04s] Exported .f3d archive: 2053951 bytes",
+    "[  8.19s] Shaded view 01_hero_iso: ok=True, bytes=231378",
+    "[  8.30s] Shaded view 02_bottom_iso: ok=True, bytes=95195",
+    "[  8.41s] Shaded view 03_side_profile: ok=True, bytes=23820",
+    "[  8.49s] Shaded view 04_rear_usb_bay: ok=True, bytes=92209",
+    "[  8.57s] Shaded view 05_top_plan: ok=True, bytes=75558",
+    "[ 19.08s] Raytrace 01_hero_iso: state=FinishedLocalRenderState, elapsed=10.33s, bytes=336330",
+    "[ 33.42s] Raytrace 02_bottom_iso: state=FinishedLocalRenderState, elapsed=14.34s, bytes=315708",
+    "[ 55.86s] Raytrace 04_rear_usb_bay: state=FinishedLocalRenderState, elapsed=22.44s, bytes=273860"
+  ],
+  "imported_document_name": "Untitled",
+  "design_type": "1",
+  "detected_up_axis": "Z",
+  "brep_audit": {
+    "solid_count": 17,
+    "all_solids_valid": true,
+    "role_counts": {
+      "top_case": 1,
+      "bottom_case": 1,
+      "plate": 1,
+      "pcb": 12,
+      "usb_shell": 2
+    },
+    "group_counts": {
+      "top_case": 1,
+      "bottom_case": 1,
+      "plate": 1,
+      "udb_c3_mounted": 9,
+      "waffling60_envelope": 5
+    },
+    "total_volume_cm3": 577.377764,
+    "total_volume_mm3": 577377.7638,
+    "total_fusion_mass_g": 1560.558,
+    "overall_bbox": {
+      "min_mm": [
+        -153.375,
+        -60.125,
+        -25.2697
+      ],
+      "max_mm": [
+        153.375,
+        72.125,
+        7.7
+      ],
+      "size_mm": [
+        306.75,
+        132.25,
+        32.9697
+      ],
+      "center_mm": [
+        0.0,
+        6.0,
+        -8.7849
+      ]
+    },
+    "assembly_center_of_mass_mm": [
+      -0.3861,
+      15.9854,
+      -7.6217
+    ],
+    "bodies": [
+      {
+        "index": 0,
+        "label": "top_case:1::Body1",
+        "role": "top_case",
+        "assembly_group": "top_case",
+        "classified_by": "name_heuristic",
+        "material": "Aluminum 6061",
+        "appearance": "Misc60_Ano_Silver_Alu",
+        "fusion_density_g_cm3": 2.7,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 167,
+        "edges_count": 386,
+        "vertices_count": 254,
+        "volume_cm3": 132.621004,
+        "volume_mm3": 132621.0041,
+        "surface_area_cm2": 439.2944,
+        "surface_area_mm2": 43929.4445,
+        "bbox_min_mm": [
+          -153.375,
+          -60.125,
+          -3.0
+        ],
+        "bbox_max_mm": [
+          153.375,
+          72.125,
+          7.7
+        ],
+        "bbox_size_mm": [
+          306.75,
+          132.25,
+          10.7
+        ],
+        "mass_g": 358.0767,
+        "center_of_mass_mm": [
+          0.0,
+          19.3445,
+          2.3239
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          9.492674,
+          34.744075,
+          44.172518
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          949267.42,
+          3474407.5,
+          4417251.75
+        ],
+        "mass_al6061_2p70_equiv_g": 358.0767
+      },
+      {
+        "index": 1,
+        "label": "bottom_case:1::Body1",
+        "role": "bottom_case",
+        "assembly_group": "bottom_case",
+        "classified_by": "name_heuristic",
+        "material": "Aluminum 6061",
+        "appearance": "Misc60_Ano_Slate_Alu",
+        "fusion_density_g_cm3": 2.7,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 169,
+        "edges_count": 356,
+        "vertices_count": 242,
+        "volume_cm3": 337.978321,
+        "volume_mm3": 337978.3213,
+        "surface_area_cm2": 976.7596,
+        "surface_area_mm2": 97675.9554,
+        "bbox_min_mm": [
+          -153.375,
+          -60.125,
+          -25.2697
+        ],
+        "bbox_max_mm": [
+          153.375,
+          72.125,
+          -2.0
+        ],
+        "bbox_size_mm": [
+          306.75,
+          132.25,
+          23.2697
+        ],
+        "mass_g": 912.5415,
+        "center_of_mass_mm": [
+          0.0,
+          20.4232,
+          -13.0553
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          12.707863,
+          67.993545,
+          80.270333
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          1270786.3,
+          6799354.48,
+          8027033.31
+        ],
+        "mass_al6061_2p70_equiv_g": 912.5415
+      },
+      {
+        "index": 2,
+        "label": "plate:1::Body1",
+        "role": "plate",
+        "assembly_group": "plate",
+        "classified_by": "name_heuristic",
+        "material": "Brass",
+        "appearance": "Misc60_Sandblasted_Brass",
+        "fusion_density_g_cm3": 8.49,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 599,
+        "edges_count": 1786,
+        "vertices_count": 1194,
+        "volume_cm3": 22.524884,
+        "volume_mm3": 22524.8841,
+        "surface_area_cm2": 366.9127,
+        "surface_area_mm2": 36691.2729,
+        "bbox_min_mm": [
+          -142.875,
+          -54.625,
+          -1.5
+        ],
+        "bbox_max_mm": [
+          142.875,
+          55.5,
+          0.0
+        ],
+        "bbox_size_mm": [
+          285.75,
+          110.125,
+          1.5
+        ],
+        "mass_g": 191.2363,
+        "center_of_mass_mm": [
+          -1.5582,
+          -4.0989,
+          -0.75
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          1.671216,
+          13.195999,
+          14.866498
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          167121.64,
+          1319599.88,
+          1486649.81
+        ],
+        "mass_al6061_equiv_g": 60.8172,
+        "mass_brass_847_equiv_g": 190.7858,
+        "mass_brass_849_equiv_g": 191.2363
+      },
+      {
+        "index": 3,
+        "label": "udb_c3:1::Body1",
+        "role": "pcb",
+        "assembly_group": "udb_c3_mounted",
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 68,
+        "edges_count": 194,
+        "vertices_count": 130,
+        "volume_cm3": 0.001231,
+        "volume_mm3": 1.2306,
+        "surface_area_cm2": 0.086,
+        "surface_area_mm2": 8.5959,
+        "bbox_min_mm": [
+          -1.242,
+          39.3312,
+          -16.4209
+        ],
+        "bbox_max_mm": [
+          1.238,
+          40.3806,
+          -15.7761
+        ],
+        "bbox_size_mm": [
+          2.48,
+          1.0494,
+          0.6448
+        ],
+        "mass_g": 0.0014,
+        "center_of_mass_mm": [
+          -0.0018,
+          39.8618,
+          -16.0912
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "index": 4,
+        "label": "udb_c3:1::Body2",
+        "role": "pcb",
+        "assembly_group": "udb_c3_mounted",
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 28,
+        "edges_count": 72,
+        "vertices_count": 48,
+        "volume_cm3": 0.007589,
+        "volume_mm3": 7.5886,
+        "surface_area_cm2": 0.2511,
+        "surface_area_mm2": 25.1087,
+        "bbox_min_mm": [
+          6.183,
+          38.3917,
+          -16.5844
+        ],
+        "bbox_max_mm": [
+          7.783,
+          41.7732,
+          -14.5804
+        ],
+        "bbox_size_mm": [
+          1.6,
+          3.3815,
+          2.004
+        ],
+        "mass_g": 0.0087,
+        "center_of_mass_mm": [
+          6.983,
+          40.0824,
+          -15.5824
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.01,
+          0.0,
+          0.01
+        ]
+      },
+      {
+        "index": 5,
+        "label": "udb_c3:1::Body3",
+        "role": "pcb",
+        "assembly_group": "udb_c3_mounted",
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 26,
+        "edges_count": 68,
+        "vertices_count": 44,
+        "volume_cm3": 0.000537,
+        "volume_mm3": 0.5372,
+        "surface_area_cm2": 0.0472,
+        "surface_area_mm2": 4.7154,
+        "bbox_min_mm": [
+          -3.45,
+          37.9461,
+          -16.3107
+        ],
+        "bbox_max_mm": [
+          -2.65,
+          39.5802,
+          -15.6666
+        ],
+        "bbox_size_mm": [
+          0.8,
+          1.6341,
+          0.6441
+        ],
+        "mass_g": 0.0006,
+        "center_of_mass_mm": [
+          -3.05,
+          38.7649,
+          -15.9752
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "index": 6,
+        "label": "udb_c3:1::Body4",
+        "role": "pcb",
+        "assembly_group": "udb_c3_mounted",
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 26,
+        "edges_count": 68,
+        "vertices_count": 44,
+        "volume_cm3": 0.002596,
+        "volume_mm3": 2.5965,
+        "surface_area_cm2": 0.1547,
+        "surface_area_mm2": 15.4715,
+        "bbox_min_mm": [
+          -7.914,
+          41.0426,
+          -16.9258
+        ],
+        "bbox_max_mm": [
+          -6.314,
+          44.2736,
+          -15.9762
+        ],
+        "bbox_size_mm": [
+          1.6,
+          3.231,
+          0.9496
+        ],
+        "mass_g": 0.003,
+        "center_of_mass_mm": [
+          -7.114,
+          42.6607,
+          -16.431
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "index": 7,
+        "label": "udb_c3:1::Body5",
+        "role": "pcb",
+        "assembly_group": "udb_c3_mounted",
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 67,
+        "edges_count": 156,
+        "vertices_count": 92,
+        "volume_cm3": 0.004908,
+        "volume_mm3": 4.9079,
+        "surface_area_cm2": 0.2033,
+        "surface_area_mm2": 20.3309,
+        "bbox_min_mm": [
+          -8.252,
+          38.2526,
+          -16.2853
+        ],
+        "bbox_max_mm": [
+          -4.452,
+          39.865,
+          -14.9112
+        ],
+        "bbox_size_mm": [
+          3.8,
+          1.6124,
+          1.3741
+        ],
+        "mass_g": 0.0056,
+        "center_of_mass_mm": [
+          -6.3532,
+          39.0559,
+          -15.596
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "index": 8,
+        "label": "udb_c3:1::Body6",
+        "role": "usb_shell",
+        "assembly_group": "udb_c3_mounted",
+        "classified_by": "udb_volume_heuristic",
+        "material": "Steel",
+        "appearance": "Misc60_Stainless_USB_Shell",
+        "fusion_density_g_cm3": 7.85,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 136,
+        "edges_count": 366,
+        "vertices_count": 240,
+        "volume_cm3": 0.098266,
+        "volume_mm3": 98.2664,
+        "surface_area_cm2": 4.4227,
+        "surface_area_mm2": 442.2664,
+        "bbox_min_mm": [
+          -4.472,
+          41.3968,
+          -18.274
+        ],
+        "bbox_max_mm": [
+          4.468,
+          49.6482,
+          -13.4581
+        ],
+        "bbox_size_mm": [
+          8.94,
+          8.2514,
+          4.8159
+        ],
+        "mass_g": 0.7714,
+        "center_of_mass_mm": [
+          -0.002,
+          45.1362,
+          -15.4787
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          4.4e-05,
+          6e-05,
+          8.8e-05
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          4.42,
+          5.97,
+          8.78
+        ]
+      },
+      {
+        "index": 9,
+        "label": "udb_c3:1::Body7",
+        "role": "pcb",
+        "assembly_group": "udb_c3_mounted",
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 44,
+        "edges_count": 120,
+        "vertices_count": 80,
+        "volume_cm3": 0.049201,
+        "volume_mm3": 49.201,
+        "surface_area_cm2": 1.7464,
+        "surface_area_mm2": 174.6378,
+        "bbox_min_mm": [
+          -3.0,
+          33.3165,
+          -16.1446
+        ],
+        "bbox_max_mm": [
+          3.0,
+          38.2633,
+          -12.6233
+        ],
+        "bbox_size_mm": [
+          6.0,
+          4.9468,
+          3.5213
+        ],
+        "mass_g": 0.0561,
+        "center_of_mass_mm": [
+          0.0,
+          35.9489,
+          -14.3678
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          1e-06,
+          2e-06,
+          3e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.13,
+          0.23,
+          0.27
+        ]
+      },
+      {
+        "index": 10,
+        "label": "udb_c3:1::Body8",
+        "role": "pcb",
+        "assembly_group": "udb_c3_mounted",
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 26,
+        "edges_count": 68,
+        "vertices_count": 44,
+        "volume_cm3": 0.000537,
+        "volume_mm3": 0.5372,
+        "surface_area_cm2": 0.0472,
+        "surface_area_mm2": 4.7154,
+        "bbox_min_mm": [
+          2.519,
+          37.9461,
+          -16.3107
+        ],
+        "bbox_max_mm": [
+          3.319,
+          39.5802,
+          -15.6666
+        ],
+        "bbox_size_mm": [
+          0.8,
+          1.6341,
+          0.6441
+        ],
+        "mass_g": 0.0006,
+        "center_of_mass_mm": [
+          2.919,
+          38.7649,
+          -15.9752
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "index": 11,
+        "label": "udb_c3:1::Body9",
+        "role": "pcb",
+        "assembly_group": "udb_c3_mounted",
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 32,
+        "edges_count": 84,
+        "vertices_count": 60,
+        "volume_cm3": 0.439242,
+        "volume_mm3": 439.2423,
+        "surface_area_cm2": 7.2767,
+        "surface_area_mm2": 727.6709,
+        "bbox_min_mm": [
+          -9.0,
+          32.655,
+          -19.2294
+        ],
+        "bbox_max_mm": [
+          9.0,
+          49.2227,
+          -15.4894
+        ],
+        "bbox_size_mm": [
+          18.0,
+          16.5677,
+          3.74
+        ],
+        "mass_g": 0.5007,
+        "center_of_mass_mm": [
+          0.0,
+          40.8979,
+          -17.354
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          0.000108,
+          0.000128,
+          0.000234
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          10.83,
+          12.79,
+          23.41
+        ]
+      },
+      {
+        "index": 12,
+        "label": "waffling60_envelope:1+pcb_substrate:1::Body1",
+        "role": "pcb",
+        "assembly_group": "waffling60_envelope",
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 10,
+        "edges_count": 24,
+        "vertices_count": 16,
+        "volume_cm3": 42.673879,
+        "volume_mm3": 42673.8786,
+        "surface_area_cm2": 548.3111,
+        "surface_area_mm2": 54831.1114,
+        "bbox_min_mm": [
+          -142.35,
+          -47.1,
+          -6.5914
+        ],
+        "bbox_max_mm": [
+          142.35,
+          47.1,
+          -5.0
+        ],
+        "bbox_size_mm": [
+          284.7,
+          94.2,
+          1.5914
+        ],
+        "mass_g": 48.6482,
+        "center_of_mass_mm": [
+          -0.0,
+          -0.0,
+          -5.7957
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          0.359752,
+          3.285217,
+          3.644764
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          35975.21,
+          328521.68,
+          364476.36
+        ]
+      },
+      {
+        "index": 13,
+        "label": "waffling60_envelope:1+kailh_sockets:1::Body1",
+        "role": "pcb",
+        "assembly_group": "waffling60_envelope",
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 6,
+        "edges_count": 12,
+        "vertices_count": 8,
+        "volume_cm3": 40.541469,
+        "volume_mm3": 40541.4691,
+        "surface_area_cm2": 461.1562,
+        "surface_area_mm2": 46115.6243,
+        "bbox_min_mm": [
+          -136.35,
+          -41.1,
+          -8.4
+        ],
+        "bbox_max_mm": [
+          136.35,
+          41.1,
+          -6.5914
+        ],
+        "bbox_size_mm": [
+          272.7,
+          82.2,
+          1.8086
+        ],
+        "mass_g": 46.2173,
+        "center_of_mass_mm": [
+          0.0,
+          0.0,
+          -7.4957
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          0.260362,
+          2.86426,
+          3.12437
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          26036.16,
+          286426.02,
+          312436.98
+        ]
+      },
+      {
+        "index": 14,
+        "label": "waffling60_envelope:1+con301_usb:1::Body1",
+        "role": "usb_shell",
+        "assembly_group": "waffling60_envelope",
+        "classified_by": "name_heuristic",
+        "material": "Steel",
+        "appearance": "Misc60_Stainless_USB_Shell",
+        "fusion_density_g_cm3": 7.85,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 6,
+        "edges_count": 12,
+        "vertices_count": 8,
+        "volume_cm3": 0.297335,
+        "volume_mm3": 297.3355,
+        "surface_area_cm2": 2.8304,
+        "surface_area_mm2": 283.0448,
+        "bbox_min_mm": [
+          -128.775,
+          40.76,
+          -9.8014
+        ],
+        "bbox_max_mm": [
+          -119.835,
+          48.66,
+          -5.5914
+        ],
+        "bbox_size_mm": [
+          8.94,
+          7.9,
+          4.21
+        ],
+        "mass_g": 2.3341,
+        "center_of_mass_mm": [
+          -124.305,
+          44.71,
+          -7.6964
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          0.000156,
+          0.00019,
+          0.000277
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          15.59,
+          18.99,
+          27.68
+        ]
+      },
+      {
+        "index": 15,
+        "label": "waffling60_envelope:1+con302_jst:1::Body1",
+        "role": "pcb",
+        "assembly_group": "waffling60_envelope",
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 6,
+        "edges_count": 12,
+        "vertices_count": 8,
+        "volume_cm3": 0.087764,
+        "volume_mm3": 87.7635,
+        "surface_area_cm2": 1.2411,
+        "surface_area_mm2": 124.1145,
+        "bbox_min_mm": [
+          -97.0838,
+          26.9411,
+          -9.5464
+        ],
+        "bbox_max_mm": [
+          -92.1338,
+          32.9411,
+          -6.5914
+        ],
+        "bbox_size_mm": [
+          4.95,
+          6.0,
+          2.955
+        ],
+        "mass_g": 0.1001,
+        "center_of_mass_mm": [
+          -94.6088,
+          29.9411,
+          -8.0689
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          4e-06,
+          3e-06,
+          5e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.37,
+          0.28,
+          0.5
+        ]
+      },
+      {
+        "index": 16,
+        "label": "waffling60_envelope:1+u301_mcu:1::Body1",
+        "role": "pcb",
+        "assembly_group": "waffling60_envelope",
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 6,
+        "edges_count": 12,
+        "vertices_count": 8,
+        "volume_cm3": 0.049,
+        "volume_mm3": 49.0001,
+        "surface_area_cm2": 2.158,
+        "surface_area_mm2": 215.7992,
+        "bbox_min_mm": [
+          -94.5177,
+          6.3853,
+          -7.0914
+        ],
+        "bbox_max_mm": [
+          -84.6182,
+          16.2848,
+          -6.5914
+        ],
+        "bbox_size_mm": [
+          9.8995,
+          9.8995,
+          0.5
+        ],
+        "mass_g": 0.0559,
+        "center_of_mass_mm": [
+          -89.568,
+          11.3351,
+          -6.8414
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          5e-06,
+          5e-06,
+          9e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.46,
+          0.46,
+          0.91
+        ]
+      }
+    ]
+  },
+  "interference_analysis": {
+    "run_a_volumetric_only": {
+      "status": "ok",
+      "body_count": 17,
+      "coincident_faces_included": false,
+      "interference_count": 4,
+      "volumetric_pairs_count": 4,
+      "coincident_face_pairs_count": 0,
+      "cross_part_volumetric_pairs_count": 0,
+      "cross_part_volumetric_mm3": 0.0,
+      "internal_waffling60_keepout_pairs_count": 4,
+      "internal_waffling60_keepout_mm3": 164.8925,
+      "total_volume_cm3": 0.164892,
+      "total_volume_mm3": 164.8925,
+      "pairs": [
+        {
+          "entity_one": "waffling60_envelope:1+pcb_substrate:1::Body1",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1+con301_usb:1::Body1",
+          "entity_two_group": "waffling60_envelope",
+          "category": "internal_waffling60_keepout_overlap",
+          "is_coincident_faces_flag": false,
+          "volume_cm3": 0.05668,
+          "volume_mm3": 56.6796
+        },
+        {
+          "entity_one": "waffling60_envelope:1+kailh_sockets:1::Body1",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1+con302_jst:1::Body1",
+          "entity_two_group": "waffling60_envelope",
+          "category": "internal_waffling60_keepout_overlap",
+          "is_coincident_faces_flag": false,
+          "volume_cm3": 0.053715,
+          "volume_mm3": 53.7154
+        },
+        {
+          "entity_one": "waffling60_envelope:1+kailh_sockets:1::Body1",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1+u301_mcu:1::Body1",
+          "entity_two_group": "waffling60_envelope",
+          "category": "internal_waffling60_keepout_overlap",
+          "is_coincident_faces_flag": false,
+          "volume_cm3": 0.049,
+          "volume_mm3": 49.0001
+        },
+        {
+          "entity_one": "waffling60_envelope:1+kailh_sockets:1::Body1",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1+con301_usb:1::Body1",
+          "entity_two_group": "waffling60_envelope",
+          "category": "internal_waffling60_keepout_overlap",
+          "is_coincident_faces_flag": false,
+          "volume_cm3": 0.005497,
+          "volume_mm3": 5.4974
+        }
+      ]
+    },
+    "run_b_with_coincident_faces": {
+      "status": "ok",
+      "body_count": 17,
+      "coincident_faces_included": true,
+      "interference_count": 10,
+      "volumetric_pairs_count": 4,
+      "coincident_face_pairs_count": 6,
+      "cross_part_volumetric_pairs_count": 0,
+      "cross_part_volumetric_mm3": 0.0,
+      "internal_waffling60_keepout_pairs_count": 4,
+      "internal_waffling60_keepout_mm3": 164.8925,
+      "total_volume_cm3": 0.164892,
+      "total_volume_mm3": 164.8925,
+      "pairs": [
+        {
+          "entity_one": "waffling60_envelope:1+pcb_substrate:1::Body1",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1+con301_usb:1::Body1",
+          "entity_two_group": "waffling60_envelope",
+          "category": "internal_waffling60_keepout_overlap",
+          "is_coincident_faces_flag": false,
+          "volume_cm3": 0.05668,
+          "volume_mm3": 56.6796
+        },
+        {
+          "entity_one": "waffling60_envelope:1+kailh_sockets:1::Body1",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1+con302_jst:1::Body1",
+          "entity_two_group": "waffling60_envelope",
+          "category": "internal_waffling60_keepout_overlap",
+          "is_coincident_faces_flag": false,
+          "volume_cm3": 0.053715,
+          "volume_mm3": 53.7154
+        },
+        {
+          "entity_one": "waffling60_envelope:1+kailh_sockets:1::Body1",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1+u301_mcu:1::Body1",
+          "entity_two_group": "waffling60_envelope",
+          "category": "internal_waffling60_keepout_overlap",
+          "is_coincident_faces_flag": false,
+          "volume_cm3": 0.049,
+          "volume_mm3": 49.0001
+        },
+        {
+          "entity_one": "waffling60_envelope:1+kailh_sockets:1::Body1",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1+con301_usb:1::Body1",
+          "entity_two_group": "waffling60_envelope",
+          "category": "internal_waffling60_keepout_overlap",
+          "is_coincident_faces_flag": false,
+          "volume_cm3": 0.005497,
+          "volume_mm3": 5.4974
+        },
+        {
+          "entity_one": "waffling60_envelope:1+pcb_substrate:1::Body1",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1+kailh_sockets:1::Body1",
+          "entity_two_group": "waffling60_envelope",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "waffling60_envelope:1+pcb_substrate:1::Body1",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1+con302_jst:1::Body1",
+          "entity_two_group": "waffling60_envelope",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "waffling60_envelope:1+pcb_substrate:1::Body1",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1+u301_mcu:1::Body1",
+          "entity_two_group": "waffling60_envelope",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "top_case:1::Body1",
+          "entity_one_group": "top_case",
+          "entity_two": "bottom_case:1::Body1",
+          "entity_two_group": "bottom_case",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "top_case:1::Body1",
+          "entity_one_group": "top_case",
+          "entity_two": "plate:1::Body1",
+          "entity_two_group": "plate",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "bottom_case:1::Body1",
+          "entity_one_group": "bottom_case",
+          "entity_two": "udb_c3:1::Body9",
+          "entity_two_group": "udb_c3_mounted",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        }
+      ]
+    }
+  },
+  "dfm_inspection": {
+    "analyses_cleared_after_capture": 1,
+    "analyses_lightbulb_off": true,
+    "items": [
+      {
+        "name": "01_section_centerline_yz",
+        "analysis_type": "sectionAnalyses",
+        "parameters": {
+          "plane": "YZ (X=0.0 mm)",
+          "offset_cm": 0.0,
+          "isHatchShown": true
+        },
+        "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\cnc\\dfm\\01_section_centerline_yz.png",
+        "success": true,
+        "size_bytes": 159632,
+        "actual_dimensions_px": "1600x1000",
+        "resolution": "1600x1000"
+      },
+      {
+        "name": "02_section_wkl_tab_xz",
+        "analysis_type": "sectionAnalyses",
+        "parameters": {
+          "plane": "XZ (Y=-51.625 mm, front M2.5 tab seat & M3 counterbore, WKL blocker behind)",
+          "y_mm": -51.625,
+          "xz_plane_normal_y": 1.0,
+          "isHatchShown": true
+        },
+        "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\cnc\\dfm\\02_section_wkl_tab_xz.png",
+        "success": true,
+        "size_bytes": 258774,
+        "actual_dimensions_px": "1600x1000",
+        "resolution": "1600x1000"
+      },
+      {
+        "name": "03_accessibility_top_cavity",
+        "analysis_type": "accessibilityAnalyses",
+        "parameters": {
+          "target_body": "top_case",
+          "direction_entity": "zConstructionAxis",
+          "direction_mode": "FlippedAccessibilityDirectionMode (-Z tool approach into cavity)",
+          "opacity": 100
+        },
+        "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\cnc\\dfm\\03_accessibility_top_cavity.png",
+        "success": true,
+        "size_bytes": 54772,
+        "actual_dimensions_px": "1600x1000",
+        "resolution": "1600x1000"
+      },
+      {
+        "name": "04_accessibility_bottom_cavity",
+        "analysis_type": "accessibilityAnalyses",
+        "parameters": {
+          "target_body": "bottom_case",
+          "direction_entity": "zConstructionAxis",
+          "direction_mode": "OneAccessibilityDirectionMode (+Z vertical 3-axis tool approach)",
+          "opacity": 100,
+          "engineering_note": "7.5 deg rear trapezoidal USB-C bay & obround slot require indexed 3+1 / 7.5 deg angled vise Op 4 (shadowed/angled from vertical +Z)."
+        },
+        "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\cnc\\dfm\\04_accessibility_bottom_cavity.png",
+        "success": true,
+        "size_bytes": 98941,
+        "actual_dimensions_px": "1600x1000",
+        "resolution": "1600x1000"
+      },
+      {
+        "name": "05_min_radius_cases",
+        "analysis_type": "minimumRadiusAnalyses",
+        "parameters": {
+          "target_bodies": [
+            "bottom_case"
+          ],
+          "isolated_body": "bottom_case",
+          "minimumRadius_cm": 0.15,
+          "minimumRadius_mm": 1.5,
+          "tool_reference": "O3.0 mm endmill (R1.5 mm)",
+          "finisher_comparison_note": "Isolated bottom_case cavity with sharp-edge wireframe disabled (isSharpEdgesShown=False) so curved fillet compliance reads clearly: main cavity corners (R3.0 mm) and USB bay (R3.5 mm / R1.85 mm) pass O3.0 mm endmill (R1.5 mm); rear outer corners (R1.0 mm) and pill alignment pin tips (R1.0 mm) require O2.0 mm finisher (R1.0 mm).",
+          "maximumToolRadius_mm": 5.0,
+          "isSharpEdgesShown": false,
+          "optimalMinimumRadius_mm": 0.8
+        },
+        "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\cnc\\dfm\\05_min_radius_cases.png",
+        "success": true,
+        "size_bytes": 103699,
+        "actual_dimensions_px": "1600x1000",
+        "resolution": "1600x1000"
+      },
+      {
+        "name": "06_zebra_top_bevel",
+        "analysis_type": "zebraAnalyses",
+        "parameters": {
+          "target_body": "top_case",
+          "isHighQuality": true,
+          "repeats": 14,
+          "opacity": 100,
+          "focus_features": "5.0 mm x 45 deg FLR chamfers & R10.0 mm front corners"
+        },
+        "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\cnc\\dfm\\06_zebra_top_bevel.png",
+        "success": true,
+        "size_bytes": 331020,
+        "actual_dimensions_px": "1600x1000",
+        "resolution": "1600x1000"
+      }
+    ]
+  },
+  "cam_validation": {
+    "workspace_activated": true,
+    "cam_product_found": true,
+    "setups": [
+      {
+        "name": "Setup1_TopCase_Exterior",
+        "description": "+Z WCS, 3-Axis top exterior contour, 5.0 mm x 45 deg FLR bevels, keywell opening",
+        "created": true,
+        "param_notes": [
+          "job_stockOffsetMode='simple'",
+          "job_stockOffsetSides=2.0 mm",
+          "job_stockOffsetTop=1.5 mm",
+          "job_stockOffsetBottom=1.5 mm"
+        ],
+        "setup_name_actual": "Setup1_TopCase_Exterior",
+        "operation_type": "0",
+        "fusion_stock_params": {
+          "job_stockInfoDimensionX": {
+            "expression": "stockXHigh - stockXLow",
+            "value_mm_or_raw": 310.75
+          },
+          "job_stockInfoDimensionY": {
+            "expression": "stockYHigh - stockYLow",
+            "value_mm_or_raw": 136.25
+          },
+          "job_stockInfoDimensionZ": {
+            "expression": "stockZHigh - stockZLow",
+            "value_mm_or_raw": 13.7
+          },
+          "job_stockOffsetSides": {
+            "expression": "2.0 mm",
+            "value_mm_or_raw": 2.0
+          },
+          "job_stockOffsetTop": {
+            "expression": "1.5 mm",
+            "value_mm_or_raw": 1.5
+          },
+          "job_stockOffsetBottom": {
+            "expression": "1.5 mm",
+            "value_mm_or_raw": 1.5
+          },
+          "wcs_orientation_mode": {
+            "expression": "(job_type!='turning') ? ('modelOrientation'): ('axesXZ')",
+            "value_mm_or_raw": "modelOrientation"
+          },
+          "wcs_orientation_flipZ": {
+            "expression": "false",
+            "value_mm_or_raw": false
+          }
+        },
+        "wcs_matrix_4x4": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          6.0,
+          0.0,
+          0.0,
+          1.0,
+          9.2,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "wcs_z_axis": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "name": "Setup2_TopCase_Cavity",
+        "description": "-Z WCS, 3-Axis underside pocket, plate tab seats, M2.5/M3 blind tap holes, alignment slots",
+        "created": true,
+        "param_notes": [
+          "job_stockOffsetMode='simple'",
+          "job_stockOffsetSides=2.0 mm",
+          "job_stockOffsetTop=1.5 mm",
+          "job_stockOffsetBottom=1.5 mm",
+          "wcs_orientation_mode='axesZX'",
+          "wcs_orientation_axisZ=root.xYConstructionPlane",
+          "wcs_orientation_flipZ=True (BooleanParameterValue)",
+          "post_add_wcs_orientation_flipZ=True (BooleanParameterValue)"
+        ],
+        "setup_name_actual": "Setup2_TopCase_Cavity",
+        "operation_type": "0",
+        "fusion_stock_params": {
+          "job_stockInfoDimensionX": {
+            "expression": "stockXHigh - stockXLow",
+            "value_mm_or_raw": 310.75
+          },
+          "job_stockInfoDimensionY": {
+            "expression": "stockYHigh - stockYLow",
+            "value_mm_or_raw": 136.25
+          },
+          "job_stockInfoDimensionZ": {
+            "expression": "stockZHigh - stockZLow",
+            "value_mm_or_raw": 13.7
+          },
+          "job_stockOffsetSides": {
+            "expression": "2.0 mm",
+            "value_mm_or_raw": 2.0
+          },
+          "job_stockOffsetTop": {
+            "expression": "1.5 mm",
+            "value_mm_or_raw": 1.5
+          },
+          "job_stockOffsetBottom": {
+            "expression": "1.5 mm",
+            "value_mm_or_raw": 1.5
+          },
+          "wcs_orientation_mode": {
+            "expression": "'axesZX'",
+            "value_mm_or_raw": "axesZX"
+          },
+          "wcs_orientation_flipZ": {
+            "expression": "true",
+            "value_mm_or_raw": true
+          }
+        },
+        "wcs_matrix_4x4": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          0.0,
+          -1.0,
+          -0.0,
+          6.0,
+          0.0,
+          0.0,
+          -1.0,
+          9.2,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "wcs_z_axis": [
+          -0.0,
+          -0.0,
+          -1.0
+        ]
+      },
+      {
+        "name": "Setup3_BottomCase_Cavity",
+        "description": "+Z/-Z WCS, 3-Axis stepped bottom cavity, pill pins, M3 thru/counterbores, 7.5 deg exterior rough/finish",
+        "created": true,
+        "param_notes": [
+          "job_stockOffsetMode='simple'",
+          "job_stockOffsetSides=2.0 mm",
+          "job_stockOffsetTop=1.5 mm",
+          "job_stockOffsetBottom=1.5 mm",
+          "wcs_orientation_mode='axesZX'",
+          "wcs_orientation_axisZ=root.xYConstructionPlane",
+          "wcs_orientation_flipZ=True (BooleanParameterValue)",
+          "post_add_wcs_orientation_flipZ=True (BooleanParameterValue)"
+        ],
+        "setup_name_actual": "Setup3_BottomCase_Cavity",
+        "operation_type": "0",
+        "fusion_stock_params": {
+          "job_stockInfoDimensionX": {
+            "expression": "stockXHigh - stockXLow",
+            "value_mm_or_raw": 310.75
+          },
+          "job_stockInfoDimensionY": {
+            "expression": "stockYHigh - stockYLow",
+            "value_mm_or_raw": 136.25
+          },
+          "job_stockInfoDimensionZ": {
+            "expression": "stockZHigh - stockZLow",
+            "value_mm_or_raw": 26.2697
+          },
+          "job_stockOffsetSides": {
+            "expression": "2.0 mm",
+            "value_mm_or_raw": 2.0
+          },
+          "job_stockOffsetTop": {
+            "expression": "1.5 mm",
+            "value_mm_or_raw": 1.5
+          },
+          "job_stockOffsetBottom": {
+            "expression": "1.5 mm",
+            "value_mm_or_raw": 1.5
+          },
+          "wcs_orientation_mode": {
+            "expression": "'axesZX'",
+            "value_mm_or_raw": "axesZX"
+          },
+          "wcs_orientation_flipZ": {
+            "expression": "true",
+            "value_mm_or_raw": true
+          }
+        },
+        "wcs_matrix_4x4": [
+          1.0,
+          0.0,
+          -0.0,
+          0.0,
+          0.0,
+          -1.0,
+          -0.0,
+          6.0,
+          0.0,
+          0.0,
+          -1.0,
+          -0.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "wcs_z_axis": [
+          -0.0,
+          -0.0,
+          -1.0
+        ]
+      },
+      {
+        "name": "Setup4_BottomCase_USB_7p5deg",
+        "description": "7.5 deg indexed / angled vise orientation for rear trapezoidal USB-C bay, 1.5 mm port wall, obround slot & 4x M2 taps",
+        "created": true,
+        "param_notes": [
+          "job_stockOffsetMode='simple'",
+          "job_stockOffsetSides=2.0 mm",
+          "job_stockOffsetTop=1.5 mm",
+          "job_stockOffsetBottom=1.5 mm",
+          "wcs_orientation_axisZ=7.5deg_planar_face"
+        ],
+        "setup_name_actual": "Setup4_BottomCase_USB_7p5deg",
+        "operation_type": "0",
+        "fusion_stock_params": {
+          "job_stockInfoDimensionX": {
+            "expression": "stockXHigh - stockXLow",
+            "value_mm_or_raw": 310.75
+          },
+          "job_stockInfoDimensionY": {
+            "expression": "stockYHigh - stockYLow",
+            "value_mm_or_raw": 28.5549
+          },
+          "job_stockInfoDimensionZ": {
+            "expression": "stockZHigh - stockZLow",
+            "value_mm_or_raw": 135.0334
+          },
+          "job_stockOffsetSides": {
+            "expression": "2.0 mm",
+            "value_mm_or_raw": 2.0
+          },
+          "job_stockOffsetTop": {
+            "expression": "1.5 mm",
+            "value_mm_or_raw": 1.5
+          },
+          "job_stockOffsetBottom": {
+            "expression": "1.5 mm",
+            "value_mm_or_raw": 1.5
+          },
+          "wcs_orientation_mode": {
+            "expression": "'axesZX'",
+            "value_mm_or_raw": "axesZX"
+          },
+          "wcs_orientation_flipZ": {
+            "expression": "false",
+            "value_mm_or_raw": false
+          }
+        },
+        "wcs_matrix_4x4": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.13053,
+          0.99144,
+          72.96154,
+          0.0,
+          -0.99144,
+          -0.13053,
+          -15.5462,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "wcs_z_axis": [
+          0.0,
+          0.99144,
+          -0.13053
+        ]
+      }
+    ],
+    "billet_economics_al6061": [
+      {
+        "part": "top_case",
+        "material_basis": "Aluminum 6061-T6 (2.70 g/cm^3)",
+        "stock_allowance_mm": {
+          "xy_per_side": 2.0,
+          "z_top": 1.5,
+          "z_bottom": 1.5
+        },
+        "finished_bbox_mm": [
+          306.75,
+          132.25,
+          10.7
+        ],
+        "billet_size_mm": [
+          310.75,
+          136.25,
+          13.7
+        ],
+        "billet_volume_cm3": 580.0537,
+        "billet_mass_g": 1566.145,
+        "finished_volume_cm3": 132.621,
+        "finished_mass_g": 358.077,
+        "chips_removal_mass_g": 1208.068,
+        "material_removal_pct": 77.14,
+        "buy_to_fly_ratio": 4.374
+      },
+      {
+        "part": "bottom_case",
+        "material_basis": "Aluminum 6061-T6 (2.70 g/cm^3)",
+        "stock_allowance_mm": {
+          "xy_per_side": 2.0,
+          "z_top": 1.5,
+          "z_bottom": 1.5
+        },
+        "finished_bbox_mm": [
+          306.75,
+          132.25,
+          23.2697
+        ],
+        "billet_size_mm": [
+          310.75,
+          136.25,
+          26.2697
+        ],
+        "billet_volume_cm3": 1112.2509,
+        "billet_mass_g": 3003.077,
+        "finished_volume_cm3": 337.9783,
+        "finished_mass_g": 912.541,
+        "chips_removal_mass_g": 2090.536,
+        "material_removal_pct": 69.61,
+        "buy_to_fly_ratio": 3.291
+      },
+      {
+        "part": "plate",
+        "material_basis": "Aluminum 6061-T6 (2.70 g/cm^3)",
+        "stock_allowance_mm": {
+          "xy_per_side": 2.0,
+          "z_top": 1.5,
+          "z_bottom": 1.5
+        },
+        "finished_bbox_mm": [
+          285.75,
+          110.125,
+          1.5
+        ],
+        "billet_size_mm": [
+          289.75,
+          114.125,
+          4.5
+        ],
+        "billet_volume_cm3": 148.8047,
+        "billet_mass_g": 401.773,
+        "finished_volume_cm3": 22.5249,
+        "finished_mass_g": 60.817,
+        "chips_removal_mass_g": 340.956,
+        "material_removal_pct": 84.86,
+        "buy_to_fly_ratio": 6.606
+      }
+    ],
+    "detected_indexed_faces": {
+      "bottom_7p5deg_plane_found": true,
+      "bottom_7p5deg_plane_area_cm2": 287.0187,
+      "rear_usb_7p5deg_wall_found": true,
+      "rear_usb_7p5deg_wall_area_cm2": 2.6162
+    },
+    "total_setups_created": 4
+  },
+  "f3d_archive": {
+    "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\cnc\\misc60_cnc_studio.f3d",
+    "success": true,
+    "size_bytes": 2053951
+  },
+  "shaded_renders": [
+    {
+      "view": "01_hero_iso",
+      "mode": "perspective",
+      "requested_resolution": "1600x1000",
+      "resolution": "1600x1000",
+      "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\cnc\\01_hero_iso.png",
+      "success": true,
+      "size_bytes": 231378,
+      "actual_dimensions_px": "1600x1000"
+    },
+    {
+      "view": "02_bottom_iso",
+      "mode": "perspective",
+      "requested_resolution": "1600x1000",
+      "resolution": "1600x1000",
+      "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\cnc\\02_bottom_iso.png",
+      "success": true,
+      "size_bytes": 95195,
+      "actual_dimensions_px": "1600x1000"
+    },
+    {
+      "view": "03_side_profile",
+      "mode": "orthographic",
+      "requested_resolution": "1600x1000",
+      "resolution": "1600x1000",
+      "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\cnc\\03_side_profile.png",
+      "success": true,
+      "size_bytes": 23820,
+      "actual_dimensions_px": "1600x1000"
+    },
+    {
+      "view": "04_rear_usb_bay",
+      "mode": "perspective",
+      "requested_resolution": "1600x1000",
+      "resolution": "1600x1000",
+      "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\cnc\\04_rear_usb_bay.png",
+      "success": true,
+      "size_bytes": 92209,
+      "actual_dimensions_px": "1600x1000"
+    },
+    {
+      "view": "05_top_plan",
+      "mode": "orthographic",
+      "requested_resolution": "1600x1000",
+      "resolution": "1600x1000",
+      "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\cnc\\05_top_plan.png",
+      "success": true,
+      "size_bytes": 75558,
+      "actual_dimensions_px": "1600x1000"
+    }
+  ],
+  "raytraced_renders": {
+    "render_workspace_activated": true,
+    "scene_settings": {
+      "environment": "Soft Light",
+      "brightness": 1050.0,
+      "isGroundDisplayed": true,
+      "isGroundFlattened": true,
+      "isGroundReflections": false,
+      "cameraFocalLength": 65.0,
+      "rendering_width_requested": 1681,
+      "rendering_height_requested": 800
+    },
+    "available_environments": [
+      "Sharp Highlights",
+      "Rim Highlights",
+      "Cool Light",
+      "Warm Light",
+      "Soft Light",
+      "Grid Light",
+      "Custom...",
+      "Crossroads",
+      "Dry lake bed",
+      "Field",
+      "Photobooth",
+      "Plaza",
+      "Skylight",
+      "Snow Field"
+    ],
+    "renders": [
+      {
+        "view": "01_hero_iso",
+        "requested_resolution": "1280x800",
+        "resolution": "1681x800",
+        "quality": 60,
+        "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\cnc\\01_hero_iso_raytraced.png",
+        "success": true,
+        "render_state": "FinishedLocalRenderState",
+        "progress": 1.0,
+        "elapsed_s": 10.33,
+        "size_bytes": 336330,
+        "actual_dimensions_px": "1681x800",
+        "pixel_audit": {
+          "width": 1681,
+          "height": 800,
+          "total_pixels": 1344800,
+          "near_white_pct_ge_253": 0.23,
+          "near_black_pct_le_2": 4.001,
+          "mean_luma": 119.07,
+          "decoder": "stdlib_zlib"
+        }
+      },
+      {
+        "view": "02_bottom_iso",
+        "requested_resolution": "1280x800",
+        "resolution": "1681x800",
+        "quality": 60,
+        "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\cnc\\02_bottom_iso_raytraced.png",
+        "success": true,
+        "render_state": "FinishedLocalRenderState",
+        "progress": 1.0,
+        "elapsed_s": 14.34,
+        "size_bytes": 315708,
+        "actual_dimensions_px": "1681x800",
+        "pixel_audit": {
+          "width": 1681,
+          "height": 800,
+          "total_pixels": 1344800,
+          "near_white_pct_ge_253": 0.0,
+          "near_black_pct_le_2": 0.122,
+          "mean_luma": 137.72,
+          "decoder": "stdlib_zlib"
+        }
+      },
+      {
+        "view": "04_rear_usb_bay",
+        "requested_resolution": "1280x800",
+        "resolution": "1681x800",
+        "quality": 60,
+        "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\cnc\\04_rear_usb_bay_raytraced.png",
+        "success": true,
+        "render_state": "FinishedLocalRenderState",
+        "progress": 1.0,
+        "elapsed_s": 22.44,
+        "size_bytes": 273860,
+        "actual_dimensions_px": "1681x800",
+        "pixel_audit": {
+          "width": 1681,
+          "height": 800,
+          "total_pixels": 1344800,
+          "near_white_pct_ge_253": 0.0,
+          "near_black_pct_le_2": 0.14,
+          "mean_luma": 98.03,
+          "decoder": "stdlib_zlib"
+        }
+      }
+    ]
+  },
+  "total_fusion_elapsed_s": 56.42,
+  "host_elapsed_s": 58.5,
+  "cross_kernel_comparison": {
+    "expected_solid_count": 17,
+    "fusion_solid_count": 17,
+    "solid_count_match": true,
+    "all_solids_valid": true,
+    "max_abs_delta_volume_pct": 0.000998,
+    "tolerance_volume_pct": 0.5,
+    "overall_assembly": {
+      "fusion_volume_mm3": 577377.7638,
+      "cadquery_volume_mm3": 577377.8071,
+      "delta_volume_mm3": -0.0433,
+      "delta_volume_pct": -8e-06,
+      "bbox_comparison": {
+        "delta_min_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta_max_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta_size_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_abs_delta_bbox_mm": 0.0
+      }
+    },
+    "parts_and_groups": {
+      "top_case": {
+        "fusion_volume_mm3": 132621.0041,
+        "cadquery_volume_mm3": 132621.0041,
+        "delta_volume_mm3": 0.0,
+        "delta_volume_pct": 0.0,
+        "fusion_area_mm2": 43929.4445,
+        "cadquery_area_mm2": 43929.4445,
+        "delta_area_mm2": 0.0,
+        "bbox_comparison": {
+          "delta_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_max_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_size_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_delta_bbox_mm": 0.0
+        },
+        "fusion_native_mass_g": 358.0767,
+        "cadquery_mass_al6061_g": 358.0767,
+        "fusion_al6061_2p70_equiv_mass_g": 358.0767
+      },
+      "bottom_case": {
+        "fusion_volume_mm3": 337978.3213,
+        "cadquery_volume_mm3": 337978.3585,
+        "delta_volume_mm3": -0.0372,
+        "delta_volume_pct": -1.1e-05,
+        "fusion_area_mm2": 97675.9554,
+        "cadquery_area_mm2": 97675.95,
+        "delta_area_mm2": 0.0054,
+        "bbox_comparison": {
+          "delta_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_max_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_size_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_delta_bbox_mm": 0.0
+        },
+        "fusion_native_mass_g": 912.5415,
+        "cadquery_mass_al6061_g": 912.5416,
+        "fusion_al6061_2p70_equiv_mass_g": 912.5415
+      },
+      "plate": {
+        "fusion_volume_mm3": 22524.8841,
+        "cadquery_volume_mm3": 22524.8841,
+        "delta_volume_mm3": -0.0,
+        "delta_volume_pct": -0.0,
+        "fusion_area_mm2": 36691.2729,
+        "cadquery_area_mm2": 36691.2729,
+        "delta_area_mm2": 0.0,
+        "bbox_comparison": {
+          "delta_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_max_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_size_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_delta_bbox_mm": 0.0
+        },
+        "fusion_native_mass_g": 191.2363,
+        "cadquery_mass_al6061_g": 60.8172,
+        "fusion_al6061_equiv_mass_g": 60.8172,
+        "fusion_brass_847_equiv_mass_g": 190.7858,
+        "cadquery_mass_brass_847_g": 190.7858
+      },
+      "udb_c3_mounted": {
+        "fusion_solid_count": 9,
+        "cadquery_solid_count": 9,
+        "fusion_volume_mm3": 604.1077,
+        "cadquery_volume_mm3": 604.1137,
+        "delta_volume_mm3": -0.006,
+        "delta_volume_pct": -0.000998,
+        "bbox_comparison": {
+          "delta_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_max_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_size_mm": [
+            0.0,
+            0.0,
+            0.0001
+          ],
+          "max_abs_delta_bbox_mm": 0.0
+        }
+      },
+      "waffling60_envelope": {
+        "fusion_solid_count": 5,
+        "cadquery_solid_count": 5,
+        "fusion_volume_mm3": 83649.4468,
+        "cadquery_volume_mm3": 83649.4467,
+        "delta_volume_mm3": 0.0001,
+        "delta_volume_pct": 0.0,
+        "bbox_comparison": {
+          "delta_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_max_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_size_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_delta_bbox_mm": 0.0
+        }
+      }
+    },
+    "kit_mass_verification": {
+      "cnc_shells_al6061_2p70_g": 1270.6182,
+      "cadquery_shells_al6061_g": 1270.6183,
+      "cnc_full_al6061_kit_2p70_g": 1331.4354,
+      "cadquery_full_al6061_kit_g": 1331.4355,
+      "delta_al6061_kit_g": -0.0001,
+      "cnc_al_shells_brass_plate_847_g": 1461.4039,
+      "cadquery_al_shells_brass_plate_847_g": 1461.4041,
+      "delta_brass_kit_847_g": -0.0002,
+      "fusion_native_library_3part_mass_g": 1461.8545,
+      "note": "Fusion built-in Aluminum 6061 (2.70 g/cm^3) and Brass (8.49 g/cm^3) densities tracked alongside exact 2.70 / 8.47 g/cm^3 reference densities."
+    },
+    "flags": [],
+    "cross_kernel_pass": true
+  },
+  "artifact_verification": {
+    "png_files": [
+      {
+        "path": "renders/fusion360/cnc/dfm/01_section_centerline_yz.png",
+        "exists": true,
+        "size_bytes": 159632,
+        "actual_dimensions_px": "1600x1000",
+        "gt_10kb": true
+      },
+      {
+        "path": "renders/fusion360/cnc/dfm/02_section_wkl_tab_xz.png",
+        "exists": true,
+        "size_bytes": 258774,
+        "actual_dimensions_px": "1600x1000",
+        "gt_10kb": true
+      },
+      {
+        "path": "renders/fusion360/cnc/dfm/03_accessibility_top_cavity.png",
+        "exists": true,
+        "size_bytes": 54772,
+        "actual_dimensions_px": "1600x1000",
+        "gt_10kb": true
+      },
+      {
+        "path": "renders/fusion360/cnc/dfm/04_accessibility_bottom_cavity.png",
+        "exists": true,
+        "size_bytes": 98941,
+        "actual_dimensions_px": "1600x1000",
+        "gt_10kb": true
+      },
+      {
+        "path": "renders/fusion360/cnc/dfm/05_min_radius_cases.png",
+        "exists": true,
+        "size_bytes": 103699,
+        "actual_dimensions_px": "1600x1000",
+        "gt_10kb": true
+      },
+      {
+        "path": "renders/fusion360/cnc/dfm/06_zebra_top_bevel.png",
+        "exists": true,
+        "size_bytes": 331020,
+        "actual_dimensions_px": "1600x1000",
+        "gt_10kb": true
+      },
+      {
+        "path": "renders/fusion360/cnc/01_hero_iso.png",
+        "exists": true,
+        "size_bytes": 231378,
+        "actual_dimensions_px": "1600x1000",
+        "gt_10kb": true
+      },
+      {
+        "path": "renders/fusion360/cnc/02_bottom_iso.png",
+        "exists": true,
+        "size_bytes": 95195,
+        "actual_dimensions_px": "1600x1000",
+        "gt_10kb": true
+      },
+      {
+        "path": "renders/fusion360/cnc/03_side_profile.png",
+        "exists": true,
+        "size_bytes": 23820,
+        "actual_dimensions_px": "1600x1000",
+        "gt_10kb": true
+      },
+      {
+        "path": "renders/fusion360/cnc/04_rear_usb_bay.png",
+        "exists": true,
+        "size_bytes": 92209,
+        "actual_dimensions_px": "1600x1000",
+        "gt_10kb": true
+      },
+      {
+        "path": "renders/fusion360/cnc/05_top_plan.png",
+        "exists": true,
+        "size_bytes": 75558,
+        "actual_dimensions_px": "1600x1000",
+        "gt_10kb": true
+      },
+      {
+        "path": "renders/fusion360/cnc/01_hero_iso_raytraced.png",
+        "exists": true,
+        "size_bytes": 336330,
+        "actual_dimensions_px": "1681x800",
+        "gt_10kb": true
+      },
+      {
+        "path": "renders/fusion360/cnc/02_bottom_iso_raytraced.png",
+        "exists": true,
+        "size_bytes": 315708,
+        "actual_dimensions_px": "1681x800",
+        "gt_10kb": true
+      },
+      {
+        "path": "renders/fusion360/cnc/04_rear_usb_bay_raytraced.png",
+        "exists": true,
+        "size_bytes": 273860,
+        "actual_dimensions_px": "1681x800",
+        "gt_10kb": true
+      }
+    ],
+    "all_pngs_gt_10kb": true,
+    "f3d_archive": {
+      "path": "renders/fusion360/cnc/misc60_cnc_studio.f3d",
+      "exists": true,
+      "size_bytes": 2053951
+    }
+  }
+}

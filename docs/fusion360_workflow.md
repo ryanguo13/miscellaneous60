@@ -79,36 +79,44 @@
 
 ---
 
-## 4. Connecting a Local Fusion MCP Server to Antigravity / 连接本地 Fusion MCP 服务
+## 4. Live Local Fusion MCP Server & Automated Test Suite / 本地 Fusion MCP 服务与自动化测试
 
-To let Antigravity drive Fusion 360 live in future sessions, configure your Fusion MCP server in **`~/.gemini/config/mcp_config.json`** (Windows: `%USERPROFILE%\.gemini\config\mcp_config.json`). Choose **one** template matching the transport your background Fusion MCP server exposes (replace all `<placeholder>` values with your actual server path/port):
+This workspace is verified against Autodesk Fusion **`2706.1.17`** (Python **`3.14.7`**, ASM kernel) via its live local **Streamable HTTP** MCP server at **`http://127.0.0.1:27182/mcp`**, configured in **`~/.gemini/config/mcp_config.json`** (Windows: `%USERPROFILE%\.gemini\config\mcp_config.json`):
 
-### Option 1: `command` (stdio) Transport Template
 ```json
 {
   "mcpServers": {
-    "fusion360": {
-      "command": "<path-to-python-or-uvx>",
-      "args": [
-        "<path-to-fusion-mcp-server-entrypoint>"
-      ],
-      "env": {
-        "FUSION_MCP_TIMEOUT": "60"
-      }
+    "fusion": {
+      "url": "http://127.0.0.1:27182/mcp"
     }
   }
 }
 ```
 
-### Option 2: `url` (SSE / Streamable HTTP) Transport Template
-```json
-{
-  "mcpServers": {
-    "fusion360": {
-      "url": "http://<host>:<port>/<mcp-or-sse-endpoint>"
-    }
-  }
-}
+Ensure Fusion 360 is running with its MCP add-in active (`Shift + S → Scripts and Add-Ins → Add-Ins`), and restart/reload Antigravity after editing `mcp_config.json`. *(For stdio-based MCP servers, use `command` + `args` instead of `url`.)*
+
+### Host-Side Automation Scripts / 自动化脚本清单
+
+| Script / 脚本 | Purpose / 用途 | Primary Outputs / 主要产出 |
+|---|---|---|
+| [`scripts/fusion_mcp_client.py`](../scripts/fusion_mcp_client.py) | Stdlib-only Streamable HTTP MCP client (`--ping`, `--run-script`, `--api-doc`, `--query`) with cross-process Windows exclusive lock (`.fusion_mcp.lock`, gitignored). | JSON status / script stdout / API doc results |
+| [`scripts/fusion_test_cnc.py`](../scripts/fusion_test_cnc.py) | Atomic CNC 6061-T6 suite: imports `export/misc60_assembly.step` (`17` solids), cross-checks OCCT baseline, runs dual `analyzeInterference`, captures `6` DFM views, builds `4` `adsk.cam` Milling setups (`+Z`, `-Z`, `7.5003°`), exports `.f3d` + `5` shaded + `3` raytraced renders. | `docs/fusion360_cnc_report.json`, `renders/fusion360/cnc/` |
+| [`scripts/fusion_test_3dp.py`](../scripts/fusion_test_3dp.py) | Atomic JLC3DP suite: imports `export/3dp_jlc/misc60_3dp_assembly.step` (`34` solids incl. `17×` brass inserts), assigns `HP 3D HR CB PA 12` & `Brass`, runs dual `analyzeInterference`, captures `5` DFM views, validates JLC3DP beds & high-refinement Fusion STLs via `trimesh`, exports `.f3d` + `6` shaded + `3` raytraced renders. | `docs/fusion360_3dp_report.json`, `renders/fusion360/3dp/` |
+
+```powershell
+# Quick MCP ping check
+python scripts/fusion_mcp_client.py --ping --timeout 10
+
+# Re-run live CNC & JLC3DP verification suites
+python scripts/fusion_test_cnc.py
+python scripts/fusion_test_3dp.py
 ```
 
-After updating `mcp_config.json`, restart/reload Antigravity so the Fusion MCP tools mount cleanly, and remember that Fusion 360 itself must be open with the corresponding MCP add-in running inside `Shift + S → Scripts and Add-Ins → Add-Ins`. / 更新配置后重启或重载 Antigravity，并确保 Fusion 360 中对应的 MCP 附加模块处于运行状态。
+### Verified Fusion `2706.1.17` Automation Guardrails / 已验证的避坑指南
+
+1. **Top-level `import adsk.*` (Python `3.14.7`)**: Always keep `import adsk.core`, `import adsk.fusion`, and `import adsk.cam` at module top level in scripts sent over MCP; local imports inside functions can cause `UnboundLocalError` under Python `3.14.7`.
+2. **Avoid crash-prone render API properties**: Do **not** set `sceneSettings.groundOffset`, `sceneSettings.groundPosition`, `rendering.aspectRatio`, or `rendering.resolution` — suspected crash triggers in Fusion `2706.1.17`. Use `rendering.imageWidth` / `imageHeight` and standard scene settings (`environment`, `brightness`, `isGroundDisplayed`, `isGroundFlattened`, `isGroundReflections`, `cameraFocalLength`).
+3. **Keep `≥ 1` Design tab open**: Leaving Fusion on the Home tab with `0` open documents can hang the MCP server in `2706.1.17`; keep at least one blank/scratch Design tab open during automation runs.
+4. **Read actual PNG IHDR dimensions**: Local raytracing locks to viewport canvas aspect ratio (`1681×800` actual on disk vs `1280×800` requested), and a render frame may finish flushing shortly after `FinishedLocalRenderState`. Always inspect PNG IHDR headers and bytes on disk.
+5. **Grid & selection hygiene**: Toggle `ViewLayoutGridOnCommand` (restoring original state in `finally`) to hide the layout grid, and call `ui.activeSelections.clear()` before every `viewport.saveAsImageFile()`.
+6. **Zero-volume coincident contacts (`analyzeInterference`)**: Fusion `2706.1.17` returns `isCoincidentFaces = False` on zero-volume touching pairs even when `areCoincidentFacesIncluded = True`; classify zero-volume pairs explicitly as flush contacts while keeping the raw Fusion flag for traceability.

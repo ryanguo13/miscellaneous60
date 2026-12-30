@@ -1,0 +1,2702 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "title": "Miscellaneous60 CadQuery Baseline for Autodesk Fusion 360 Live Verification",
+    "generated_at": "2026-12-29T16:45:31.334897Z",
+    "repo_head": "c9745f5cafd9302ab87a3d346e838f889916d204",
+    "repo_head_committed_at": "2026-12-30T00:20:07+08:00",
+    "units": {
+      "length": "mm",
+      "area": "mm^2",
+      "volume": "mm^3 (also cm^3)",
+      "mass": "g",
+      "density": "g/cm^3",
+      "angle": "deg"
+    },
+    "coordinate_system": {
+      "X": "0 at left-right symmetry centerline (+X right, -X left)",
+      "Y": "0 at center of 15u x 5u MX keywell (+Y rear/forehead, -Y front/spacebar)",
+      "Z": "0 at top surface of 1.50 mm MX plate (+Z up toward keycaps)",
+      "tilted_frame_uvw": {
+        "typing_angle_deg": 7.5,
+        "origin_xyz_mm": [
+          0.0,
+          52.7574,
+          -25.2697
+        ],
+        "note": "u=+X right, v rearward along 7.5 deg plane, w inward/upward normal"
+      }
+    },
+    "densities_g_cm3": {
+      "al_6061_t6": 2.7,
+      "mjf_pa12": 1.01,
+      "sla_9000r": 1.18,
+      "brass": 8.47,
+      "brass_repo_params_3dp": 8.49
+    },
+    "density_notes": [
+      "Al 6061-T6 = 2.70 g/cm^3 matches scripts/verify_assembly.py (AL6061_DENSITY_G_PER_CM3 = 2.70) and scripts/verify_3dp.py.",
+      "MJF PA12 = 1.01 g/cm^3 matches cad/params_3dp.py (DENSITY_PA12_MJF_G_CM3 = 1.01).",
+      "SLA 9000R = 1.18 g/cm^3 matches cad/params_3dp.py (DENSITY_RESIN_9000R_G_CM3 = 1.18).",
+      "Brass density discrepancy noted: baseline spec uses 8.47 g/cm^3, whereas cad/params_3dp.py defines DENSITY_BRASS_G_CM3 = 8.49 g/cm^3 (+0.02 g/cm^3 / +0.236%). Both mass columns are provided below (difference is ~0.007 g across 17 inserts, ~0.45 g on a 22.5 cm^3 plate).",
+      "Note for Fusion 360 studio pipeline: scripts/fusion360_studio_pipeline.py assigns physical material 'Brass' to role='plate' and role='insert', 'Aluminum 6061' to CNC top/bottom, 'Nylon 12' to 3DP top/bottom, 'Epoxy Resin' to PCB, and 'Steel, Stainless' to USB shell. Fusion's built-in library densities may differ slightly from these reference constants."
+    ],
+    "source_files": {
+      "params_cnc": "cad/params.py",
+      "params_3dp": "cad/params_3dp.py",
+      "cnc_verification_json": "docs/verification_results.json",
+      "dp3_verification_report": "docs/verification_3dp_report.md",
+      "fusion_studio_script": "scripts/fusion360_studio_pipeline.py",
+      "cnc_assembly_step": "export/misc60_assembly.step",
+      "dp3_assembly_step": "export/3dp_jlc/misc60_3dp_assembly.step"
+    },
+    "existing_verification_summary": {
+      "cnc_checks_passed": 42,
+      "cnc_checks_total": 42,
+      "dp3_checks_passed": 42,
+      "dp3_checks_total": 42,
+      "dp3_checks_note": "42/42 PASS per docs/verification_3dp_report.md (2026-12-29)"
+    },
+    "audit_notes": [
+      "Individual vs assembly STEP round-trip volume delta on bottom_case (CNC: 337978.358242 vs 337978.358546 mm^3; 3DP: 337693.613849 vs 337693.614154 mm^3) is 0.0003 mm^3 (<1e-6%), normal OCCT BSpline precision from AddDA(3.0, 45 deg) corner bevel.",
+      "In docs/verification_3dp_report.md, 'strips_w=5.500 mm, trench_w=5.000 mm, width=9.000 mm' refers to w-height (thickness above w=0 plane): raised strips top at w=5.500 mm (each strip 6.500 mm wide in u), trench floor at w=5.000 mm (9.000 mm wide in u).",
+      "In misc60_3dp_assembly.step, heat_set_inserts_preview solids intentionally overlap the pre-melt CAD insert bores by press-in melt allowance (~6.7 mm^3 per M3x4x3 minus 0.30 mm lead-in cone; pi*(1.6^2-1.5^2)*3.0 = 2.922 mm^3 per M2x3.2x3.0). Fusion analyzeInterference on the 3DP assembly will report these 17 expected press-in overlaps.",
+      "Plate mass comparison: CNC plate is 22.5249 cm^3 (60.82 g Al 6061, 190.79 g Brass @ 8.47); 3DP M3 plate is 22.5345 cm^3 (+9.62 mm^3 due to rear tabs shifted +0.50 mm to Y=+53.000 mm, partially offset by \u00d83.20 vs \u00d82.70 mm holes)."
+    ]
+  },
+  "variants": {
+    "cnc": {
+      "variant_id": "cnc",
+      "assembly_step_path": "export/misc60_assembly.step",
+      "assembly_step_bytes": 5721121,
+      "expected_total_solid_count": 17,
+      "solid_count_breakdown": {
+        "top_case": 1,
+        "bottom_case": 1,
+        "plate": 1,
+        "udb_c3_mounted": 9,
+        "waffling60_envelope": 5
+      },
+      "overall_assembly_bbox": {
+        "min_mm": [
+          -153.375,
+          -60.125,
+          -25.2697
+        ],
+        "max_mm": [
+          153.375,
+          72.125,
+          7.7
+        ],
+        "size_mm": [
+          306.75,
+          132.25,
+          32.9697
+        ]
+      },
+      "step_product_labels": [
+        "miscellaneous60",
+        "top_case",
+        "bottom_case",
+        "plate",
+        "udb_c3",
+        "waffling60_envelope",
+        "pcb_substrate",
+        "kailh_sockets",
+        "con301_usb",
+        "con302_jst",
+        "u301_mcu"
+      ],
+      "total_assembly_geometry_volume_mm3": 577377.807123,
+      "total_assembly_geometry_volume_cm3": 577.377807,
+      "parts": {
+        "top_case": {
+          "name": "top_case",
+          "role": "top_case",
+          "assembly_solid_index": 0,
+          "is_valid": true,
+          "volume_mm3": 132621.004069,
+          "volume_cm3": 132.621004,
+          "area_mm2": 43929.4445,
+          "bbox": {
+            "min_mm": [
+              -153.375,
+              -60.125,
+              -3.0
+            ],
+            "max_mm": [
+              153.375,
+              72.125,
+              7.7
+            ],
+            "size_mm": [
+              306.75,
+              132.25,
+              10.7
+            ]
+          },
+          "center_of_mass_mm": [
+            0.0,
+            19.3445,
+            2.3239
+          ],
+          "individual_step_path": "export/misc60_top_wkl.step",
+          "individual_step_bytes": 541236,
+          "individual_step_volume_mm3": 132621.004069,
+          "mass_al6061_g": 358.0767
+        },
+        "bottom_case": {
+          "name": "bottom_case",
+          "role": "bottom_case",
+          "assembly_solid_index": 1,
+          "is_valid": true,
+          "volume_mm3": 337978.358546,
+          "volume_cm3": 337.978359,
+          "area_mm2": 97675.95,
+          "bbox": {
+            "min_mm": [
+              -153.375,
+              -60.125,
+              -25.2697
+            ],
+            "max_mm": [
+              153.375,
+              72.125,
+              -2.0
+            ],
+            "size_mm": [
+              306.75,
+              132.25,
+              23.2697
+            ]
+          },
+          "center_of_mass_mm": [
+            0.0,
+            20.4232,
+            -13.0553
+          ],
+          "individual_step_path": "export/misc60_bottom.step",
+          "individual_step_bytes": 575711,
+          "individual_step_volume_mm3": 337978.358242,
+          "step_roundtrip_delta_mm3": 0.000304,
+          "mass_al6061_g": 912.5416
+        },
+        "plate": {
+          "name": "plate",
+          "role": "plate",
+          "assembly_solid_index": 2,
+          "is_valid": true,
+          "volume_mm3": 22524.884125,
+          "volume_cm3": 22.524884,
+          "area_mm2": 36691.2729,
+          "bbox": {
+            "min_mm": [
+              -142.875,
+              -54.625,
+              -1.5
+            ],
+            "max_mm": [
+              142.875,
+              55.5,
+              0.0
+            ],
+            "size_mm": [
+              285.75,
+              110.125,
+              1.5
+            ]
+          },
+          "center_of_mass_mm": [
+            -1.5582,
+            -4.0989,
+            -0.75
+          ],
+          "individual_step_path": "export/misc60_plate_mx_wkl.step",
+          "individual_step_bytes": 2394538,
+          "individual_step_volume_mm3": 22524.884125,
+          "mass_al6061_g": 60.8172,
+          "mass_brass_847_g": 190.7858,
+          "mass_brass_849_g": 191.2363,
+          "fusion_studio_material_note": "scripts/fusion360_studio_pipeline.py assigns physical material Brass to plate (reference Al 6061 mass also tracked)."
+        }
+      },
+      "reference_assemblies": {
+        "udb_c3_mounted": {
+          "individual_step_path": "export/udb_c3_mounted.step",
+          "individual_step_bytes": 2142335,
+          "solid_count": 9,
+          "total_volume_mm3": 604.113731,
+          "total_volume_cm3": 0.604114,
+          "overall_bbox": {
+            "min_mm": [
+              -9.0,
+              32.655,
+              -19.2294
+            ],
+            "max_mm": [
+              9.0,
+              49.6482,
+              -12.6233
+            ],
+            "size_mm": [
+              18.0,
+              16.9932,
+              6.606
+            ]
+          },
+          "solids": [
+            {
+              "name": "udb_c3_solid_0",
+              "role": "smd_component_1",
+              "assembly_solid_index": 3,
+              "is_valid": true,
+              "volume_mm3": 1.230635,
+              "volume_cm3": 0.001231,
+              "area_mm2": 8.5962,
+              "bbox": {
+                "min_mm": [
+                  -1.242,
+                  39.3312,
+                  -16.4209
+                ],
+                "max_mm": [
+                  1.238,
+                  40.3806,
+                  -15.7761
+                ],
+                "size_mm": [
+                  2.48,
+                  1.0494,
+                  0.6448
+                ]
+              },
+              "center_of_mass_mm": [
+                -0.0018,
+                39.8618,
+                -16.0912
+              ]
+            },
+            {
+              "name": "udb_c3_solid_1",
+              "role": "smd_component_2",
+              "assembly_solid_index": 4,
+              "is_valid": true,
+              "volume_mm3": 7.588565,
+              "volume_cm3": 0.007589,
+              "area_mm2": 25.1087,
+              "bbox": {
+                "min_mm": [
+                  6.183,
+                  38.3917,
+                  -16.5844
+                ],
+                "max_mm": [
+                  7.783,
+                  41.7732,
+                  -14.5804
+                ],
+                "size_mm": [
+                  1.6,
+                  3.3815,
+                  2.004
+                ]
+              },
+              "center_of_mass_mm": [
+                6.983,
+                40.0824,
+                -15.5824
+              ]
+            },
+            {
+              "name": "udb_c3_solid_2",
+              "role": "smd_component_3",
+              "assembly_solid_index": 5,
+              "is_valid": true,
+              "volume_mm3": 0.537219,
+              "volume_cm3": 0.000537,
+              "area_mm2": 4.7154,
+              "bbox": {
+                "min_mm": [
+                  -3.45,
+                  37.9461,
+                  -16.3107
+                ],
+                "max_mm": [
+                  -2.65,
+                  39.5802,
+                  -15.6666
+                ],
+                "size_mm": [
+                  0.8,
+                  1.6341,
+                  0.644
+                ]
+              },
+              "center_of_mass_mm": [
+                -3.05,
+                38.7649,
+                -15.9752
+              ]
+            },
+            {
+              "name": "udb_c3_solid_3",
+              "role": "smd_component_4",
+              "assembly_solid_index": 6,
+              "is_valid": true,
+              "volume_mm3": 2.596491,
+              "volume_cm3": 0.002596,
+              "area_mm2": 15.4715,
+              "bbox": {
+                "min_mm": [
+                  -7.914,
+                  41.0426,
+                  -16.9258
+                ],
+                "max_mm": [
+                  -6.314,
+                  44.2736,
+                  -15.9762
+                ],
+                "size_mm": [
+                  1.6,
+                  3.231,
+                  0.9496
+                ]
+              },
+              "center_of_mass_mm": [
+                -7.114,
+                42.6607,
+                -16.431
+              ]
+            },
+            {
+              "name": "udb_c3_solid_4",
+              "role": "smd_component_5",
+              "assembly_solid_index": 7,
+              "is_valid": true,
+              "volume_mm3": 4.907908,
+              "volume_cm3": 0.004908,
+              "area_mm2": 20.3309,
+              "bbox": {
+                "min_mm": [
+                  -8.252,
+                  38.2526,
+                  -16.2853
+                ],
+                "max_mm": [
+                  -4.452,
+                  39.865,
+                  -14.9112
+                ],
+                "size_mm": [
+                  3.8,
+                  1.6124,
+                  1.3742
+                ]
+              },
+              "center_of_mass_mm": [
+                -6.3532,
+                39.0559,
+                -15.596
+              ]
+            },
+            {
+              "name": "udb_c3_solid_5",
+              "role": "usb_c_receptacle_shell",
+              "assembly_solid_index": 8,
+              "is_valid": true,
+              "volume_mm3": 98.27241,
+              "volume_cm3": 0.098272,
+              "area_mm2": 442.2872,
+              "bbox": {
+                "min_mm": [
+                  -4.472,
+                  41.3968,
+                  -18.274
+                ],
+                "max_mm": [
+                  4.468,
+                  49.6482,
+                  -13.4581
+                ],
+                "size_mm": [
+                  8.94,
+                  8.2514,
+                  4.8159
+                ]
+              },
+              "center_of_mass_mm": [
+                -0.0021,
+                45.136,
+                -15.4788
+              ]
+            },
+            {
+              "name": "udb_c3_solid_6",
+              "role": "jst_sh_4pin_header",
+              "assembly_solid_index": 9,
+              "is_valid": true,
+              "volume_mm3": 49.201,
+              "volume_cm3": 0.049201,
+              "area_mm2": 174.6378,
+              "bbox": {
+                "min_mm": [
+                  -3.0,
+                  33.3165,
+                  -16.1446
+                ],
+                "max_mm": [
+                  3.0,
+                  38.2633,
+                  -12.6233
+                ],
+                "size_mm": [
+                  6.0,
+                  4.9468,
+                  3.5213
+                ]
+              },
+              "center_of_mass_mm": [
+                -0.0,
+                35.9489,
+                -14.3678
+              ]
+            },
+            {
+              "name": "udb_c3_solid_7",
+              "role": "smd_component_6",
+              "assembly_solid_index": 10,
+              "is_valid": true,
+              "volume_mm3": 0.537219,
+              "volume_cm3": 0.000537,
+              "area_mm2": 4.7154,
+              "bbox": {
+                "min_mm": [
+                  2.519,
+                  37.9461,
+                  -16.3107
+                ],
+                "max_mm": [
+                  3.319,
+                  39.5802,
+                  -15.6666
+                ],
+                "size_mm": [
+                  0.8,
+                  1.6341,
+                  0.644
+                ]
+              },
+              "center_of_mass_mm": [
+                2.919,
+                38.7649,
+                -15.9752
+              ]
+            },
+            {
+              "name": "udb_c3_solid_8",
+              "role": "pcb_substrate",
+              "assembly_solid_index": 11,
+              "is_valid": true,
+              "volume_mm3": 439.242284,
+              "volume_cm3": 0.439242,
+              "area_mm2": 727.6709,
+              "bbox": {
+                "min_mm": [
+                  -9.0,
+                  32.655,
+                  -19.2294
+                ],
+                "max_mm": [
+                  9.0,
+                  49.2227,
+                  -15.4894
+                ],
+                "size_mm": [
+                  18.0,
+                  16.5677,
+                  3.74
+                ]
+              },
+              "center_of_mass_mm": [
+                0.0,
+                40.8979,
+                -17.354
+              ]
+            }
+          ]
+        },
+        "waffling60_envelope": {
+          "individual_step_path": "export/waffling60_envelope.step",
+          "individual_step_bytes": 98780,
+          "solid_count": 5,
+          "total_volume_mm3": 83649.446652,
+          "total_volume_cm3": 83.649447,
+          "overall_bbox": {
+            "min_mm": [
+              -142.35,
+              -47.1,
+              -9.8014
+            ],
+            "max_mm": [
+              142.35,
+              48.66,
+              -5.0
+            ],
+            "size_mm": [
+              284.7,
+              95.76,
+              4.8014
+            ]
+          },
+          "solids": [
+            {
+              "name": "pcb_substrate",
+              "role": "pcb_substrate",
+              "assembly_solid_index": 12,
+              "is_valid": true,
+              "volume_mm3": 42673.878558,
+              "volume_cm3": 42.673879,
+              "area_mm2": 54831.1114,
+              "bbox": {
+                "min_mm": [
+                  -142.35,
+                  -47.1,
+                  -6.5914
+                ],
+                "max_mm": [
+                  142.35,
+                  47.1,
+                  -5.0
+                ],
+                "size_mm": [
+                  284.7,
+                  94.2,
+                  1.5914
+                ]
+              },
+              "center_of_mass_mm": [
+                -0.0,
+                -0.0,
+                -5.7957
+              ]
+            },
+            {
+              "name": "kailh_sockets",
+              "role": "pcb_keepout",
+              "assembly_solid_index": 13,
+              "is_valid": true,
+              "volume_mm3": 40541.469084,
+              "volume_cm3": 40.541469,
+              "area_mm2": 46115.6243,
+              "bbox": {
+                "min_mm": [
+                  -136.35,
+                  -41.1,
+                  -8.4
+                ],
+                "max_mm": [
+                  136.35,
+                  41.1,
+                  -6.5914
+                ],
+                "size_mm": [
+                  272.7,
+                  82.2,
+                  1.8086
+                ]
+              },
+              "center_of_mass_mm": [
+                0.0,
+                0.0,
+                -7.4957
+              ]
+            },
+            {
+              "name": "con301_usb",
+              "role": "pcb_keepout",
+              "assembly_solid_index": 14,
+              "is_valid": true,
+              "volume_mm3": 297.33546,
+              "volume_cm3": 0.297335,
+              "area_mm2": 283.0448,
+              "bbox": {
+                "min_mm": [
+                  -128.775,
+                  40.76,
+                  -9.8014
+                ],
+                "max_mm": [
+                  -119.835,
+                  48.66,
+                  -5.5914
+                ],
+                "size_mm": [
+                  8.94,
+                  7.9,
+                  4.21
+                ]
+              },
+              "center_of_mass_mm": [
+                -124.305,
+                44.71,
+                -7.6964
+              ]
+            },
+            {
+              "name": "con302_jst",
+              "role": "pcb_keepout",
+              "assembly_solid_index": 15,
+              "is_valid": true,
+              "volume_mm3": 87.7635,
+              "volume_cm3": 0.087764,
+              "area_mm2": 124.1145,
+              "bbox": {
+                "min_mm": [
+                  -97.0838,
+                  26.9411,
+                  -9.5464
+                ],
+                "max_mm": [
+                  -92.1338,
+                  32.9411,
+                  -6.5914
+                ],
+                "size_mm": [
+                  4.95,
+                  6.0,
+                  2.955
+                ]
+              },
+              "center_of_mass_mm": [
+                -94.6088,
+                29.9411,
+                -8.0689
+              ]
+            },
+            {
+              "name": "u301_mcu",
+              "role": "pcb_keepout",
+              "assembly_solid_index": 16,
+              "is_valid": true,
+              "volume_mm3": 49.00005,
+              "volume_cm3": 0.049,
+              "area_mm2": 215.7992,
+              "bbox": {
+                "min_mm": [
+                  -94.5177,
+                  6.3853,
+                  -7.0914
+                ],
+                "max_mm": [
+                  -84.6182,
+                  16.2848,
+                  -6.5914
+                ],
+                "size_mm": [
+                  9.8995,
+                  9.8995,
+                  0.5
+                ]
+              },
+              "center_of_mass_mm": [
+                -89.568,
+                11.335,
+                -6.8414
+              ]
+            }
+          ]
+        }
+      },
+      "totals": {
+        "cnc_shells_only_top_plus_bottom": {
+          "solid_count": 2,
+          "volume_mm3": 470599.362615,
+          "volume_cm3": 470.599363,
+          "mass_al6061_g": 1270.6183
+        },
+        "cnc_aluminum_top_bottom_plate": {
+          "solid_count": 3,
+          "volume_mm3": 493124.24674,
+          "volume_cm3": 493.124247,
+          "mass_al6061_g": 1331.4355
+        },
+        "cnc_al_shells_with_brass_plate": {
+          "solid_count": 3,
+          "volume_mm3": 493124.24674,
+          "volume_cm3": 493.124247,
+          "mass_brass_847_g": 1461.4041,
+          "mass_brass_849_g": 1461.8546
+        }
+      },
+      "expected_interference": {
+        "total_interfering_pairs": 0,
+        "tolerance_mm3": 0.0001,
+        "note": "All 17 solids in export/misc60_assembly.step have 0.000000 mm^3 pairwise interference."
+      },
+      "clearances_and_dfm_targets": {
+        "outer_envelope_mm": {
+          "width_x": 306.75,
+          "depth_y": 132.25,
+          "x_bounds": [
+            -153.375,
+            153.375
+          ],
+          "y_bounds": [
+            -60.125,
+            72.125
+          ],
+          "outer_r_front_mm": 10.0,
+          "outer_r_rear_mm": 1.0,
+          "typing_angle_deg": 7.5,
+          "front_height_at_crease_mm": 18.5
+        },
+        "keywell_wkl_mm": {
+          "width": 286.75,
+          "depth": 96.25,
+          "corner_r": 1.1,
+          "blocker_w": 18.05,
+          "blocker_d": 19.05,
+          "blocker_x_center_abs": 104.775
+        },
+        "bezel_widths_mm": {
+          "left": 10.0,
+          "right": 10.0,
+          "front": 12.0,
+          "rear": 24.0
+        },
+        "z_stackup_mm": {
+          "z_top": 7.7,
+          "z_plate_top": 0.0,
+          "plate_thickness": 1.5,
+          "z_plate_bot": -1.5,
+          "z_seam": -3.0,
+          "z_pcb_top": -5.0,
+          "pcb_thickness": 1.5914,
+          "z_pcb_bot": -6.5914,
+          "z_kailh_socket_bot": -8.4,
+          "z_jst_sh_bot": -9.5464,
+          "z_usb_c_onboard_bot": -9.8014,
+          "z_cavity_floor_main": -11.0,
+          "z_front_crease": -10.8,
+          "z_rear_ridge": -25.2697,
+          "z_wing_shelf": -13.4084,
+          "bezel_lip_mm": 7.7,
+          "mx_plate_top_to_pcb_top_mm": 5.0,
+          "kailh_socket_to_main_floor_mm": 2.6,
+          "jst_sh_to_main_floor_mm": 1.4536,
+          "con301_onboard_usb_to_rear_cavity_mm": 0.84
+        },
+        "usb_c_bay_and_cutout_mm": {
+          "slot_width": 10.0,
+          "slot_height": 4.25,
+          "slot_corner_r": 1.85,
+          "shell_width": 8.94,
+          "shell_height": 3.21,
+          "clearance_lateral_per_side": 0.53,
+          "clearance_vertical_per_side": 0.52,
+          "port_wall_thickness": 1.5,
+          "plug_pocket_opening_w_x_h": [
+            18.85,
+            12.76
+          ],
+          "plug_pocket_up_down": [
+            4.0,
+            8.76
+          ],
+          "udb_pocket_width_u": 22.0,
+          "udb_floor_w": 5.0,
+          "udb_standoff_h": 0.5,
+          "udb_standoff_od": 4.0,
+          "udb_w_pcb_bot": 5.5,
+          "udb_w_usb_center": 8.755
+        },
+        "wall_thicknesses_mm": {
+          "top_cavity_side_wall_left_right": 9.0,
+          "top_cavity_front_wall": 11.5,
+          "top_cavity_rear_wall": 22.625,
+          "top_chamfer_flr": 5.0,
+          "top_chamfer_rear": 0.4,
+          "seam_chamfer_per_half": 0.4,
+          "top_m3_blind_hole_to_outer": 5.2,
+          "bottom_m3_cb_shoulder": 3.0,
+          "bottom_m3_cb_to_outer_edge": 3.805,
+          "top_m2p5_blind_hole_to_z_top": 2.7,
+          "bottom_m2_blind_hole_to_w0": 1.5,
+          "front_floor_step1_min_wall_at_y_neg48_4": 2.95,
+          "front_floor_step2_min_wall_at_y_neg42_8": 2.69,
+          "front_floor_main_min_wall_at_y_neg37_8": 2.35,
+          "usb_c_port_wall": 1.5,
+          "rubber_foot_pocket_to_floor_cavity": 4.104
+        },
+        "fasteners": {
+          "case_m3_x8": {
+            "count": 8,
+            "spec": "M3x0.5 direct tap (top) / SHCS M3x8 DIN 912 (bottom)",
+            "top_tap_dia_mm": 2.5,
+            "top_tap_depth_mm": 5.5,
+            "bottom_thru_dia_mm": 3.3,
+            "bottom_cb_dia_mm": 6.0,
+            "bottom_cb_shoulder_z_mm": -6.0,
+            "coordinates": [
+              {
+                "id": "FL",
+                "x_mm": -146.57,
+                "y_mm": -52.022,
+                "z_seam_mm": -3.0,
+                "z_tap_end_mm": 2.5,
+                "z_cb_shoulder_mm": -6.0,
+                "z_ext_exit_mm": -11.4752,
+                "cb_depth_mm": 5.4752
+              },
+              {
+                "id": "FM1",
+                "x_mm": -55.0,
+                "y_mm": -53.125,
+                "z_seam_mm": -3.0,
+                "z_tap_end_mm": 2.5,
+                "z_cb_shoulder_mm": -6.0,
+                "z_ext_exit_mm": -11.33,
+                "cb_depth_mm": 5.33
+              },
+              {
+                "id": "FM2",
+                "x_mm": 55.0,
+                "y_mm": -53.125,
+                "z_seam_mm": -3.0,
+                "z_tap_end_mm": 2.5,
+                "z_cb_shoulder_mm": -6.0,
+                "z_ext_exit_mm": -11.33,
+                "cb_depth_mm": 5.33
+              },
+              {
+                "id": "FR",
+                "x_mm": 146.57,
+                "y_mm": -52.022,
+                "z_seam_mm": -3.0,
+                "z_tap_end_mm": 2.5,
+                "z_cb_shoulder_mm": -6.0,
+                "z_ext_exit_mm": -11.4752,
+                "cb_depth_mm": 5.4752
+              },
+              {
+                "id": "RL",
+                "x_mm": -146.57,
+                "y_mm": 64.022,
+                "z_seam_mm": -3.0,
+                "z_tap_end_mm": 2.5,
+                "z_cb_shoulder_mm": -6.0,
+                "z_ext_exit_mm": -13.4084,
+                "cb_depth_mm": 7.4084
+              },
+              {
+                "id": "RM1",
+                "x_mm": -55.0,
+                "y_mm": 64.022,
+                "z_seam_mm": -3.0,
+                "z_tap_end_mm": 2.5,
+                "z_cb_shoulder_mm": -6.0,
+                "z_ext_exit_mm": -16.6261,
+                "cb_depth_mm": 10.6261
+              },
+              {
+                "id": "RM2",
+                "x_mm": 55.0,
+                "y_mm": 64.022,
+                "z_seam_mm": -3.0,
+                "z_tap_end_mm": 2.5,
+                "z_cb_shoulder_mm": -6.0,
+                "z_ext_exit_mm": -16.6261,
+                "cb_depth_mm": 10.6261
+              },
+              {
+                "id": "RR",
+                "x_mm": 146.57,
+                "y_mm": 64.022,
+                "z_seam_mm": -3.0,
+                "z_tap_end_mm": 2.5,
+                "z_cb_shoulder_mm": -6.0,
+                "z_ext_exit_mm": -13.4084,
+                "cb_depth_mm": 7.4084
+              }
+            ]
+          },
+          "plate_tabs_m2p5": {
+            "count": 5,
+            "spec": "M2.5x0.45 direct tap (top) / BHCS",
+            "top_tap_dia_mm": 2.075,
+            "top_tap_depth_mm": 5.0,
+            "plate_hole_dia_mm": 2.7,
+            "tab_width_mm": 12.0,
+            "pocket_clearance_mm": 0.5,
+            "button_head_z_mm": -2.82,
+            "clearance_above_seam_mm": 0.18,
+            "coordinates": [
+              {
+                "id": "RL",
+                "x_mm": -104.775,
+                "y_mm": 52.5,
+                "side": "REAR",
+                "z_mouth_mm": 0.0
+              },
+              {
+                "id": "RC",
+                "x_mm": 0.0,
+                "y_mm": 52.5,
+                "side": "REAR",
+                "z_mouth_mm": 0.0
+              },
+              {
+                "id": "RR",
+                "x_mm": 104.775,
+                "y_mm": 52.5,
+                "side": "REAR",
+                "z_mouth_mm": 0.0
+              },
+              {
+                "id": "FL",
+                "x_mm": -104.775,
+                "y_mm": -51.625,
+                "side": "FRONT",
+                "z_mouth_mm": 0.0
+              },
+              {
+                "id": "FR",
+                "x_mm": 104.775,
+                "y_mm": -51.625,
+                "side": "FRONT",
+                "z_mouth_mm": 0.0
+              }
+            ]
+          },
+          "udb_c3_m2": {
+            "count": 4,
+            "spec": "M2x0.4 direct tap normal to 7.5 deg plane",
+            "tap_dia_mm": 1.6,
+            "tap_depth_mm": 3.5,
+            "pitch_x_mm": 14.0,
+            "pitch_y_mm": 12.5,
+            "coordinates": [
+              {
+                "id": "UDB_1",
+                "u_mm": -7.0,
+                "v_mm": -19.0,
+                "w_mouth_mm": 5.5,
+                "xyz_mouth_mm": [
+                  -7.0,
+                  34.6379,
+                  -17.3367
+                ]
+              },
+              {
+                "id": "UDB_2",
+                "u_mm": 7.0,
+                "v_mm": -19.0,
+                "w_mouth_mm": 5.5,
+                "xyz_mouth_mm": [
+                  7.0,
+                  34.6379,
+                  -17.3367
+                ]
+              },
+              {
+                "id": "UDB_3",
+                "u_mm": -7.0,
+                "v_mm": -6.5,
+                "w_mouth_mm": 5.5,
+                "xyz_mouth_mm": [
+                  -7.0,
+                  47.0309,
+                  -18.9683
+                ]
+              },
+              {
+                "id": "UDB_4",
+                "u_mm": 7.0,
+                "v_mm": -6.5,
+                "w_mouth_mm": 5.5,
+                "xyz_mouth_mm": [
+                  7.0,
+                  47.0309,
+                  -18.9683
+                ]
+              }
+            ]
+          }
+        },
+        "alignment_pins_and_slots": {
+          "count": 6,
+          "locations": [
+            {
+              "id": "left",
+              "x_mm": -148.875,
+              "y_mm": 0.0,
+              "orientation": "Y",
+              "pin_lwh_mm": [
+                8.0,
+                2.0,
+                1.0
+              ],
+              "pin_r_mm": 1.0,
+              "pin_top_chamfer_mm": 0.2,
+              "slot_lwd_mm": [
+                8.3,
+                2.3,
+                1.2
+              ],
+              "slot_r_mm": 1.15,
+              "radial_clearance_mm": 0.15,
+              "vertical_clearance_mm": 0.2
+            },
+            {
+              "id": "right",
+              "x_mm": 148.875,
+              "y_mm": 0.0,
+              "orientation": "Y",
+              "pin_lwh_mm": [
+                8.0,
+                2.0,
+                1.0
+              ],
+              "pin_r_mm": 1.0,
+              "pin_top_chamfer_mm": 0.2,
+              "slot_lwd_mm": [
+                8.3,
+                2.3,
+                1.2
+              ],
+              "slot_r_mm": 1.15,
+              "radial_clearance_mm": 0.15,
+              "vertical_clearance_mm": 0.2
+            },
+            {
+              "id": "front_L",
+              "x_mm": -76.5,
+              "y_mm": -54.375,
+              "orientation": "X",
+              "pin_lwh_mm": [
+                8.0,
+                2.0,
+                1.0
+              ],
+              "pin_r_mm": 1.0,
+              "pin_top_chamfer_mm": 0.2,
+              "slot_lwd_mm": [
+                8.3,
+                2.3,
+                1.2
+              ],
+              "slot_r_mm": 1.15,
+              "radial_clearance_mm": 0.15,
+              "vertical_clearance_mm": 0.2
+            },
+            {
+              "id": "front_R",
+              "x_mm": 76.5,
+              "y_mm": -54.375,
+              "orientation": "X",
+              "pin_lwh_mm": [
+                8.0,
+                2.0,
+                1.0
+              ],
+              "pin_r_mm": 1.0,
+              "pin_top_chamfer_mm": 0.2,
+              "slot_lwd_mm": [
+                8.3,
+                2.3,
+                1.2
+              ],
+              "slot_r_mm": 1.15,
+              "radial_clearance_mm": 0.15,
+              "vertical_clearance_mm": 0.2
+            },
+            {
+              "id": "rear_L",
+              "x_mm": -76.5,
+              "y_mm": 55.625,
+              "orientation": "X",
+              "pin_lwh_mm": [
+                8.0,
+                2.0,
+                1.0
+              ],
+              "pin_r_mm": 1.0,
+              "pin_top_chamfer_mm": 0.2,
+              "slot_lwd_mm": [
+                8.3,
+                2.3,
+                1.2
+              ],
+              "slot_r_mm": 1.15,
+              "radial_clearance_mm": 0.15,
+              "vertical_clearance_mm": 0.2
+            },
+            {
+              "id": "rear_R",
+              "x_mm": 76.5,
+              "y_mm": 55.625,
+              "orientation": "X",
+              "pin_lwh_mm": [
+                8.0,
+                2.0,
+                1.0
+              ],
+              "pin_r_mm": 1.0,
+              "pin_top_chamfer_mm": 0.2,
+              "slot_lwd_mm": [
+                8.3,
+                2.3,
+                1.2
+              ],
+              "slot_r_mm": 1.15,
+              "radial_clearance_mm": 0.15,
+              "vertical_clearance_mm": 0.2
+            }
+          ]
+        },
+        "rubber_feet": {
+          "count": 4,
+          "locations": [
+            {
+              "id": "FL",
+              "u_mm": -136.375,
+              "v_mm": -102.8565,
+              "w_plane_mm": 0.0,
+              "xyz_mm": [
+                -136.375,
+                -49.2191,
+                -11.8442
+              ],
+              "diameter_mm": 8.5,
+              "depth_mm": 0.6
+            },
+            {
+              "id": "FR",
+              "u_mm": 136.375,
+              "v_mm": -102.8565,
+              "w_plane_mm": 0.0,
+              "xyz_mm": [
+                136.375,
+                -49.2191,
+                -11.8442
+              ],
+              "diameter_mm": 8.5,
+              "depth_mm": 0.6
+            },
+            {
+              "id": "RL",
+              "u_mm": -114.4901,
+              "v_mm": -8.0,
+              "w_plane_mm": 0.0,
+              "xyz_mm": [
+                -114.4901,
+                44.8259,
+                -24.2255
+              ],
+              "diameter_mm": 8.5,
+              "depth_mm": 0.6
+            },
+            {
+              "id": "RR",
+              "u_mm": 114.4901,
+              "v_mm": -8.0,
+              "w_plane_mm": 0.0,
+              "xyz_mm": [
+                114.4901,
+                44.8259,
+                -24.2255
+              ],
+              "diameter_mm": 8.5,
+              "depth_mm": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "3dp": {
+      "variant_id": "3dp",
+      "assembly_step_path": "export/3dp_jlc/misc60_3dp_assembly.step",
+      "assembly_step_bytes": 5963376,
+      "expected_total_solid_count": 34,
+      "solid_count_breakdown": {
+        "top_case_3dp": 1,
+        "bottom_case_3dp": 1,
+        "plate_3dp_m3": 1,
+        "udb_c3_mounted": 9,
+        "waffling60_envelope": 5,
+        "heat_set_inserts_total": 17,
+        "heat_set_inserts_m3x4x3_case": 8,
+        "heat_set_inserts_m3x4x3_plate_tab": 5,
+        "heat_set_inserts_m2x3p2x3_udb": 4
+      },
+      "overall_assembly_bbox": {
+        "min_mm": [
+          -153.375,
+          -60.125,
+          -25.2697
+        ],
+        "max_mm": [
+          153.375,
+          72.125,
+          7.7
+        ],
+        "size_mm": [
+          306.75,
+          132.25,
+          32.9697
+        ]
+      },
+      "step_product_labels": [
+        "miscellaneous60_3dp_jlc",
+        "top_case_3dp",
+        "bottom_case_3dp",
+        "plate_3dp_m3",
+        "udb_c3",
+        "waffling60_envelope",
+        "heat_set_inserts_preview",
+        "CASE_FL_M3x4x3",
+        "CASE_FM1_M3x4x3",
+        "CASE_FM2_M3x4x3",
+        "CASE_FR_M3x4x3",
+        "CASE_RL_M3x4x3",
+        "CASE_RM1_M3x4x3",
+        "CASE_RM2_M3x4x3",
+        "CASE_RR_M3x4x3",
+        "TAB_RL_M3x4x3",
+        "TAB_RC_M3x4x3",
+        "TAB_RR_M3x4x3",
+        "TAB_FL_M3x4x3",
+        "TAB_FR_M3x4x3",
+        "UDB_1_M2x3.2x3.0",
+        "UDB_2_M2x3.2x3.0",
+        "UDB_3_M2x3.2x3.0",
+        "UDB_4_M2x3.2x3.0"
+      ],
+      "total_assembly_geometry_volume_mm3": 576924.627439,
+      "total_assembly_geometry_volume_cm3": 576.924627,
+      "parts": {
+        "top_case_3dp": {
+          "name": "top_case_3dp",
+          "role": "top_case",
+          "assembly_solid_index": 0,
+          "is_valid": true,
+          "volume_mm3": 132087.537335,
+          "volume_cm3": 132.087537,
+          "area_mm2": 44176.2042,
+          "bbox": {
+            "min_mm": [
+              -153.375,
+              -60.125,
+              -3.0
+            ],
+            "max_mm": [
+              153.375,
+              72.125,
+              7.7
+            ],
+            "size_mm": [
+              306.75,
+              132.25,
+              10.7
+            ]
+          },
+          "center_of_mass_mm": [
+            0.0,
+            19.369,
+            2.3334
+          ],
+          "individual_step_path": "export/3dp_jlc/misc60_top_wkl_3dp.step",
+          "individual_step_bytes": 567698,
+          "individual_step_volume_mm3": 132087.537335,
+          "mass_mjf_pa12_g": 133.4084,
+          "mass_sla_9000r_g": 155.8633,
+          "delta_vs_cnc_volume_mm3": -533.466734
+        },
+        "bottom_case_3dp": {
+          "name": "bottom_case_3dp",
+          "role": "bottom_case",
+          "assembly_solid_index": 1,
+          "is_valid": true,
+          "volume_mm3": 337693.614154,
+          "volume_cm3": 337.693614,
+          "area_mm2": 97825.2024,
+          "bbox": {
+            "min_mm": [
+              -153.375,
+              -60.125,
+              -25.2697
+            ],
+            "max_mm": [
+              153.375,
+              72.125,
+              -2.0
+            ],
+            "size_mm": [
+              306.75,
+              132.25,
+              23.2697
+            ]
+          },
+          "center_of_mass_mm": [
+            0.0,
+            20.4299,
+            -13.0639
+          ],
+          "individual_step_path": "export/3dp_jlc/misc60_bottom_3dp.step",
+          "individual_step_bytes": 607415,
+          "individual_step_volume_mm3": 337693.613849,
+          "step_roundtrip_delta_mm3": 0.000305,
+          "mass_mjf_pa12_g": 341.0706,
+          "mass_sla_9000r_g": 398.4785,
+          "delta_vs_cnc_volume_mm3": -284.744392
+        },
+        "plate_3dp_m3": {
+          "name": "plate_3dp_m3",
+          "role": "plate",
+          "assembly_solid_index": 2,
+          "is_valid": true,
+          "volume_mm3": 22534.50719,
+          "volume_cm3": 22.534507,
+          "area_mm2": 36720.3847,
+          "bbox": {
+            "min_mm": [
+              -142.875,
+              -54.625,
+              -1.5
+            ],
+            "max_mm": [
+              142.875,
+              56.0,
+              0.0
+            ],
+            "size_mm": [
+              285.75,
+              110.625,
+              1.5
+            ]
+          },
+          "center_of_mass_mm": [
+            -1.5575,
+            -4.0396,
+            -0.75
+          ],
+          "individual_step_path": "export/3dp_jlc/misc60_plate_mx_wkl_3dp_m3.step",
+          "individual_step_bytes": 2394372,
+          "individual_step_volume_mm3": 22534.50719,
+          "dxf_path": "export/3dp_jlc/misc60_plate_mx_wkl_3dp_m3.dxf",
+          "mass_al6061_recommended_g": 60.8432,
+          "mass_mjf_pa12_ref_g": 22.7599,
+          "mass_sla_9000r_ref_g": 26.5907,
+          "mass_brass_847_g": 190.8673,
+          "mass_brass_849_g": 191.318,
+          "delta_vs_cnc_volume_mm3": 9.623065
+        }
+      },
+      "heat_set_inserts_groups": {
+        "individual_step_path": "export/3dp_jlc/heat_set_inserts_preview.step",
+        "individual_step_bytes": 170883,
+        "overall_bbox": {
+          "min_mm": [
+            -148.57,
+            -55.475,
+            -22.1515
+          ],
+          "max_mm": [
+            148.57,
+            66.022,
+            3.0
+          ],
+          "size_mm": [
+            297.14,
+            121.497,
+            25.1515
+          ]
+        },
+        "m3x4x3_case_8x": {
+          "sku": "M3x4x3",
+          "count": 8,
+          "od_mm": 4.0,
+          "preview_id_mm": 2.6,
+          "length_mm": 3.0,
+          "per_insert_volume_mm3": 21.771237,
+          "group_volume_mm3": 174.169896,
+          "group_volume_cm3": 0.17417,
+          "group_mass_brass_847_g": 1.4752,
+          "group_mass_brass_849_g": 1.4787
+        },
+        "m3x4x3_plate_tab_5x": {
+          "sku": "M3x4x3",
+          "count": 5,
+          "od_mm": 4.0,
+          "preview_id_mm": 2.6,
+          "length_mm": 3.0,
+          "per_insert_volume_mm3": 21.771237,
+          "group_volume_mm3": 108.856185,
+          "group_volume_cm3": 0.108856,
+          "group_mass_brass_847_g": 0.922,
+          "group_mass_brass_849_g": 0.9242
+        },
+        "m3x4x3_total_13x": {
+          "sku": "M3x4x3",
+          "count": 13,
+          "group_volume_mm3": 283.026081,
+          "group_volume_cm3": 0.283026,
+          "group_mass_brass_847_g": 2.3972,
+          "group_mass_brass_849_g": 2.4029
+        },
+        "m2x3p2x3_udb_4x": {
+          "sku": "M2x3.2x3.0",
+          "count": 4,
+          "od_mm": 3.2,
+          "preview_id_mm": 1.6,
+          "length_mm": 3.0,
+          "per_insert_volume_mm3": 18.095574,
+          "group_volume_mm3": 72.382296,
+          "group_volume_cm3": 0.072382,
+          "group_mass_brass_847_g": 0.6131,
+          "group_mass_brass_849_g": 0.6145
+        },
+        "all_17x_total": {
+          "count": 17,
+          "total_volume_mm3": 355.408377,
+          "total_volume_cm3": 0.355408,
+          "total_mass_brass_847_g": 3.0103,
+          "total_mass_brass_849_g": 3.0174
+        }
+      },
+      "reference_assemblies": {
+        "udb_c3_mounted": {
+          "solid_count": 9,
+          "total_volume_mm3": 604.113731,
+          "total_volume_cm3": 0.604114,
+          "identical_to_cnc": true
+        },
+        "waffling60_envelope": {
+          "solid_count": 5,
+          "total_volume_mm3": 83649.446652,
+          "total_volume_cm3": 83.649447,
+          "identical_to_cnc": true
+        }
+      },
+      "totals": {
+        "shells_only_top_plus_bottom": {
+          "solid_count": 2,
+          "volume_mm3": 469781.151489,
+          "volume_cm3": 469.781151,
+          "mass_mjf_pa12_g": 474.479,
+          "mass_sla_9000r_g": 554.3418
+        },
+        "shells_plus_17_brass_inserts": {
+          "solid_count": 19,
+          "volume_mm3": 470136.559866,
+          "volume_cm3": 470.13656,
+          "mass_mjf_pa12_brass_847_g": 477.4893,
+          "mass_mjf_pa12_brass_849_g": 477.4964,
+          "mass_sla_9000r_brass_847_g": 557.3521,
+          "mass_sla_9000r_brass_849_g": 557.3592
+        },
+        "full_kit_with_al6061_plate_recommended": {
+          "solid_count": 20,
+          "volume_mm3": 492671.067056,
+          "volume_cm3": 492.671067,
+          "mass_mjf_pa12_al_plate_brass_847_g": 538.3325,
+          "mass_mjf_pa12_al_plate_brass_849_g": 538.3396,
+          "mass_sla_9000r_al_plate_brass_847_g": 618.1953,
+          "mass_sla_9000r_al_plate_brass_849_g": 618.2024,
+          "note": "docs/verification_3dp_report.md uses CNC plate mass (60.82 g) for Full Kit w/ Al 6061 Plate (538.31 g MJF / 618.18 g SLA); using the 3DP M3 plate volume (22.5345 cm^3 -> 60.84 g) shifts total by +0.026 g."
+        },
+        "full_kit_with_brass_plate_fusion_studio_equiv": {
+          "solid_count": 20,
+          "mass_mjf_pa12_brass_plate_847_g": 668.3566,
+          "mass_mjf_pa12_brass_plate_849_g": 668.8144
+        },
+        "all_printed_ref_plus_17_inserts": {
+          "solid_count": 20,
+          "volume_mm3": 492671.067056,
+          "volume_cm3": 492.671067,
+          "mass_mjf_pa12_brass_847_g": 500.2491,
+          "mass_sla_9000r_brass_847_g": 583.9428
+        }
+      },
+      "expected_interference": {
+        "structural_interfering_pairs": 0,
+        "expected_press_in_insert_overlaps": 17,
+        "note": "top_3dp vs bottom_3dp vs plate_3dp vs udb_c3 vs waffling60_envelope all = 0.000000 mm^3; 17 heat-set insert preview solids intentionally overlap their smaller pre-melt CAD bores (13x M3x4x3 OD 4.0 in \u00d83.60 bore, 4x M2x3.2x3.0 OD 3.2 in \u00d83.00 bore -> 2.922 mm^3 each).",
+        "expected_m3_melt_overlap_max_mm3": 7.1628,
+        "expected_m2_melt_overlap_mm3": 2.9217
+      },
+      "dfm_targets": {
+        "top_case_m3_inserts_13x": {
+          "sku": "M3x4x3",
+          "count": 13,
+          "cad_bore_dia_mm": 3.6,
+          "cad_bore_depth_mm": 5.0,
+          "lead_in_chamfer_mm": 0.3,
+          "lead_in_angle_deg": 45.0,
+          "min_radial_wall_req_mm": 3.0,
+          "actual_min_radial_wall_mm": 3.05,
+          "actual_min_radial_wall_location": "CASE_FM1 / CASE_FM2 -> front cavity (-48.625) after -0.35 mm shift to Y=-53.475",
+          "rear_tabs_shifted_y_mm": 53.0,
+          "rear_tabs_shift_delta_mm": 0.5,
+          "rear_tabs_wall_to_keywell_mm": 3.075,
+          "front_tabs_y_mm": -51.625,
+          "front_tabs_perp_wall_to_5x45_bevel_mm": 3.111,
+          "min_top_wall_case_holes_mm": 5.7,
+          "min_top_wall_tab_holes_mm": 2.7,
+          "fm1_fm2_shifted_y_mm": -53.475,
+          "fm1_fm2_shift_delta_mm": -0.35,
+          "per_hole": [
+            {
+              "id": "CASE_FL",
+              "step_label": "CASE_FL_M3x4x3",
+              "sku": "M3x4x3",
+              "center_xy_mm": [
+                -146.57,
+                -52.022
+              ],
+              "mouth_z_mm": -3.0,
+              "blind_hole_dia_mm": 3.6,
+              "blind_hole_depth_mm": 5.0,
+              "hole_tip_z_mm": 2.0,
+              "lead_in_chamfer_mm": 0.3,
+              "roof_wall_to_z_top_mm": 5.7,
+              "radial_wall_outer_x_mm": 5.005,
+              "radial_wall_front_mm": 6.303,
+              "radial_wall_rear_mm": 122.347,
+              "preview_solid_volume_mm3": 21.771237,
+              "preview_solid_bbox": {
+                "min_mm": [
+                  -148.57,
+                  -54.022,
+                  -3.0
+                ],
+                "max_mm": [
+                  -144.57,
+                  -50.022,
+                  0.0
+                ],
+                "size_mm": [
+                  4.0,
+                  4.0,
+                  3.0
+                ]
+              },
+              "radial_wall_cavity_y_mm": 1.597,
+              "radial_wall_r10_corner_mm": 4.4843,
+              "radial_wall_r3_cavity_corner_mm": 3.4407
+            },
+            {
+              "id": "CASE_FM1",
+              "step_label": "CASE_FM1_M3x4x3",
+              "sku": "M3x4x3",
+              "center_xy_mm": [
+                -55.0,
+                -53.475
+              ],
+              "mouth_z_mm": -3.0,
+              "blind_hole_dia_mm": 3.6,
+              "blind_hole_depth_mm": 5.0,
+              "hole_tip_z_mm": 2.0,
+              "lead_in_chamfer_mm": 0.3,
+              "roof_wall_to_z_top_mm": 5.7,
+              "radial_wall_outer_x_mm": 96.575,
+              "radial_wall_front_mm": 4.85,
+              "radial_wall_rear_mm": 123.8,
+              "preview_solid_volume_mm3": 21.771237,
+              "preview_solid_bbox": {
+                "min_mm": [
+                  -57.0,
+                  -55.475,
+                  -3.0
+                ],
+                "max_mm": [
+                  -53.0,
+                  -51.475,
+                  0.0
+                ],
+                "size_mm": [
+                  4.0,
+                  4.0,
+                  3.0
+                ]
+              },
+              "radial_wall_cavity_y_mm": 3.05
+            },
+            {
+              "id": "CASE_FM2",
+              "step_label": "CASE_FM2_M3x4x3",
+              "sku": "M3x4x3",
+              "center_xy_mm": [
+                55.0,
+                -53.475
+              ],
+              "mouth_z_mm": -3.0,
+              "blind_hole_dia_mm": 3.6,
+              "blind_hole_depth_mm": 5.0,
+              "hole_tip_z_mm": 2.0,
+              "lead_in_chamfer_mm": 0.3,
+              "roof_wall_to_z_top_mm": 5.7,
+              "radial_wall_outer_x_mm": 96.575,
+              "radial_wall_front_mm": 4.85,
+              "radial_wall_rear_mm": 123.8,
+              "preview_solid_volume_mm3": 21.771237,
+              "preview_solid_bbox": {
+                "min_mm": [
+                  53.0,
+                  -55.475,
+                  -3.0
+                ],
+                "max_mm": [
+                  57.0,
+                  -51.475,
+                  0.0
+                ],
+                "size_mm": [
+                  4.0,
+                  4.0,
+                  3.0
+                ]
+              },
+              "radial_wall_cavity_y_mm": 3.05
+            },
+            {
+              "id": "CASE_FR",
+              "step_label": "CASE_FR_M3x4x3",
+              "sku": "M3x4x3",
+              "center_xy_mm": [
+                146.57,
+                -52.022
+              ],
+              "mouth_z_mm": -3.0,
+              "blind_hole_dia_mm": 3.6,
+              "blind_hole_depth_mm": 5.0,
+              "hole_tip_z_mm": 2.0,
+              "lead_in_chamfer_mm": 0.3,
+              "roof_wall_to_z_top_mm": 5.7,
+              "radial_wall_outer_x_mm": 5.005,
+              "radial_wall_front_mm": 6.303,
+              "radial_wall_rear_mm": 122.347,
+              "preview_solid_volume_mm3": 21.771237,
+              "preview_solid_bbox": {
+                "min_mm": [
+                  144.57,
+                  -54.022,
+                  -3.0
+                ],
+                "max_mm": [
+                  148.57,
+                  -50.022,
+                  0.0
+                ],
+                "size_mm": [
+                  4.0,
+                  4.0,
+                  3.0
+                ]
+              },
+              "radial_wall_cavity_y_mm": 1.597,
+              "radial_wall_r10_corner_mm": 4.4843,
+              "radial_wall_r3_cavity_corner_mm": 3.4407
+            },
+            {
+              "id": "CASE_RL",
+              "step_label": "CASE_RL_M3x4x3",
+              "sku": "M3x4x3",
+              "center_xy_mm": [
+                -146.57,
+                64.022
+              ],
+              "mouth_z_mm": -3.0,
+              "blind_hole_dia_mm": 3.6,
+              "blind_hole_depth_mm": 5.0,
+              "hole_tip_z_mm": 2.0,
+              "lead_in_chamfer_mm": 0.3,
+              "roof_wall_to_z_top_mm": 5.7,
+              "radial_wall_outer_x_mm": 5.005,
+              "radial_wall_front_mm": 122.347,
+              "radial_wall_rear_mm": 6.303,
+              "preview_solid_volume_mm3": 21.771237,
+              "preview_solid_bbox": {
+                "min_mm": [
+                  -148.57,
+                  62.022,
+                  -3.0
+                ],
+                "max_mm": [
+                  -144.57,
+                  66.022,
+                  0.0
+                ],
+                "size_mm": [
+                  4.0,
+                  4.0,
+                  3.0
+                ]
+              },
+              "radial_wall_cavity_y_mm": 12.722
+            },
+            {
+              "id": "CASE_RM1",
+              "step_label": "CASE_RM1_M3x4x3",
+              "sku": "M3x4x3",
+              "center_xy_mm": [
+                -55.0,
+                64.022
+              ],
+              "mouth_z_mm": -3.0,
+              "blind_hole_dia_mm": 3.6,
+              "blind_hole_depth_mm": 5.0,
+              "hole_tip_z_mm": 2.0,
+              "lead_in_chamfer_mm": 0.3,
+              "roof_wall_to_z_top_mm": 5.7,
+              "radial_wall_outer_x_mm": 96.575,
+              "radial_wall_front_mm": 122.347,
+              "radial_wall_rear_mm": 6.303,
+              "preview_solid_volume_mm3": 21.771237,
+              "preview_solid_bbox": {
+                "min_mm": [
+                  -57.0,
+                  62.022,
+                  -3.0
+                ],
+                "max_mm": [
+                  -53.0,
+                  66.022,
+                  0.0
+                ],
+                "size_mm": [
+                  4.0,
+                  4.0,
+                  3.0
+                ]
+              },
+              "radial_wall_cavity_y_mm": 12.722
+            },
+            {
+              "id": "CASE_RM2",
+              "step_label": "CASE_RM2_M3x4x3",
+              "sku": "M3x4x3",
+              "center_xy_mm": [
+                55.0,
+                64.022
+              ],
+              "mouth_z_mm": -3.0,
+              "blind_hole_dia_mm": 3.6,
+              "blind_hole_depth_mm": 5.0,
+              "hole_tip_z_mm": 2.0,
+              "lead_in_chamfer_mm": 0.3,
+              "roof_wall_to_z_top_mm": 5.7,
+              "radial_wall_outer_x_mm": 96.575,
+              "radial_wall_front_mm": 122.347,
+              "radial_wall_rear_mm": 6.303,
+              "preview_solid_volume_mm3": 21.771237,
+              "preview_solid_bbox": {
+                "min_mm": [
+                  53.0,
+                  62.022,
+                  -3.0
+                ],
+                "max_mm": [
+                  57.0,
+                  66.022,
+                  0.0
+                ],
+                "size_mm": [
+                  4.0,
+                  4.0,
+                  3.0
+                ]
+              },
+              "radial_wall_cavity_y_mm": 12.722
+            },
+            {
+              "id": "CASE_RR",
+              "step_label": "CASE_RR_M3x4x3",
+              "sku": "M3x4x3",
+              "center_xy_mm": [
+                146.57,
+                64.022
+              ],
+              "mouth_z_mm": -3.0,
+              "blind_hole_dia_mm": 3.6,
+              "blind_hole_depth_mm": 5.0,
+              "hole_tip_z_mm": 2.0,
+              "lead_in_chamfer_mm": 0.3,
+              "roof_wall_to_z_top_mm": 5.7,
+              "radial_wall_outer_x_mm": 5.005,
+              "radial_wall_front_mm": 122.347,
+              "radial_wall_rear_mm": 6.303,
+              "preview_solid_volume_mm3": 21.771237,
+              "preview_solid_bbox": {
+                "min_mm": [
+                  144.57,
+                  62.022,
+                  -3.0
+                ],
+                "max_mm": [
+                  148.57,
+                  66.022,
+                  0.0
+                ],
+                "size_mm": [
+                  4.0,
+                  4.0,
+                  3.0
+                ]
+              },
+              "radial_wall_cavity_y_mm": 12.722
+            },
+            {
+              "id": "TAB_RL",
+              "step_label": "TAB_RL_M3x4x3",
+              "sku": "M3x4x3",
+              "center_xy_mm": [
+                -104.775,
+                53.0
+              ],
+              "mouth_z_mm": 0.0,
+              "blind_hole_dia_mm": 3.6,
+              "blind_hole_depth_mm": 5.0,
+              "hole_tip_z_mm": 5.0,
+              "lead_in_chamfer_mm": 0.3,
+              "roof_wall_to_z_top_mm": 2.7,
+              "radial_wall_outer_x_mm": 46.8,
+              "radial_wall_front_mm": 111.325,
+              "radial_wall_rear_mm": 17.325,
+              "preview_solid_volume_mm3": 21.771237,
+              "preview_solid_bbox": {
+                "min_mm": [
+                  -106.775,
+                  51.0,
+                  0.0
+                ],
+                "max_mm": [
+                  -102.775,
+                  55.0,
+                  3.0
+                ],
+                "size_mm": [
+                  4.0,
+                  4.0,
+                  3.0
+                ]
+              },
+              "radial_wall_keywell_mm": 3.075
+            },
+            {
+              "id": "TAB_RC",
+              "step_label": "TAB_RC_M3x4x3",
+              "sku": "M3x4x3",
+              "center_xy_mm": [
+                0.0,
+                53.0
+              ],
+              "mouth_z_mm": 0.0,
+              "blind_hole_dia_mm": 3.6,
+              "blind_hole_depth_mm": 5.0,
+              "hole_tip_z_mm": 5.0,
+              "lead_in_chamfer_mm": 0.3,
+              "roof_wall_to_z_top_mm": 2.7,
+              "radial_wall_outer_x_mm": 151.575,
+              "radial_wall_front_mm": 111.325,
+              "radial_wall_rear_mm": 17.325,
+              "preview_solid_volume_mm3": 21.771237,
+              "preview_solid_bbox": {
+                "min_mm": [
+                  -2.0,
+                  51.0,
+                  0.0
+                ],
+                "max_mm": [
+                  2.0,
+                  55.0,
+                  3.0
+                ],
+                "size_mm": [
+                  4.0,
+                  4.0,
+                  3.0
+                ]
+              },
+              "radial_wall_keywell_mm": 3.075
+            },
+            {
+              "id": "TAB_RR",
+              "step_label": "TAB_RR_M3x4x3",
+              "sku": "M3x4x3",
+              "center_xy_mm": [
+                104.775,
+                53.0
+              ],
+              "mouth_z_mm": 0.0,
+              "blind_hole_dia_mm": 3.6,
+              "blind_hole_depth_mm": 5.0,
+              "hole_tip_z_mm": 5.0,
+              "lead_in_chamfer_mm": 0.3,
+              "roof_wall_to_z_top_mm": 2.7,
+              "radial_wall_outer_x_mm": 46.8,
+              "radial_wall_front_mm": 111.325,
+              "radial_wall_rear_mm": 17.325,
+              "preview_solid_volume_mm3": 21.771237,
+              "preview_solid_bbox": {
+                "min_mm": [
+                  102.775,
+                  51.0,
+                  0.0
+                ],
+                "max_mm": [
+                  106.775,
+                  55.0,
+                  3.0
+                ],
+                "size_mm": [
+                  4.0,
+                  4.0,
+                  3.0
+                ]
+              },
+              "radial_wall_keywell_mm": 3.075
+            },
+            {
+              "id": "TAB_FL",
+              "step_label": "TAB_FL_M3x4x3",
+              "sku": "M3x4x3",
+              "center_xy_mm": [
+                -104.775,
+                -51.625
+              ],
+              "mouth_z_mm": 0.0,
+              "blind_hole_dia_mm": 3.6,
+              "blind_hole_depth_mm": 5.0,
+              "hole_tip_z_mm": 5.0,
+              "lead_in_chamfer_mm": 0.3,
+              "roof_wall_to_z_top_mm": 2.7,
+              "radial_wall_outer_x_mm": 46.8,
+              "radial_wall_front_mm": 6.7,
+              "radial_wall_rear_mm": 121.95,
+              "preview_solid_volume_mm3": 21.771237,
+              "preview_solid_bbox": {
+                "min_mm": [
+                  -106.775,
+                  -53.625,
+                  0.0
+                ],
+                "max_mm": [
+                  -102.775,
+                  -49.625,
+                  3.0
+                ],
+                "size_mm": [
+                  4.0,
+                  4.0,
+                  3.0
+                ]
+              },
+              "radial_wall_5x45_bevel_perp_mm": 3.1113
+            },
+            {
+              "id": "TAB_FR",
+              "step_label": "TAB_FR_M3x4x3",
+              "sku": "M3x4x3",
+              "center_xy_mm": [
+                104.775,
+                -51.625
+              ],
+              "mouth_z_mm": 0.0,
+              "blind_hole_dia_mm": 3.6,
+              "blind_hole_depth_mm": 5.0,
+              "hole_tip_z_mm": 5.0,
+              "lead_in_chamfer_mm": 0.3,
+              "roof_wall_to_z_top_mm": 2.7,
+              "radial_wall_outer_x_mm": 46.8,
+              "radial_wall_front_mm": 6.7,
+              "radial_wall_rear_mm": 121.95,
+              "preview_solid_volume_mm3": 21.771237,
+              "preview_solid_bbox": {
+                "min_mm": [
+                  102.775,
+                  -53.625,
+                  0.0
+                ],
+                "max_mm": [
+                  106.775,
+                  -49.625,
+                  3.0
+                ],
+                "size_mm": [
+                  4.0,
+                  4.0,
+                  3.0
+                ]
+              },
+              "radial_wall_5x45_bevel_perp_mm": 3.1113
+            }
+          ]
+        },
+        "bottom_case_m2_udb_inserts_4x": {
+          "sku": "M2x3.2x3.0",
+          "count": 4,
+          "cad_bore_dia_mm": 3.0,
+          "cad_bore_depth_mm": 3.8,
+          "strip_top_w_mm": 5.5,
+          "remaining_floor_to_w0_mm": 1.7,
+          "strip_u_ranges_mm": [
+            [
+              -11.0,
+              -4.5
+            ],
+            [
+              4.5,
+              11.0
+            ]
+          ],
+          "each_strip_width_u_mm": 6.5,
+          "trench_u_range_mm": [
+            -4.5,
+            4.5
+          ],
+          "trench_width_u_mm": 9.0,
+          "trench_v_range_mm": [
+            -24.0,
+            -4.5
+          ],
+          "trench_floor_w_mm": 5.0,
+          "trench_step_depth_mm": 0.5,
+          "per_hole": [
+            {
+              "id": "UDB_1",
+              "step_label": "UDB_1_M2x3.2x3.0",
+              "sku": "M2x3.2x3.0",
+              "center_uv_mm": [
+                -7.0,
+                -19.0
+              ],
+              "mouth_w_mm": 5.5,
+              "mouth_xyz_mm": [
+                -7.0,
+                34.6379,
+                -17.3367
+              ],
+              "blind_hole_dia_mm": 3.0,
+              "blind_hole_depth_mm": 3.8,
+              "hole_tip_w_mm": 1.7,
+              "remaining_floor_to_w0_mm": 1.7,
+              "radial_wall_to_trench_mm": 1.0,
+              "radial_wall_to_pocket_side_mm": 2.5,
+              "preview_solid_volume_mm3": 18.095574,
+              "preview_solid_bbox": {
+                "min_mm": [
+                  -8.6,
+                  32.66,
+                  -20.5199
+                ],
+                "max_mm": [
+                  -5.4,
+                  36.2242,
+                  -17.1279
+                ],
+                "size_mm": [
+                  3.2,
+                  3.5642,
+                  3.392
+                ]
+              }
+            },
+            {
+              "id": "UDB_2",
+              "step_label": "UDB_2_M2x3.2x3.0",
+              "sku": "M2x3.2x3.0",
+              "center_uv_mm": [
+                7.0,
+                -19.0
+              ],
+              "mouth_w_mm": 5.5,
+              "mouth_xyz_mm": [
+                7.0,
+                34.6379,
+                -17.3367
+              ],
+              "blind_hole_dia_mm": 3.0,
+              "blind_hole_depth_mm": 3.8,
+              "hole_tip_w_mm": 1.7,
+              "remaining_floor_to_w0_mm": 1.7,
+              "radial_wall_to_trench_mm": 1.0,
+              "radial_wall_to_pocket_side_mm": 2.5,
+              "preview_solid_volume_mm3": 18.095574,
+              "preview_solid_bbox": {
+                "min_mm": [
+                  5.4,
+                  32.66,
+                  -20.5199
+                ],
+                "max_mm": [
+                  8.6,
+                  36.2242,
+                  -17.1279
+                ],
+                "size_mm": [
+                  3.2,
+                  3.5642,
+                  3.392
+                ]
+              }
+            },
+            {
+              "id": "UDB_3",
+              "step_label": "UDB_3_M2x3.2x3.0",
+              "sku": "M2x3.2x3.0",
+              "center_uv_mm": [
+                -7.0,
+                -6.5
+              ],
+              "mouth_w_mm": 5.5,
+              "mouth_xyz_mm": [
+                -7.0,
+                47.0309,
+                -18.9683
+              ],
+              "blind_hole_dia_mm": 3.0,
+              "blind_hole_depth_mm": 3.8,
+              "hole_tip_w_mm": 1.7,
+              "remaining_floor_to_w0_mm": 1.7,
+              "radial_wall_to_trench_mm": 1.0,
+              "radial_wall_to_pocket_side_mm": 2.5,
+              "preview_solid_volume_mm3": 18.095574,
+              "preview_solid_bbox": {
+                "min_mm": [
+                  -8.6,
+                  45.0531,
+                  -22.1515
+                ],
+                "max_mm": [
+                  -5.4,
+                  48.6173,
+                  -18.7595
+                ],
+                "size_mm": [
+                  3.2,
+                  3.5642,
+                  3.392
+                ]
+              }
+            },
+            {
+              "id": "UDB_4",
+              "step_label": "UDB_4_M2x3.2x3.0",
+              "sku": "M2x3.2x3.0",
+              "center_uv_mm": [
+                7.0,
+                -6.5
+              ],
+              "mouth_w_mm": 5.5,
+              "mouth_xyz_mm": [
+                7.0,
+                47.0309,
+                -18.9683
+              ],
+              "blind_hole_dia_mm": 3.0,
+              "blind_hole_depth_mm": 3.8,
+              "hole_tip_w_mm": 1.7,
+              "remaining_floor_to_w0_mm": 1.7,
+              "radial_wall_to_trench_mm": 1.0,
+              "radial_wall_to_pocket_side_mm": 2.5,
+              "preview_solid_volume_mm3": 18.095574,
+              "preview_solid_bbox": {
+                "min_mm": [
+                  5.4,
+                  45.0531,
+                  -22.1515
+                ],
+                "max_mm": [
+                  8.6,
+                  48.6173,
+                  -18.7595
+                ],
+                "size_mm": [
+                  3.2,
+                  3.5642,
+                  3.392
+                ]
+              }
+            }
+          ]
+        },
+        "bottom_case_m3_case_screw_bores_8x": {
+          "thru_dia_mm": 3.5,
+          "cb_dia_mm": 6.4,
+          "cb_shoulder_z_mm": -6.0,
+          "cb_shoulder_thickness_mm": 3.0,
+          "delta_thru_vs_cnc_mm": 0.2,
+          "delta_cb_vs_cnc_mm": 0.4
+        },
+        "bottom_case_m3_bhcs_relief_pockets_5x": {
+          "count": 5,
+          "pocket_dia_mm": 7.5,
+          "pocket_depth_mm": 0.8,
+          "pocket_z_range_mm": [
+            -3.8,
+            -3.0
+          ],
+          "screw_spec": "M3 ISO 7380 BHCS",
+          "head_dia_mm": 5.7,
+          "head_height_mm": 1.65,
+          "head_bottom_z_mm": -3.15,
+          "head_to_floor_clearance_mm": 0.65,
+          "virtual_bhcs_interference_mm3": 0.0,
+          "centers_xy_mm": [
+            [
+              "RL",
+              -104.775,
+              53.0
+            ],
+            [
+              "RC",
+              0.0,
+              53.0
+            ],
+            [
+              "RR",
+              104.775,
+              53.0
+            ],
+            [
+              "FL",
+              -104.775,
+              -51.625
+            ],
+            [
+              "FR",
+              104.775,
+              -51.625
+            ]
+          ]
+        },
+        "plate_3dp_m3_tabs": {
+          "tab_hole_dia_mm": 3.2,
+          "tab_width_mm": 12.0,
+          "pocket_clearance_mm": 0.65,
+          "pocket_width_mm": 13.3,
+          "tab_tip_extent_past_hole_mm": 3.0,
+          "pocket_extent_past_hole_mm": 3.65
+        },
+        "usb_c_cutout_mm": {
+          "slot_width": 10.4,
+          "slot_height": 4.65,
+          "slot_corner_r": 2.05,
+          "clearance_lateral_per_side": 0.73,
+          "clearance_vertical_per_side": 0.72,
+          "delta_vs_cnc_per_side_mm": 0.2
+        },
+        "alignment_slots_6x_mm": {
+          "pin_lwd": [
+            8.0,
+            2.0,
+            1.0
+          ],
+          "slot_lwd": [
+            8.6,
+            2.6,
+            1.4
+          ],
+          "slot_r": 1.3,
+          "radial_clearance": 0.3,
+          "vertical_clearance": 0.4,
+          "delta_radial_vs_cnc": 0.15,
+          "delta_vertical_vs_cnc": 0.2
+        }
+      },
+      "jlc3dp_build_envelopes": {
+        "MJF_PA12": {
+          "bed_size_mm": [
+            380.0,
+            284.0,
+            380.0
+          ],
+          "all_parts_fit": true,
+          "parts": {
+            "top_case_3dp": {
+              "part_size_mm": [
+                306.75,
+                132.25,
+                10.7
+              ],
+              "margin_mm": [
+                73.25,
+                151.75,
+                369.3
+              ],
+              "min_margin_mm": 73.25,
+              "fits": true
+            },
+            "bottom_case_3dp": {
+              "part_size_mm": [
+                306.75,
+                132.25,
+                23.2697
+              ],
+              "margin_mm": [
+                73.25,
+                151.75,
+                356.7303
+              ],
+              "min_margin_mm": 73.25,
+              "fits": true
+            },
+            "plate_3dp_m3": {
+              "part_size_mm": [
+                285.75,
+                110.625,
+                1.5
+              ],
+              "margin_mm": [
+                94.25,
+                173.375,
+                378.5
+              ],
+              "min_margin_mm": 94.25,
+              "fits": true
+            }
+          }
+        },
+        "SLS_PA12": {
+          "bed_size_mm": [
+            330.0,
+            330.0,
+            420.0
+          ],
+          "all_parts_fit": true,
+          "parts": {
+            "top_case_3dp": {
+              "part_size_mm": [
+                306.75,
+                132.25,
+                10.7
+              ],
+              "margin_mm": [
+                23.25,
+                197.75,
+                409.3
+              ],
+              "min_margin_mm": 23.25,
+              "fits": true
+            },
+            "bottom_case_3dp": {
+              "part_size_mm": [
+                306.75,
+                132.25,
+                23.2697
+              ],
+              "margin_mm": [
+                23.25,
+                197.75,
+                396.7303
+              ],
+              "min_margin_mm": 23.25,
+              "fits": true
+            },
+            "plate_3dp_m3": {
+              "part_size_mm": [
+                285.75,
+                110.625,
+                1.5
+              ],
+              "margin_mm": [
+                44.25,
+                219.375,
+                418.5
+              ],
+              "min_margin_mm": 44.25,
+              "fits": true
+            }
+          }
+        },
+        "SLA_9000R": {
+          "bed_size_mm": [
+            600.0,
+            600.0,
+            400.0
+          ],
+          "all_parts_fit": true,
+          "parts": {
+            "top_case_3dp": {
+              "part_size_mm": [
+                306.75,
+                132.25,
+                10.7
+              ],
+              "margin_mm": [
+                293.25,
+                467.75,
+                389.3
+              ],
+              "min_margin_mm": 293.25,
+              "fits": true
+            },
+            "bottom_case_3dp": {
+              "part_size_mm": [
+                306.75,
+                132.25,
+                23.2697
+              ],
+              "margin_mm": [
+                293.25,
+                467.75,
+                376.7303
+              ],
+              "min_margin_mm": 293.25,
+              "fits": true
+            },
+            "plate_3dp_m3": {
+              "part_size_mm": [
+                285.75,
+                110.625,
+                1.5
+              ],
+              "margin_mm": [
+                314.25,
+                489.375,
+                398.5
+              ],
+              "min_margin_mm": 314.25,
+              "fits": true
+            }
+          }
+        }
+      },
+      "mesh_baselines": {
+        "misc60_bottom_3dp.3mf": {
+          "path": "export/3dp_jlc/misc60_bottom_3dp.3mf",
+          "format": "3mf",
+          "file_size_bytes": 373428,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "is_volume": true,
+          "euler_number": -16,
+          "body_count": 1,
+          "vertex_count": 14886,
+          "face_count": 29804,
+          "volume_mm3": 337694.013472,
+          "volume_cm3": 337.694013,
+          "bbox": {
+            "min_mm": [
+              -153.375,
+              -60.125,
+              -25.2697
+            ],
+            "max_mm": [
+              153.375,
+              72.125,
+              -2.0
+            ],
+            "size_mm": [
+              306.75,
+              132.25,
+              23.2697
+            ]
+          },
+          "reference_step_path": "export/3dp_jlc/misc60_bottom_3dp.step",
+          "reference_step_volume_mm3": 337693.613849,
+          "delta_mm3": 0.399623,
+          "delta_pct": 0.000118,
+          "abs_delta_pct": 0.000118,
+          "passes_vol_tol_0_1_pct": true,
+          "threemf_units": {
+            "3D/3dmodel.model": "millimeter"
+          }
+        },
+        "misc60_bottom_3dp.stl": {
+          "path": "export/3dp_jlc/misc60_bottom_3dp.stl",
+          "format": "stl",
+          "file_size_bytes": 1490284,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "is_volume": true,
+          "euler_number": -16,
+          "body_count": 1,
+          "vertex_count": 14886,
+          "face_count": 29804,
+          "volume_mm3": 337694.013472,
+          "volume_cm3": 337.694013,
+          "bbox": {
+            "min_mm": [
+              -153.375,
+              -60.125,
+              -25.2697
+            ],
+            "max_mm": [
+              153.375,
+              72.125,
+              -2.0
+            ],
+            "size_mm": [
+              306.75,
+              132.25,
+              23.2697
+            ]
+          },
+          "reference_step_path": "export/3dp_jlc/misc60_bottom_3dp.step",
+          "reference_step_volume_mm3": 337693.613849,
+          "delta_mm3": 0.399623,
+          "delta_pct": 0.000118,
+          "abs_delta_pct": 0.000118,
+          "passes_vol_tol_0_1_pct": true
+        },
+        "misc60_plate_mx_wkl_3dp_m3.3mf": {
+          "path": "export/3dp_jlc/misc60_plate_mx_wkl_3dp_m3.3mf",
+          "format": "3mf",
+          "file_size_bytes": 582433,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "is_volume": true,
+          "euler_number": -138,
+          "body_count": 1,
+          "vertex_count": 25540,
+          "face_count": 51356,
+          "volume_mm3": 22534.545666,
+          "volume_cm3": 22.534546,
+          "bbox": {
+            "min_mm": [
+              -142.875,
+              -54.625,
+              -1.5
+            ],
+            "max_mm": [
+              142.875,
+              56.0,
+              0.0
+            ],
+            "size_mm": [
+              285.75,
+              110.625,
+              1.5
+            ]
+          },
+          "reference_step_path": "export/3dp_jlc/misc60_plate_mx_wkl_3dp_m3.step",
+          "reference_step_volume_mm3": 22534.50719,
+          "delta_mm3": 0.038476,
+          "delta_pct": 0.000171,
+          "abs_delta_pct": 0.000171,
+          "passes_vol_tol_0_1_pct": true,
+          "threemf_units": {
+            "3D/3dmodel.model": "millimeter"
+          }
+        },
+        "misc60_plate_mx_wkl_3dp_m3.stl": {
+          "path": "export/3dp_jlc/misc60_plate_mx_wkl_3dp_m3.stl",
+          "format": "stl",
+          "file_size_bytes": 2567884,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "is_volume": true,
+          "euler_number": -138,
+          "body_count": 1,
+          "vertex_count": 25540,
+          "face_count": 51356,
+          "volume_mm3": 22534.545666,
+          "volume_cm3": 22.534546,
+          "bbox": {
+            "min_mm": [
+              -142.875,
+              -54.625,
+              -1.5
+            ],
+            "max_mm": [
+              142.875,
+              56.0,
+              0.0
+            ],
+            "size_mm": [
+              285.75,
+              110.625,
+              1.5
+            ]
+          },
+          "reference_step_path": "export/3dp_jlc/misc60_plate_mx_wkl_3dp_m3.step",
+          "reference_step_volume_mm3": 22534.50719,
+          "delta_mm3": 0.038476,
+          "delta_pct": 0.000171,
+          "abs_delta_pct": 0.000171,
+          "passes_vol_tol_0_1_pct": true
+        },
+        "misc60_top_wkl_3dp.3mf": {
+          "path": "export/3dp_jlc/misc60_top_wkl_3dp.3mf",
+          "format": "3mf",
+          "file_size_bytes": 324346,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "is_volume": true,
+          "euler_number": 0,
+          "body_count": 1,
+          "vertex_count": 14356,
+          "face_count": 28712,
+          "volume_mm3": 132087.175682,
+          "volume_cm3": 132.087176,
+          "bbox": {
+            "min_mm": [
+              -153.375,
+              -60.125,
+              -3.0
+            ],
+            "max_mm": [
+              153.375,
+              72.125,
+              7.7
+            ],
+            "size_mm": [
+              306.75,
+              132.25,
+              10.7
+            ]
+          },
+          "reference_step_path": "export/3dp_jlc/misc60_top_wkl_3dp.step",
+          "reference_step_volume_mm3": 132087.537335,
+          "delta_mm3": -0.361653,
+          "delta_pct": -0.000274,
+          "abs_delta_pct": 0.000274,
+          "passes_vol_tol_0_1_pct": true,
+          "threemf_units": {
+            "3D/3dmodel.model": "millimeter"
+          }
+        },
+        "misc60_top_wkl_3dp.stl": {
+          "path": "export/3dp_jlc/misc60_top_wkl_3dp.stl",
+          "format": "stl",
+          "file_size_bytes": 1435684,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "is_volume": true,
+          "euler_number": 0,
+          "body_count": 1,
+          "vertex_count": 14356,
+          "face_count": 28712,
+          "volume_mm3": 132087.175682,
+          "volume_cm3": 132.087176,
+          "bbox": {
+            "min_mm": [
+              -153.375,
+              -60.125,
+              -3.0
+            ],
+            "max_mm": [
+              153.375,
+              72.125,
+              7.7
+            ],
+            "size_mm": [
+              306.75,
+              132.25,
+              10.7
+            ]
+          },
+          "reference_step_path": "export/3dp_jlc/misc60_top_wkl_3dp.step",
+          "reference_step_volume_mm3": 132087.537335,
+          "delta_mm3": -0.361653,
+          "delta_pct": -0.000274,
+          "abs_delta_pct": 0.000274,
+          "passes_vol_tol_0_1_pct": true
+        }
+      }
+    }
+  }
+}

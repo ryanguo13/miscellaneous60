@@ -13,3 +13,7 @@ Thumbs.db
 
 # Third-party reference CAD/PCB files (kept locally, not pushed)
 ref/
+
+# Fusion MCP cross-process write lock
+.fusion_mcp.lock
+

@@ -1,0 +1,660 @@
+{
+  "schema_version": "1.0.0",
+  "audit_role": "3DP Polished QA Verifier (post-polish read-only audit)",
+  "audited_at_utc": "2026-12-30T03:45:00Z",
+  "report_timestamp_utc": "2026-12-30T03:40:58.221573+00:00",
+  "mode": "read_only_disk_audit_zero_fusion_mcp_calls",
+  "post_polish_verified": true,
+  "sources": {
+    "fusion_report": "docs/fusion360_3dp_report.json",
+    "cadquery_baseline": "docs/cadquery_baseline_for_fusion.json",
+    "render_dir": "renders/fusion360/3dp",
+    "dfm_dir": "renders/fusion360/3dp/dfm"
+  },
+  "overall_status": "PASS",
+  "overall_summary": "All engineering, B-Rep, cross-kernel, mass, interference, JLC3DP build-envelope, Fusion STL watertightness, .f3d archive, document-safety, metadata, and post-polish visual checks PASS with zero mandatory rerenders remaining (34/34 valid solids, 17/17 brass inserts, max volume delta 0.000998% < 0.05%, Run A 0 structural overlaps / 17 insert press-ins / 4 internal keepouts, Run B 23 coincident_flush_contact pairs accurately flagged with raw Fusion property recorded, 14/14 PNG IHDR dimensions and byte sizes match report exact, draftAnalyses blue/red/green legend matches rendered pixels with no yellow claim, layout grid completely gone across all 14 PNGs, 01_hero_iso right corner unclipped with 49 px margin, brass inserts pop cleanly, and all 3 raytraced PNGs are crisp and balanced). One non-blocking visual WARN remains: shaded 02_bottom_iso.png has 0.000% pure black and legible features, though Fusion's downward viewport lighting keeps the 7.5 deg underside slab dim (RGB [8,8,9], 9.173% lum<10); companion 02_bottom_iso_raytraced.png renders the underside cleanly (RGB [20,22,24], 0.050% lum<10).",
+  "f3d_archive_bytes": 2173096,
+  "numeric_checks": {
+    "document_safety": {
+      "status": "PASS",
+      "pre_existing_docs_intact": true,
+      "pre_existing_count": 0,
+      "post_existing_count": 0,
+      "imported_doc_closed": true,
+      "close_error": null,
+      "independent_post_ping_docs": [],
+      "independent_post_ping_docs_count": 0
+    },
+    "viewport_grid_control": {
+      "status": "PASS",
+      "initial_state": false,
+      "disable_success": true,
+      "restore_success": true,
+      "visual_grid_present_in_any_png": false
+    },
+    "appearance_palette_rgb": {
+      "top_case_3dp": { "rgb": [72, 75, 80], "roughness": 0.62 },
+      "bottom_case_3dp": { "rgb": [62, 65, 70], "roughness": 0.64 },
+      "heat_set_inserts_17x": { "rgb": [222, 184, 88], "roughness": 0.24 }
+    },
+    "brep_and_topology": {
+      "status": "PASS",
+      "solid_count": 34,
+      "expected_solid_count": 34,
+      "all_solids_valid": true,
+      "design_type": "1",
+      "detected_up_axis": "Z",
+      "role_counts": {
+        "top_case": 1,
+        "bottom_case": 1,
+        "plate": 1,
+        "pcb": 13,
+        "usb_shell": 1,
+        "insert": 17
+      },
+      "group_counts": {
+        "top_case_3dp": 1,
+        "bottom_case_3dp": 1,
+        "plate_3dp_m3": 1,
+        "udb_c3_mounted": 9,
+        "waffling60_envelope": 5,
+        "heat_set_inserts_preview": 17
+      }
+    },
+    "brass_heat_set_inserts": {
+      "status": "PASS",
+      "total_count": 17,
+      "expected_count": 17,
+      "subgroup_counts": {
+        "m3x4x3_case": 8,
+        "m3x4x3_plate_tab": 5,
+        "m2x3p2x3_udb": 4
+      },
+      "all_material_brass": true,
+      "non_brass_inserts": [],
+      "fusion_density_g_cm3": 8.49,
+      "fusion_material_library": "Fusion Material Library",
+      "total_volume_mm3": 355.408,
+      "baseline_volume_mm3": 355.4084
+    },
+    "cross_kernel_accuracy": {
+      "status": "PASS",
+      "max_abs_delta_volume_pct": 0.000998,
+      "threshold_volume_pct": 0.05,
+      "report_tolerance_volume_pct": 0.5,
+      "max_abs_delta_volume_part": "udb_c3_mounted",
+      "overall_assembly_fusion_mm3": 576924.5841,
+      "overall_assembly_baseline_mm3": 576924.6274,
+      "overall_assembly_delta_mm3": -0.0433,
+      "overall_assembly_delta_pct": -0.000008,
+      "overall_bbox_size_mm": [306.75, 132.25, 32.9697],
+      "max_abs_delta_bbox_mm": 0.0,
+      "udb_c3_mounted_delta_size_z_mm": 0.0001,
+      "threshold_bbox_mm": 0.01,
+      "cross_kernel_pass": true,
+      "flags": [],
+      "per_part_deltas": {
+        "top_case_3dp": { "delta_vol_pct": 0.0, "max_delta_bbox_mm": 0.0 },
+        "bottom_case_3dp": { "delta_vol_pct": -0.000011, "max_delta_bbox_mm": 0.0 },
+        "plate_3dp_m3": { "delta_vol_pct": 0.0, "max_delta_bbox_mm": 0.0 },
+        "heat_set_inserts_preview": { "delta_vol_pct": -0.000106, "max_delta_bbox_mm": 0.0 },
+        "udb_c3_mounted": { "delta_vol_pct": -0.000998, "delta_size_z_mm": 0.0001, "max_delta_min_max_bbox_mm": 0.0 },
+        "waffling60_envelope": { "delta_vol_pct": 0.0, "max_delta_bbox_mm": 0.0 }
+      }
+    },
+    "mass_math": {
+      "status": "PASS",
+      "shells_only_top_plus_bottom_g": {
+        "fusion_hp_pa12_native": 466.4222,
+        "jlc_mjf_pa12_1p01": 474.4789,
+        "cadquery_mjf_pa12": 474.479,
+        "jlc_sla_9000r_1p18": 554.3417,
+        "cadquery_sla_9000r": 554.3418,
+        "fusion_sla_tough2000_equiv": 550.4049
+      },
+      "heat_set_inserts_17x_brass_g": {
+        "fusion_native_brass_8p49_sum": 3.0168,
+        "exact_at_8p49": 3.0174,
+        "exact_at_8p47": 3.0103
+      },
+      "plate_3dp_m3_al6061_g": 60.8432,
+      "full_kit_shells_17inserts_al6061_plate_g": {
+        "fusion_native_hp_pa12_al_brass": 530.2822,
+        "jlc_mjf_pa12_al_brass_849": 538.3395,
+        "cadquery_mjf_pa12_al_brass_849": 538.3396,
+        "jlc_sla_9000r_al_brass_849": 618.2023,
+        "cadquery_sla_9000r_al_brass_849": 618.2024,
+        "fusion_sla_tough2000_al_brass_849": 614.2655
+      }
+    },
+    "interference_run_a_volumetric": {
+      "status": "PASS",
+      "total_pairs": 21,
+      "cross_part_structural_volumetric_pairs": 0,
+      "cross_part_structural_volumetric_mm3": 0.0,
+      "heat_set_insert_press_in_pairs": 17,
+      "m3x4x3_pairs": 13,
+      "m3x4x3_each_mm3": 6.6895,
+      "m3x4x3_total_mm3": 86.9635,
+      "m2x3p2x3_pairs": 4,
+      "m2x3p2x3_each_mm3": 2.9217,
+      "m2x3p2x3_total_mm3": 11.6867,
+      "heat_set_insert_total_reported_mm3": 98.6502,
+      "host_case_mismatches": 0,
+      "internal_waffling60_keepout_pairs": 4,
+      "internal_waffling60_keepout_mm3": 164.8925,
+      "keepout_breakdown_mm3": [56.6796, 53.7154, 49.0001, 5.4974],
+      "total_volumetric_mm3": 263.5427
+    },
+    "interference_run_b_with_coincident": {
+      "status": "PASS",
+      "total_pairs": 44,
+      "volumetric_pairs": 21,
+      "coincident_flush_contact_pairs": 23,
+      "all_coincident_is_coincident_faces_flag_true": true,
+      "all_coincident_volume_mm3_zero": true,
+      "all_coincident_fusion_raw_prop_recorded_false": true,
+      "non_coincident_with_flag_true": 0,
+      "coincident_breakdown": {
+        "top_vs_bottom_case": 1,
+        "top_case_vs_plate": 1,
+        "plate_vs_tab_inserts": 5,
+        "bottom_case_vs_case_inserts": 8,
+        "bottom_case_vs_udb_pcb": 1,
+        "udb_pcb_vs_udb_inserts": 4,
+        "waffling60_internal_flush": 3
+      }
+    },
+    "jlc3dp_build_envelopes": {
+      "status": "PASS",
+      "all_9_part_material_margins_exact_and_positive": true,
+      "MJF_PA12": {
+        "bed_mm": [380.0, 284.0, 380.0],
+        "top_case_3dp_margin_mm": [73.25, 151.75, 369.3],
+        "bottom_case_3dp_margin_mm": [73.25, 151.75, 356.7303],
+        "plate_3dp_m3_margin_mm": [94.25, 173.375, 378.5],
+        "all_fit": true
+      },
+      "SLS_PA12": {
+        "bed_mm": [330.0, 330.0, 420.0],
+        "top_case_3dp_margin_mm": [23.25, 197.75, 409.3],
+        "bottom_case_3dp_margin_mm": [23.25, 197.75, 396.7303],
+        "plate_3dp_m3_margin_mm": [44.25, 219.375, 418.5],
+        "all_fit": true
+      },
+      "SLA_9000R": {
+        "bed_mm": [600.0, 600.0, 400.0],
+        "top_case_3dp_margin_mm": [293.25, 467.75, 389.3],
+        "bottom_case_3dp_margin_mm": [293.25, 467.75, 376.7303],
+        "plate_3dp_m3_margin_mm": [314.25, 489.375, 398.5],
+        "all_fit": true
+      },
+      "tightest_margin_mm": 23.25,
+      "tightest_margin_case": "SLS_PA12 X-axis (top_case_3dp & bottom_case_3dp)"
+    },
+    "fusion_stl_crosscheck": {
+      "status": "PASS",
+      "top_case_3dp": {
+        "fusion_bytes": 281484,
+        "fusion_faces": 5628,
+        "fusion_volume_mm3_normalized": 132089.3,
+        "cadquery_volume_mm3": 132087.1757,
+        "delta_volume_pct": 0.001608,
+        "is_watertight": true,
+        "is_winding_consistent": true,
+        "euler_fusion": 0,
+        "euler_cadquery": 0,
+        "euler_match": true,
+        "max_abs_delta_bbox_mm": 0.0
+      },
+      "bottom_case_3dp": {
+        "fusion_bytes": 348684,
+        "fusion_faces": 6972,
+        "fusion_volume_mm3_normalized": 337705.2,
+        "cadquery_volume_mm3": 337694.0135,
+        "delta_volume_pct": 0.003313,
+        "is_watertight": true,
+        "is_winding_consistent": true,
+        "euler_fusion": -16,
+        "euler_cadquery": -16,
+        "euler_match": true,
+        "max_abs_delta_bbox_mm": 0.0003
+      },
+      "temp_stl_exports_removed": true,
+      "leftover_temp_stls_in_repo": 0,
+      "non_png_f3d_files_under_renders_3dp": [],
+      "repo_stl_files_found": [
+        "export/3dp_jlc/misc60_bottom_3dp.stl",
+        "export/3dp_jlc/misc60_plate_mx_wkl_3dp_m3.stl",
+        "export/3dp_jlc/misc60_top_wkl_3dp.stl",
+        "export/misc60_bottom.stl",
+        "export/misc60_plate_mx_wkl.stl",
+        "export/misc60_top_wkl.stl"
+      ]
+    },
+    "f3d_archive": {
+      "status": "PASS",
+      "path": "renders/fusion360/3dp/misc60_3dp_studio.f3d",
+      "exists": true,
+      "size_bytes": 2173096,
+      "size_mb_decimal": 2.1731,
+      "size_mib": 2.0724,
+      "matches_report": true,
+      "under_15mb": true
+    },
+    "png_header_vs_reported_resolution": {
+      "status": "PASS",
+      "total_pngs": 14,
+      "all_14_ihdr_and_bytes_match_report": true,
+      "shaded_match_count": 6,
+      "raytraced_match_count": 3,
+      "dfm_match_count": 5,
+      "mismatches": [],
+      "note": "All 6 shaded and 5 DFM PNGs are 1600x1000 matching resolution and actual_dimensions_px; all 3 raytraced PNGs are 1681x800 matching resolution, actual_dimensions_px, and artifact_verification.png_files (while retaining requested_resolution='1280x800' as provenance)."
+    },
+    "pixel_stats_recomputation": {
+      "status": "PASS",
+      "luminance_formula": "Rec.709 (0.2126*R + 0.7152*G + 0.0722*B)",
+      "max_abs_diffs_across_14_pngs": {
+        "mean_luminance": 0.0,
+        "pct_pure_black": 0.0,
+        "pct_lum_lt_10": 0.004,
+        "pct_lum_lt_20": 0.0,
+        "pct_white_clip_ge_250": 0.0,
+        "pct_pure_white_rgb255": 0.0
+      },
+      "note": "Exact 0.000% match across all 14 PNGs for mean_luminance, pct_pure_black, pct_lum_lt_20, pct_white_clip_ge_250, and pct_pure_white_rgb255; pct_lum_lt_10 differs by <=0.004% (float boundary rounding at lum=10.0 on 6 PNGs)."
+    },
+    "dfm_draft_legend_check": {
+      "status": "PASS",
+      "api_note_claims_no_yellow": true,
+      "top_z_measured_pct": { "blue_dom": 9.521, "red_dom": 3.917, "green_dom": 0.0, "yellow_dom": 0.0 },
+      "bottom_z_measured_pct": { "blue_dom": 0.0, "red_dom": 2.054, "green_dom": 20.756, "yellow_dom": 0.0 },
+      "matches_rendered_colors": true,
+      "note": "Both draftAnalyses api_note strings accurately describe Fusion's rendered blue (<-15 deg downward overhang), red (+/-15 deg vertical walls/steps), and green (>+15 deg upward self-supporting faces) with no yellow zone when isToleranceShown=False."
+    },
+    "additive_cam_probe": {
+      "status": "INFO",
+      "additive_setup_created": false,
+      "note": "Graceful documented limitation: AdditiveOperation requires printer/machine preset or print setting (3 : Setup creation failed)."
+    }
+  },
+  "image_audits": [
+    {
+      "path": "renders/fusion360/3dp/01_hero_iso.png",
+      "category": "shaded",
+      "actual_resolution": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "resolution_match": true,
+      "size_bytes": 236972,
+      "pixel_stats": {
+        "mean_luminance": 48.53,
+        "pct_pure_black_rgb0": 0.0,
+        "pct_lum_lt_10": 0.268,
+        "pct_lum_lt_20": 5.895,
+        "pct_white_ge_250": 0.0,
+        "pct_pure_white_rgb255": 0.0,
+        "pct_brass_like": 0.0,
+        "pct_edge_dark_lt_20": 0.0,
+        "fg_margins_px": { "left": 195, "top": 228, "right": 49, "bottom": 90 }
+      },
+      "verdict": "PASS",
+      "needs_rerender": false,
+      "findings": [
+        "Front-right bezel corner is cleanly unclipped with 49 px right margin (left=195, top=228, bottom=90).",
+        "Layout grid completely gone.",
+        "Matte graphite PA12 reads cleanly (0.000% pure black, 0.268% lum<10, 5.895% lum<20, down from 7.29%/8.80%/24.28%); 5x45 deg chamfers, parting seam, WKL blockers, satin Al 6061 plate, and dark green PCB cutouts are crisp.",
+        "Zero white-clipping; no selection highlights."
+      ]
+    },
+    {
+      "path": "renders/fusion360/3dp/02_bottom_iso.png",
+      "category": "shaded",
+      "actual_resolution": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "resolution_match": true,
+      "size_bytes": 57471,
+      "pixel_stats": {
+        "mean_luminance": 45.05,
+        "pct_pure_black_rgb0": 0.0,
+        "pct_lum_lt_10": 9.173,
+        "pct_lum_lt_20": 10.327,
+        "pct_white_ge_250": 0.0,
+        "pct_pure_white_rgb255": 0.0,
+        "pct_brass_like": 0.0,
+        "pct_edge_dark_lt_20": 0.0,
+        "fg_margins_px": { "left": 213, "top": 138, "right": 280, "bottom": 291 },
+        "underside_sample_rgb": [8, 8, 9]
+      },
+      "verdict": "WARN",
+      "needs_rerender": false,
+      "findings": [
+        "Major improvement over pre-polish FAIL: pure black dropped from 18.46% to 0.000%, lum<10 dropped from 18.96% to 9.173%, lum<20 dropped from 21.04% to 10.327%; layout grid completely gone; generous unclipped margins.",
+        "Rear bevel, parting seam, two rear M3 counterbores, trapezoidal USB-C bay, stainless USB-C port, left/right wing shelves, and all rubber-foot pockets are identifiable.",
+        "Non-blocking WARN: Fusion's shaded directional lighting leaves the downward-facing 7.5 deg underside slab dim at RGB [8,8,9] (9.173% lum<10); companion 02_bottom_iso_raytraced.png renders the underside cleanly at RGB [20,22,24] (0.050% lum<10)."
+      ]
+    },
+    {
+      "path": "renders/fusion360/3dp/03_side_profile.png",
+      "category": "shaded",
+      "actual_resolution": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "resolution_match": true,
+      "size_bytes": 15557,
+      "pixel_stats": {
+        "mean_luminance": 47.46,
+        "pct_pure_black_rgb0": 0.0,
+        "pct_lum_lt_10": 0.018,
+        "pct_lum_lt_20": 5.218,
+        "pct_white_ge_250": 0.0,
+        "pct_pure_white_rgb255": 0.0,
+        "pct_brass_like": 0.0,
+        "pct_edge_dark_lt_20": 0.0,
+        "fg_margins_px": { "left": 199, "top": 350, "right": 199, "bottom": 350 }
+      },
+      "verdict": "PASS",
+      "needs_rerender": false,
+      "findings": [
+        "Centered orthographic framing with generous symmetric margins (199/350/199/350 px).",
+        "Layout grid completely gone.",
+        "Matte graphite PA12 cleanly shows top chamfer, parting seam, stepped wing shelf, and 7.5 deg wedge (0.000% pure black, 0.018% lum<10, 5.218% lum<20, down from 10.46%/14.05%/17.37%)."
+      ]
+    },
+    {
+      "path": "renders/fusion360/3dp/04_rear_usb_bay.png",
+      "category": "shaded",
+      "actual_resolution": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "resolution_match": true,
+      "size_bytes": 38587,
+      "pixel_stats": {
+        "mean_luminance": 43.31,
+        "pct_pure_black_rgb0": 0.021,
+        "pct_lum_lt_10": 0.105,
+        "pct_lum_lt_20": 15.498,
+        "pct_white_ge_250": 0.0,
+        "pct_pure_white_rgb255": 0.0,
+        "pct_brass_like": 0.0,
+        "pct_edge_dark_lt_20": 6.52,
+        "rear_wall_sample_rgb": [18, 19, 20]
+      },
+      "verdict": "PASS",
+      "needs_rerender": false,
+      "findings": [
+        "Major improvement over pre-polish FAIL: pure black dropped from 35.20% to 0.021%, lum<10 dropped from 35.29% to 0.105%, lum<20 dropped from 54.38% to 15.498%; layout grid completely gone.",
+        "Rear wall (RGB [18,19,20]), upper bezel (RGB [42,44,46]), flanking M3 counterbores, symmetric trapezoidal USB bay cheeks (RGB [28,29,31]), parting seam, and centered stainless USB-C shell all read cleanly with zero off-axis pinching.",
+        "Intentional tight detail crop exits frame horizontally at left/right ends; zero white-clipping."
+      ]
+    },
+    {
+      "path": "renders/fusion360/3dp/05_top_plan.png",
+      "category": "shaded",
+      "actual_resolution": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "resolution_match": true,
+      "size_bytes": 141563,
+      "pixel_stats": {
+        "mean_luminance": 51.43,
+        "pct_pure_black_rgb0": 0.005,
+        "pct_lum_lt_10": 0.011,
+        "pct_lum_lt_20": 15.549,
+        "pct_white_ge_250": 0.0,
+        "pct_pure_white_rgb255": 0.0,
+        "pct_brass_like": 0.0,
+        "pct_edge_dark_lt_20": 0.0,
+        "fg_margins_px": { "left": 118, "top": 206, "right": 118, "bottom": 206 }
+      },
+      "verdict": "PASS",
+      "needs_rerender": false,
+      "findings": [
+        "Clean centered orthographic framing (118/206/118/206 px margins).",
+        "Layout grid completely gone.",
+        "Matte graphite bezel, 5x45 deg chamfer boundaries, WKL blockers, satin Al 6061 plate cutouts, and PCB layer all read cleanly (0.005% pure black, 0.011% lum<10, 15.549% lum<20)."
+      ]
+    },
+    {
+      "path": "renders/fusion360/3dp/06_inserts_closeup.png",
+      "category": "shaded",
+      "actual_resolution": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "resolution_match": true,
+      "size_bytes": 42400,
+      "pixel_stats": {
+        "mean_luminance": 48.22,
+        "pct_pure_black_rgb0": 0.0,
+        "pct_lum_lt_10": 0.002,
+        "pct_lum_lt_20": 0.186,
+        "pct_white_ge_250": 0.0,
+        "pct_pure_white_rgb255": 0.0,
+        "pct_brass_like": 0.065,
+        "pct_edge_dark_lt_20": 0.48
+      },
+      "verdict": "PASS",
+      "needs_rerender": false,
+      "findings": [
+        "Layout grid completely gone; zero pure black (0.000%), 0.002% lum<10, 0.186% lum<20 (down from 4.44%/5.29%/20.45%).",
+        "Bright brass M3x4x3 inserts (CASE_FL, TAB_FL, CASE_FM1) pop unmistakably against matte graphite PA12.",
+        "Alignment slots, left rail slot, blocker corners, and pocket geometry are crisp and clean; intentional close-up framing."
+      ]
+    },
+    {
+      "path": "renders/fusion360/3dp/01_hero_iso_raytraced.png",
+      "category": "raytraced",
+      "actual_resolution": "1681x800",
+      "reported_resolution": "1681x800",
+      "resolution_match": true,
+      "size_bytes": 202284,
+      "pixel_stats": {
+        "mean_luminance": 114.18,
+        "pct_pure_black_rgb0": 1.385,
+        "pct_lum_lt_10": 4.665,
+        "pct_lum_lt_20": 5.922,
+        "pct_white_ge_250": 0.408,
+        "pct_pure_white_rgb255": 0.035,
+        "pct_brass_like": 0.0,
+        "pct_edge_dark_lt_20": 0.0
+      },
+      "verdict": "PASS",
+      "needs_rerender": false,
+      "findings": [
+        "Clean grid-free Photobooth raytrace (brightness=950.0, ground=True), balanced framing, unclipped keyboard with soft contact shadow, readable WKL plate and subtle green PCB cutouts.",
+        "White-clipping reduced sharply from 2.74% (1.77% ==255) to 0.408% (0.035% ==255), confined to the extreme upper-right softbox gradient away from the model.",
+        "Actual PNG IHDR 1681x800 matches report resolution and actual_dimensions_px exact."
+      ]
+    },
+    {
+      "path": "renders/fusion360/3dp/02_bottom_iso_raytraced.png",
+      "category": "raytraced",
+      "actual_resolution": "1681x800",
+      "reported_resolution": "1681x800",
+      "resolution_match": true,
+      "size_bytes": 135831,
+      "pixel_stats": {
+        "mean_luminance": 151.18,
+        "pct_pure_black_rgb0": 0.006,
+        "pct_lum_lt_10": 0.05,
+        "pct_lum_lt_20": 0.597,
+        "pct_white_ge_250": 0.0,
+        "pct_pure_white_rgb255": 0.0,
+        "pct_brass_like": 0.0,
+        "pct_edge_dark_lt_20": 0.0,
+        "fg_margins_px": { "left": 373, "top": 110, "right": 424, "bottom": 250 },
+        "underside_sample_rgb": [20, 22, 24]
+      },
+      "verdict": "PASS",
+      "needs_rerender": false,
+      "findings": [
+        "Dramatic improvement over pre-polish FAIL: lum<10 dropped from 12.69% to 0.050%, lum<20 dropped from 13.03% to 0.597%, pure black 0.006%, zero white-clipping.",
+        "Soft Light HDRI (brightness=1150.0, ground=False) cleanly illuminates the 7.5 deg underside (RGB [20,22,24]), wing shelves, two rear M3 counterbores, rubber-foot pockets, trapezoidal USB bay, and USB-C cutout.",
+        "Grid-free, generous margins, and actual PNG IHDR 1681x800 matches report exact."
+      ]
+    },
+    {
+      "path": "renders/fusion360/3dp/04_rear_usb_bay_raytraced.png",
+      "category": "raytraced",
+      "actual_resolution": "1681x800",
+      "reported_resolution": "1681x800",
+      "resolution_match": true,
+      "size_bytes": 159408,
+      "pixel_stats": {
+        "mean_luminance": 123.82,
+        "pct_pure_black_rgb0": 0.049,
+        "pct_lum_lt_10": 0.126,
+        "pct_lum_lt_20": 0.678,
+        "pct_white_ge_250": 0.0,
+        "pct_pure_white_rgb255": 0.0,
+        "pct_brass_like": 0.0,
+        "pct_edge_dark_lt_20": 0.0,
+        "rear_wall_sample_rgb": [20, 21, 24]
+      },
+      "verdict": "PASS",
+      "needs_rerender": false,
+      "findings": [
+        "Major improvement over pre-polish WARN: lum<10 dropped from 20.09% to 0.126%, lum<20 dropped from 22.01% to 0.678%, pure black 0.049%, zero white-clipping.",
+        "Soft Light HDRI (brightness=1150.0, ground=False) renders the stainless USB-C shell, symmetric chamfered trapezoidal bay, flanking M3 counterbores, parting seam, and matte graphite rear wall crisp and balanced.",
+        "Grid-free; actual PNG IHDR 1681x800 matches report exact; intentional close-up horizontal framing."
+      ]
+    },
+    {
+      "path": "renders/fusion360/3dp/dfm/01_draft_overhang_top_z.png",
+      "category": "dfm",
+      "actual_resolution": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "resolution_match": true,
+      "size_bytes": 68311,
+      "pixel_stats": {
+        "mean_luminance": 46.72,
+        "pct_pure_black_rgb0": 0.0,
+        "pct_lum_lt_10": 0.013,
+        "pct_lum_lt_20": 9.608,
+        "pct_white_ge_250": 0.0,
+        "pct_pure_white_rgb255": 0.0,
+        "pct_brass_like": 0.0,
+        "pct_blue_dom": 9.521,
+        "pct_red_dom": 3.917,
+        "pct_green_dom": 0.0,
+        "pct_yellow_dom": 0.0,
+        "pct_edge_dark_lt_20": 0.0
+      },
+      "verdict": "PASS",
+      "needs_rerender": false,
+      "findings": [
+        "Grid completely gone, spotless framing, 0.000% pure black, 0.000% white-clipping.",
+        "Report resolution '1600x1000' matches IHDR exact.",
+        "Blue/red rendering (9.521% blue, 3.917% red, 0.0% green, 0.0% yellow) matches api_note legend exact."
+      ]
+    },
+    {
+      "path": "renders/fusion360/3dp/dfm/02_draft_overhang_bottom_z.png",
+      "category": "dfm",
+      "actual_resolution": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "resolution_match": true,
+      "size_bytes": 119957,
+      "pixel_stats": {
+        "mean_luminance": 74.03,
+        "pct_pure_black_rgb0": 0.0,
+        "pct_lum_lt_10": 0.0,
+        "pct_lum_lt_20": 0.432,
+        "pct_white_ge_250": 0.0,
+        "pct_pure_white_rgb255": 0.0,
+        "pct_brass_like": 0.0,
+        "pct_blue_dom": 0.0,
+        "pct_red_dom": 2.054,
+        "pct_green_dom": 20.756,
+        "pct_yellow_dom": 0.0,
+        "pct_edge_dark_lt_20": 0.0
+      },
+      "verdict": "PASS",
+      "needs_rerender": false,
+      "findings": [
+        "Grid completely gone, spotless framing, 0.000% pure black, 0.000% white-clipping.",
+        "Report resolution '1600x1000' matches IHDR exact.",
+        "Green/red rendering (20.756% green, 2.054% red, 0.0% blue, 0.0% yellow) matches api_note legend exact."
+      ]
+    },
+    {
+      "path": "renders/fusion360/3dp/dfm/03_section_top_m3_inserts.png",
+      "category": "dfm",
+      "actual_resolution": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "resolution_match": true,
+      "size_bytes": 219997,
+      "pixel_stats": {
+        "mean_luminance": 79.09,
+        "pct_pure_black_rgb0": 3.104,
+        "pct_lum_lt_10": 4.031,
+        "pct_lum_lt_20": 13.608,
+        "pct_white_ge_250": 0.0,
+        "pct_pure_white_rgb255": 0.0,
+        "pct_brass_like": 0.003,
+        "pct_edge_dark_lt_20": 8.43
+      },
+      "verdict": "PASS",
+      "needs_rerender": false,
+      "findings": [
+        "Grid-free razor-sharp hatched YZ cross-section at X=0.000 mm; pure black dropped from 18.35% to 3.104% and lum<20 from 26.76% to 13.608%; zero white-clipping.",
+        "Brass TAB_RC M3x4x3 insert, blind bore reservoir, top roof, radial wall, plate tab hole, PCB, and USB-C cutaway are unmistakably clear.",
+        "Report resolution '1600x1000' matches IHDR exact."
+      ]
+    },
+    {
+      "path": "renders/fusion360/3dp/dfm/04_section_bottom_udb_m2_inserts.png",
+      "category": "dfm",
+      "actual_resolution": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "resolution_match": true,
+      "size_bytes": 141024,
+      "pixel_stats": {
+        "mean_luminance": 92.29,
+        "pct_pure_black_rgb0": 4.459,
+        "pct_lum_lt_10": 5.383,
+        "pct_lum_lt_20": 9.876,
+        "pct_white_ge_250": 0.0,
+        "pct_pure_white_rgb255": 0.0,
+        "pct_brass_like": 0.014,
+        "pct_edge_dark_lt_20": 3.39
+      },
+      "verdict": "PASS",
+      "needs_rerender": false,
+      "findings": [
+        "Dramatic improvement over pre-polish WARN: pure black dropped from 42.48% to 4.459%, lum<10 dropped from 42.80% to 5.383%, lum<20 dropped from 43.73% to 9.876%; grid completely gone; zero white-clipping.",
+        "Both M2x3.2x3.0 brass inserts pop cleanly inside raised 7.5 deg solid PA12 strips, with blind bore air pockets, 1.70 mm floor, central 9.00 mm solder trench, UDB C3 FR4 PCB, cutaway stainless USB-C shell, and matte graphite rear wall clearly legible.",
+        "Report resolution '1600x1000' matches IHDR exact."
+      ]
+    },
+    {
+      "path": "renders/fusion360/3dp/dfm/05_section_bottom_m3_bhcs_relief.png",
+      "category": "dfm",
+      "actual_resolution": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "resolution_match": true,
+      "size_bytes": 109715,
+      "pixel_stats": {
+        "mean_luminance": 93.43,
+        "pct_pure_black_rgb0": 4.397,
+        "pct_lum_lt_10": 5.047,
+        "pct_lum_lt_20": 13.83,
+        "pct_white_ge_250": 0.0,
+        "pct_pure_white_rgb255": 0.0,
+        "pct_brass_like": 0.0,
+        "pct_edge_dark_lt_20": 3.23
+      },
+      "verdict": "PASS",
+      "needs_rerender": false,
+      "findings": [
+        "Grid completely gone; pure black dropped from 15.28% to 4.397% and lum<20 from 21.71% to 13.830%; zero white-clipping.",
+        "Clean hatched YZ cross-section confirms 0.80 mm BHCS relief pocket beneath TAB_FR M3x4x3 brass insert and aligned plate tab hole, plus stepped front cavity floor.",
+        "Report resolution '1600x1000' matches IHDR exact."
+      ]
+    }
+  ],
+  "rerender_recommendations": [
+    {
+      "priority": 0,
+      "status": "optional_only",
+      "scope": "02_bottom_iso.png (shaded)",
+      "action": "No mandatory rerenders remain. Optionally add a slight shaded bottom fill-light or raise bottom_case_3dp shaded albedo slightly above RGB [62,65,70] if you want the shaded underside slab brighter than RGB [8,8,9]; 02_bottom_iso_raytraced.png already displays the underside clearly."
+    }
+  ]
+}

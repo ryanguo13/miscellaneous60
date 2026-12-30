@@ -1,0 +1,4005 @@
+{
+  "schema_version": "1.0.0",
+  "pipeline": "misc60_fusion360_3dp_test_suite",
+  "timestamp_utc": "2026-12-30T03:40:58.221573+00:00",
+  "fusion_version": "2706.1.17",
+  "step_path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\export\\3dp_jlc\\misc60_3dp_assembly.step",
+  "appearance_palette_rgb": {
+    "top_case_3dp": {
+      "rgb": [
+        72,
+        75,
+        80
+      ],
+      "roughness": 0.62
+    },
+    "bottom_case_3dp": {
+      "rgb": [
+        62,
+        65,
+        70
+      ],
+      "roughness": 0.64
+    },
+    "heat_set_inserts_17x": {
+      "rgb": [
+        222,
+        184,
+        88
+      ],
+      "roughness": 0.24
+    }
+  },
+  "viewport_grid_control": {
+    "initial_state": false,
+    "initial_source": "ViewLayoutGridOnCommand",
+    "disable_result": {
+      "method": "ViewLayoutGridOnCommand (already in target state)",
+      "target": false,
+      "before": false,
+      "after": false,
+      "success": true
+    },
+    "restore_result": {
+      "method": "ViewLayoutGridOnCommand (already in target state)",
+      "target": false,
+      "before": false,
+      "after": false,
+      "success": true
+    }
+  },
+  "document_safety": {
+    "pre_existing_docs": [],
+    "pre_existing_count": 0,
+    "imported_doc_closed": true,
+    "close_error": null,
+    "post_existing_docs": [],
+    "post_existing_count": 0,
+    "pre_existing_docs_intact": true,
+    "independent_post_ping_docs": []
+  },
+  "status": "ok",
+  "logs": [
+    "[  1.83s] Imported 3DP STEP into new doc: Untitled",
+    "[  1.88s] PA12 material resolved: HP 3D HR CB PA 12 (with HP Jet Fusion 580 Color 3D Printer) (lib=Fusion Additive Material Library, density=0.99285 g/cm^3)",
+    "[  1.88s] SLA reference material resolved: Tough 2000 (with Formlabs SLA 3D Printers) (lib=Fusion Additive Material Library, density=1.17162 g/cm^3)",
+    "[  2.22s] Classified 34 solids: roles={'top_case': 1, 'bottom_case': 1, 'plate': 1, 'pcb': 13, 'usb_shell': 1, 'insert': 17}, groups={'top_case_3dp': 1, 'bottom_case_3dp': 1, 'plate_3dp_m3': 1, 'udb_c3_mounted': 9, 'waffling60_envelope': 5, 'heat_set_inserts_preview': 17}, inserts={'m3x4x3_case': 8, 'm3x4x3_plate_tab': 5, 'm2x3p2x3_udb': 4}",
+    "[  2.22s] B-Rep audit done: 34 solids, inserts=17, all_valid=True",
+    "[  2.78s] Interference Run A: total=21 (structural=0, inserts=17, keepouts=4); Run B: total=44 (coinc=23)",
+    "[  2.81s] Viewport layout grid disable: {'method': 'ViewLayoutGridOnCommand (already in target state)', 'target': False, 'before': False, 'after': False, 'success': True}",
+    "[  3.56s] DFM 01 (draft top) captured: ok=True, bytes=68311",
+    "[  3.74s] DFM 02 (draft bottom) captured: ok=True, bytes=119957",
+    "[  4.04s] DFM 03 (section top M3 insert) captured: ok=True, bytes=219997",
+    "[  4.21s] DFM 04 (section UDB M2 strips) captured: ok=True, bytes=141024",
+    "[  4.44s] DFM 05 (section BHCS relief) captured: ok=True, bytes=109715",
+    "[  4.48s] Cleared 1 temporary DFM analyses; restored all 34 bodies visible.",
+    "[  4.73s] Additive CAM probe limitation (graceful): 3 : Setup creation failed",
+    "[  5.38s] Exported Fusion STL top_case_3dp: 281484 bytes (unitType=1)",
+    "[  5.45s] Exported Fusion STL bottom_case_3dp: 348684 bytes (unitType=1)",
+    "[  5.73s] Exported .f3d archive: 2173096 bytes",
+    "[  5.83s] Shaded view 01_hero_iso: ok=True, bytes=236972",
+    "[  5.91s] Shaded view 02_bottom_iso: ok=True, bytes=57471",
+    "[  5.97s] Shaded view 03_side_profile: ok=True, bytes=15557",
+    "[  6.04s] Shaded view 04_rear_usb_bay: ok=True, bytes=38587",
+    "[  6.13s] Shaded view 05_top_plan: ok=True, bytes=141563",
+    "[  6.22s] Shaded view 06_inserts_closeup: ok=True, bytes=42400",
+    "[ 14.08s] Raytrace 01_hero_iso: state=FinishedLocalRenderState, bright=950.0, ground=True, elapsed=7.63s, bytes=202284",
+    "[ 20.41s] Raytrace 02_bottom_iso: state=FinishedLocalRenderState, bright=1150.0, ground=False, elapsed=6.33s, bytes=135831",
+    "[ 27.73s] Raytrace 04_rear_usb_bay: state=FinishedLocalRenderState, bright=1150.0, ground=False, elapsed=7.32s, bytes=159408"
+  ],
+  "imported_document_name": "Untitled",
+  "design_type": "1",
+  "detected_up_axis": "Z",
+  "material_library_resolution": {
+    "pa12": {
+      "material": "HP 3D HR CB PA 12 (with HP Jet Fusion 580 Color 3D Printer)",
+      "library": "Fusion Additive Material Library",
+      "density_g_cm3": 0.99285
+    },
+    "sla_tough_2000_reference": {
+      "material": "Tough 2000 (with Formlabs SLA 3D Printers)",
+      "library": "Fusion Additive Material Library",
+      "density_g_cm3": 1.17162
+    },
+    "brass": {
+      "material": "Brass",
+      "library": "Fusion Material Library",
+      "density_g_cm3": 8.49
+    },
+    "aluminum_6061": {
+      "material": "Aluminum 6061",
+      "library": "Fusion Material Library",
+      "density_g_cm3": 2.7
+    },
+    "pcb": {
+      "material": "Epoxy Resin",
+      "library": "Fusion Material Library",
+      "density_g_cm3": 1.14
+    },
+    "stainless": {
+      "material": "Steel",
+      "library": "Document",
+      "density_g_cm3": 7.85
+    }
+  },
+  "brep_audit": {
+    "solid_count": 34,
+    "insert_count": 17,
+    "insert_subgroup_counts": {
+      "m3x4x3_case": 8,
+      "m3x4x3_plate_tab": 5,
+      "m2x3p2x3_udb": 4
+    },
+    "all_solids_valid": true,
+    "role_counts": {
+      "top_case": 1,
+      "bottom_case": 1,
+      "plate": 1,
+      "pcb": 13,
+      "usb_shell": 1,
+      "insert": 17
+    },
+    "group_counts": {
+      "top_case_3dp": 1,
+      "bottom_case_3dp": 1,
+      "plate_3dp_m3": 1,
+      "udb_c3_mounted": 9,
+      "waffling60_envelope": 5,
+      "heat_set_inserts_preview": 17
+    },
+    "total_volume_cm3": 576.924584,
+    "total_volume_mm3": 576924.5841,
+    "total_fusion_mass_g": 626.9912,
+    "overall_bbox": {
+      "min_mm": [
+        -153.375,
+        -60.125,
+        -25.2697
+      ],
+      "max_mm": [
+        153.375,
+        72.125,
+        7.7
+      ],
+      "size_mm": [
+        306.75,
+        132.25,
+        32.9697
+      ],
+      "center_mm": [
+        0.0,
+        6.0,
+        -8.7849
+      ]
+    },
+    "assembly_center_of_mass_mm": [
+      -0.2414,
+      14.7762,
+      -7.6341
+    ],
+    "bodies": [
+      {
+        "index": 0,
+        "label": "top_case_3dp:1::Body1",
+        "role": "top_case",
+        "assembly_group": "top_case_3dp",
+        "insert_subgroup": null,
+        "classified_by": "name_heuristic",
+        "material": "HP 3D HR CB PA 12 (with HP Jet Fusion 580 Color 3D Printer)",
+        "appearance": "Misc60_3DP_PA12_Charcoal_Top",
+        "fusion_density_g_cm3": 0.99285,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 180,
+        "edges_count": 399,
+        "vertices_count": 267,
+        "volume_cm3": 132.087537,
+        "volume_mm3": 132087.5373,
+        "surface_area_cm2": 441.762,
+        "surface_area_mm2": 44176.2042,
+        "bbox_min_mm": [
+          -153.375,
+          -60.125,
+          -3.0
+        ],
+        "bbox_max_mm": [
+          153.375,
+          72.125,
+          7.7
+        ],
+        "bbox_size_mm": [
+          306.75,
+          132.25,
+          10.7
+        ],
+        "mass_g": 131.1431,
+        "center_of_mass_mm": [
+          0.0,
+          19.369,
+          2.3334
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          3.475381,
+          12.722547,
+          16.174414
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          347538.05,
+          1272254.7,
+          1617441.37
+        ],
+        "mass_mjf_pa12_1p01_equiv_g": 133.4084,
+        "mass_sla_9000r_1p18_equiv_g": 155.8633,
+        "mass_fusion_sla_tough2000_equiv_g": 154.7564
+      },
+      {
+        "index": 1,
+        "label": "bottom_case_3dp:1::Body1",
+        "role": "bottom_case",
+        "assembly_group": "bottom_case_3dp",
+        "insert_subgroup": null,
+        "classified_by": "name_heuristic",
+        "material": "HP 3D HR CB PA 12 (with HP Jet Fusion 580 Color 3D Printer)",
+        "appearance": "Misc60_3DP_PA12_Charcoal_Bot",
+        "fusion_density_g_cm3": 0.99285,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 175,
+        "edges_count": 388,
+        "vertices_count": 262,
+        "volume_cm3": 337.693577,
+        "volume_mm3": 337693.5769,
+        "surface_area_cm2": 978.2521,
+        "surface_area_mm2": 97825.2078,
+        "bbox_min_mm": [
+          -153.375,
+          -60.125,
+          -25.2697
+        ],
+        "bbox_max_mm": [
+          153.375,
+          72.125,
+          -2.0
+        ],
+        "bbox_size_mm": [
+          306.75,
+          132.25,
+          23.2697
+        ],
+        "mass_g": 335.2791,
+        "center_of_mass_mm": [
+          0.0,
+          20.4299,
+          -13.0639
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          4.6601,
+          24.959481,
+          29.461488
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          466009.97,
+          2495948.14,
+          2946148.85
+        ],
+        "mass_mjf_pa12_1p01_equiv_g": 341.0705,
+        "mass_sla_9000r_1p18_equiv_g": 398.4784,
+        "mass_fusion_sla_tough2000_equiv_g": 395.6485
+      },
+      {
+        "index": 2,
+        "label": "plate_3dp_m3:1::Body1",
+        "role": "plate",
+        "assembly_group": "plate_3dp_m3",
+        "insert_subgroup": null,
+        "classified_by": "name_heuristic",
+        "material": "Aluminum 6061",
+        "appearance": "Misc60_3DP_Plate_Al6061_Satin",
+        "fusion_density_g_cm3": 2.7,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 599,
+        "edges_count": 1786,
+        "vertices_count": 1194,
+        "volume_cm3": 22.534507,
+        "volume_mm3": 22534.5072,
+        "surface_area_cm2": 367.2038,
+        "surface_area_mm2": 36720.3847,
+        "bbox_min_mm": [
+          -142.875,
+          -54.625,
+          -1.5
+        ],
+        "bbox_max_mm": [
+          142.875,
+          56.0,
+          0.0
+        ],
+        "bbox_size_mm": [
+          285.75,
+          110.625,
+          1.5
+        ],
+        "mass_g": 60.8432,
+        "center_of_mass_mm": [
+          -1.5575,
+          -4.0396,
+          -0.75
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          0.532707,
+          4.197831,
+          4.730309
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          53270.69,
+          419783.08,
+          473030.95
+        ],
+        "mass_al6061_2p70_equiv_g": 60.8432,
+        "mass_brass_847_equiv_g": 190.8673,
+        "mass_brass_849_equiv_g": 191.318,
+        "mass_mjf_pa12_1p01_equiv_g": 22.7599,
+        "mass_sla_9000r_1p18_equiv_g": 26.5907,
+        "mass_fusion_sla_tough2000_equiv_g": 26.4019
+      },
+      {
+        "index": 3,
+        "label": "udb_c3:1::Body1",
+        "role": "pcb",
+        "assembly_group": "udb_c3_mounted",
+        "insert_subgroup": null,
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_3DP_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 68,
+        "edges_count": 194,
+        "vertices_count": 130,
+        "volume_cm3": 0.001231,
+        "volume_mm3": 1.2306,
+        "surface_area_cm2": 0.086,
+        "surface_area_mm2": 8.5959,
+        "bbox_min_mm": [
+          -1.242,
+          39.3312,
+          -16.4209
+        ],
+        "bbox_max_mm": [
+          1.238,
+          40.3806,
+          -15.7761
+        ],
+        "bbox_size_mm": [
+          2.48,
+          1.0494,
+          0.6448
+        ],
+        "mass_g": 0.0014,
+        "center_of_mass_mm": [
+          -0.0018,
+          39.8618,
+          -16.0912
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "index": 4,
+        "label": "udb_c3:1::Body2",
+        "role": "pcb",
+        "assembly_group": "udb_c3_mounted",
+        "insert_subgroup": null,
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_3DP_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 28,
+        "edges_count": 72,
+        "vertices_count": 48,
+        "volume_cm3": 0.007589,
+        "volume_mm3": 7.5886,
+        "surface_area_cm2": 0.2511,
+        "surface_area_mm2": 25.1087,
+        "bbox_min_mm": [
+          6.183,
+          38.3917,
+          -16.5844
+        ],
+        "bbox_max_mm": [
+          7.783,
+          41.7732,
+          -14.5804
+        ],
+        "bbox_size_mm": [
+          1.6,
+          3.3815,
+          2.004
+        ],
+        "mass_g": 0.0087,
+        "center_of_mass_mm": [
+          6.983,
+          40.0824,
+          -15.5824
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.01,
+          0.0,
+          0.01
+        ]
+      },
+      {
+        "index": 5,
+        "label": "udb_c3:1::Body3",
+        "role": "pcb",
+        "assembly_group": "udb_c3_mounted",
+        "insert_subgroup": null,
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_3DP_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 26,
+        "edges_count": 68,
+        "vertices_count": 44,
+        "volume_cm3": 0.000537,
+        "volume_mm3": 0.5372,
+        "surface_area_cm2": 0.0472,
+        "surface_area_mm2": 4.7154,
+        "bbox_min_mm": [
+          -3.45,
+          37.9461,
+          -16.3107
+        ],
+        "bbox_max_mm": [
+          -2.65,
+          39.5802,
+          -15.6666
+        ],
+        "bbox_size_mm": [
+          0.8,
+          1.6341,
+          0.6441
+        ],
+        "mass_g": 0.0006,
+        "center_of_mass_mm": [
+          -3.05,
+          38.7649,
+          -15.9752
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "index": 6,
+        "label": "udb_c3:1::Body4",
+        "role": "pcb",
+        "assembly_group": "udb_c3_mounted",
+        "insert_subgroup": null,
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_3DP_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 26,
+        "edges_count": 68,
+        "vertices_count": 44,
+        "volume_cm3": 0.002596,
+        "volume_mm3": 2.5965,
+        "surface_area_cm2": 0.1547,
+        "surface_area_mm2": 15.4715,
+        "bbox_min_mm": [
+          -7.914,
+          41.0426,
+          -16.9258
+        ],
+        "bbox_max_mm": [
+          -6.314,
+          44.2736,
+          -15.9762
+        ],
+        "bbox_size_mm": [
+          1.6,
+          3.231,
+          0.9496
+        ],
+        "mass_g": 0.003,
+        "center_of_mass_mm": [
+          -7.114,
+          42.6607,
+          -16.431
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "index": 7,
+        "label": "udb_c3:1::Body5",
+        "role": "pcb",
+        "assembly_group": "udb_c3_mounted",
+        "insert_subgroup": null,
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_3DP_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 67,
+        "edges_count": 156,
+        "vertices_count": 92,
+        "volume_cm3": 0.004908,
+        "volume_mm3": 4.9079,
+        "surface_area_cm2": 0.2033,
+        "surface_area_mm2": 20.3309,
+        "bbox_min_mm": [
+          -8.252,
+          38.2526,
+          -16.2853
+        ],
+        "bbox_max_mm": [
+          -4.452,
+          39.865,
+          -14.9112
+        ],
+        "bbox_size_mm": [
+          3.8,
+          1.6124,
+          1.3741
+        ],
+        "mass_g": 0.0056,
+        "center_of_mass_mm": [
+          -6.3532,
+          39.0559,
+          -15.596
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "index": 8,
+        "label": "udb_c3:1::Body6",
+        "role": "usb_shell",
+        "assembly_group": "udb_c3_mounted",
+        "insert_subgroup": null,
+        "classified_by": "udb_volume_heuristic",
+        "material": "Steel",
+        "appearance": "Misc60_3DP_Stainless_USB_Shell",
+        "fusion_density_g_cm3": 7.85,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 136,
+        "edges_count": 366,
+        "vertices_count": 240,
+        "volume_cm3": 0.098266,
+        "volume_mm3": 98.2664,
+        "surface_area_cm2": 4.4227,
+        "surface_area_mm2": 442.2664,
+        "bbox_min_mm": [
+          -4.472,
+          41.3968,
+          -18.274
+        ],
+        "bbox_max_mm": [
+          4.468,
+          49.6482,
+          -13.4581
+        ],
+        "bbox_size_mm": [
+          8.94,
+          8.2514,
+          4.8159
+        ],
+        "mass_g": 0.7714,
+        "center_of_mass_mm": [
+          -0.002,
+          45.1362,
+          -15.4787
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          4.4e-05,
+          6e-05,
+          8.8e-05
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          4.42,
+          5.97,
+          8.78
+        ]
+      },
+      {
+        "index": 9,
+        "label": "udb_c3:1::Body7",
+        "role": "pcb",
+        "assembly_group": "udb_c3_mounted",
+        "insert_subgroup": null,
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_3DP_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 44,
+        "edges_count": 120,
+        "vertices_count": 80,
+        "volume_cm3": 0.049201,
+        "volume_mm3": 49.201,
+        "surface_area_cm2": 1.7464,
+        "surface_area_mm2": 174.6378,
+        "bbox_min_mm": [
+          -3.0,
+          33.3165,
+          -16.1446
+        ],
+        "bbox_max_mm": [
+          3.0,
+          38.2633,
+          -12.6233
+        ],
+        "bbox_size_mm": [
+          6.0,
+          4.9468,
+          3.5213
+        ],
+        "mass_g": 0.0561,
+        "center_of_mass_mm": [
+          0.0,
+          35.9489,
+          -14.3678
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          1e-06,
+          2e-06,
+          3e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.13,
+          0.23,
+          0.27
+        ]
+      },
+      {
+        "index": 10,
+        "label": "udb_c3:1::Body8",
+        "role": "pcb",
+        "assembly_group": "udb_c3_mounted",
+        "insert_subgroup": null,
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_3DP_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 26,
+        "edges_count": 68,
+        "vertices_count": 44,
+        "volume_cm3": 0.000537,
+        "volume_mm3": 0.5372,
+        "surface_area_cm2": 0.0472,
+        "surface_area_mm2": 4.7154,
+        "bbox_min_mm": [
+          2.519,
+          37.9461,
+          -16.3107
+        ],
+        "bbox_max_mm": [
+          3.319,
+          39.5802,
+          -15.6666
+        ],
+        "bbox_size_mm": [
+          0.8,
+          1.6341,
+          0.6441
+        ],
+        "mass_g": 0.0006,
+        "center_of_mass_mm": [
+          2.919,
+          38.7649,
+          -15.9752
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "index": 11,
+        "label": "udb_c3:1::Body9",
+        "role": "pcb",
+        "assembly_group": "udb_c3_mounted",
+        "insert_subgroup": null,
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_3DP_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 32,
+        "edges_count": 84,
+        "vertices_count": 60,
+        "volume_cm3": 0.439242,
+        "volume_mm3": 439.2423,
+        "surface_area_cm2": 7.2767,
+        "surface_area_mm2": 727.6709,
+        "bbox_min_mm": [
+          -9.0,
+          32.655,
+          -19.2294
+        ],
+        "bbox_max_mm": [
+          9.0,
+          49.2227,
+          -15.4894
+        ],
+        "bbox_size_mm": [
+          18.0,
+          16.5677,
+          3.74
+        ],
+        "mass_g": 0.5007,
+        "center_of_mass_mm": [
+          0.0,
+          40.8979,
+          -17.354
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          0.000108,
+          0.000128,
+          0.000234
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          10.83,
+          12.79,
+          23.41
+        ]
+      },
+      {
+        "index": 12,
+        "label": "waffling60_envelope:1::Body1",
+        "role": "pcb",
+        "assembly_group": "waffling60_envelope",
+        "insert_subgroup": null,
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_3DP_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 10,
+        "edges_count": 24,
+        "vertices_count": 16,
+        "volume_cm3": 42.673879,
+        "volume_mm3": 42673.8786,
+        "surface_area_cm2": 548.3111,
+        "surface_area_mm2": 54831.1114,
+        "bbox_min_mm": [
+          -142.35,
+          -47.1,
+          -6.5914
+        ],
+        "bbox_max_mm": [
+          142.35,
+          47.1,
+          -5.0
+        ],
+        "bbox_size_mm": [
+          284.7,
+          94.2,
+          1.5914
+        ],
+        "mass_g": 48.6482,
+        "center_of_mass_mm": [
+          -0.0,
+          -0.0,
+          -5.7957
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          0.359752,
+          3.285217,
+          3.644764
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          35975.21,
+          328521.68,
+          364476.36
+        ]
+      },
+      {
+        "index": 13,
+        "label": "waffling60_envelope:1::Body2",
+        "role": "pcb",
+        "assembly_group": "waffling60_envelope",
+        "insert_subgroup": null,
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_3DP_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 6,
+        "edges_count": 12,
+        "vertices_count": 8,
+        "volume_cm3": 40.541469,
+        "volume_mm3": 40541.4691,
+        "surface_area_cm2": 461.1562,
+        "surface_area_mm2": 46115.6243,
+        "bbox_min_mm": [
+          -136.35,
+          -41.1,
+          -8.4
+        ],
+        "bbox_max_mm": [
+          136.35,
+          41.1,
+          -6.5914
+        ],
+        "bbox_size_mm": [
+          272.7,
+          82.2,
+          1.8086
+        ],
+        "mass_g": 46.2173,
+        "center_of_mass_mm": [
+          0.0,
+          0.0,
+          -7.4957
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          0.260362,
+          2.86426,
+          3.12437
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          26036.16,
+          286426.02,
+          312436.98
+        ]
+      },
+      {
+        "index": 14,
+        "label": "waffling60_envelope:1::Body3",
+        "role": "pcb",
+        "assembly_group": "waffling60_envelope",
+        "insert_subgroup": null,
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_3DP_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 6,
+        "edges_count": 12,
+        "vertices_count": 8,
+        "volume_cm3": 0.297335,
+        "volume_mm3": 297.3355,
+        "surface_area_cm2": 2.8304,
+        "surface_area_mm2": 283.0448,
+        "bbox_min_mm": [
+          -128.775,
+          40.76,
+          -9.8014
+        ],
+        "bbox_max_mm": [
+          -119.835,
+          48.66,
+          -5.5914
+        ],
+        "bbox_size_mm": [
+          8.94,
+          7.9,
+          4.21
+        ],
+        "mass_g": 0.339,
+        "center_of_mass_mm": [
+          -124.305,
+          44.71,
+          -7.6964
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          2.3e-05,
+          2.8e-05,
+          4e-05
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          2.26,
+          2.76,
+          4.02
+        ]
+      },
+      {
+        "index": 15,
+        "label": "waffling60_envelope:1::Body4",
+        "role": "pcb",
+        "assembly_group": "waffling60_envelope",
+        "insert_subgroup": null,
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_3DP_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 6,
+        "edges_count": 12,
+        "vertices_count": 8,
+        "volume_cm3": 0.087764,
+        "volume_mm3": 87.7635,
+        "surface_area_cm2": 1.2411,
+        "surface_area_mm2": 124.1145,
+        "bbox_min_mm": [
+          -97.0838,
+          26.9411,
+          -9.5464
+        ],
+        "bbox_max_mm": [
+          -92.1338,
+          32.9411,
+          -6.5914
+        ],
+        "bbox_size_mm": [
+          4.95,
+          6.0,
+          2.955
+        ],
+        "mass_g": 0.1001,
+        "center_of_mass_mm": [
+          -94.6088,
+          29.9411,
+          -8.0689
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          4e-06,
+          3e-06,
+          5e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.37,
+          0.28,
+          0.5
+        ]
+      },
+      {
+        "index": 16,
+        "label": "waffling60_envelope:1::Body5",
+        "role": "pcb",
+        "assembly_group": "waffling60_envelope",
+        "insert_subgroup": null,
+        "classified_by": "name_heuristic",
+        "material": "Epoxy Resin",
+        "appearance": "Misc60_3DP_FR4_Matte_PCB",
+        "fusion_density_g_cm3": 1.14,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 6,
+        "edges_count": 12,
+        "vertices_count": 8,
+        "volume_cm3": 0.049,
+        "volume_mm3": 49.0001,
+        "surface_area_cm2": 2.158,
+        "surface_area_mm2": 215.7992,
+        "bbox_min_mm": [
+          -94.5177,
+          6.3853,
+          -7.0914
+        ],
+        "bbox_max_mm": [
+          -84.6182,
+          16.2848,
+          -6.5914
+        ],
+        "bbox_size_mm": [
+          9.8995,
+          9.8995,
+          0.5
+        ],
+        "mass_g": 0.0559,
+        "center_of_mass_mm": [
+          -89.568,
+          11.3351,
+          -6.8414
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          5e-06,
+          5e-06,
+          9e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.46,
+          0.46,
+          0.91
+        ]
+      },
+      {
+        "index": 17,
+        "label": "heat_set_inserts_preview:1+CASE_FL_M3x4x3:1::Body1",
+        "role": "insert",
+        "assembly_group": "heat_set_inserts_preview",
+        "insert_subgroup": "m3x4x3_case",
+        "classified_by": "name_heuristic",
+        "material": "Brass",
+        "appearance": "Misc60_3DP_Knurled_Brass_Insert",
+        "fusion_density_g_cm3": 8.49,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 4,
+        "edges_count": 4,
+        "vertices_count": 4,
+        "volume_cm3": 0.021771,
+        "volume_mm3": 21.7712,
+        "surface_area_cm2": 0.7672,
+        "surface_area_mm2": 76.7177,
+        "bbox_min_mm": [
+          -148.57,
+          -54.022,
+          -3.0
+        ],
+        "bbox_max_mm": [
+          -144.57,
+          -50.022,
+          0.0
+        ],
+        "bbox_size_mm": [
+          4.0,
+          4.0,
+          3.0
+        ],
+        "mass_g": 0.1848,
+        "center_of_mass_mm": [
+          -146.57,
+          -52.022,
+          -1.5
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          4e-06,
+          4e-06,
+          5e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.4,
+          0.4,
+          0.53
+        ],
+        "mass_brass_847_equiv_g": 0.1844,
+        "mass_brass_849_equiv_g": 0.1848
+      },
+      {
+        "index": 18,
+        "label": "heat_set_inserts_preview:1+CASE_FM1_M3x4x3:1::Body1",
+        "role": "insert",
+        "assembly_group": "heat_set_inserts_preview",
+        "insert_subgroup": "m3x4x3_case",
+        "classified_by": "name_heuristic",
+        "material": "Brass",
+        "appearance": "Misc60_3DP_Knurled_Brass_Insert",
+        "fusion_density_g_cm3": 8.49,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 4,
+        "edges_count": 4,
+        "vertices_count": 4,
+        "volume_cm3": 0.021771,
+        "volume_mm3": 21.7712,
+        "surface_area_cm2": 0.7672,
+        "surface_area_mm2": 76.7177,
+        "bbox_min_mm": [
+          -57.0,
+          -55.475,
+          -3.0
+        ],
+        "bbox_max_mm": [
+          -53.0,
+          -51.475,
+          0.0
+        ],
+        "bbox_size_mm": [
+          4.0,
+          4.0,
+          3.0
+        ],
+        "mass_g": 0.1848,
+        "center_of_mass_mm": [
+          -55.0,
+          -53.475,
+          -1.5
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          4e-06,
+          4e-06,
+          5e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.4,
+          0.4,
+          0.53
+        ],
+        "mass_brass_847_equiv_g": 0.1844,
+        "mass_brass_849_equiv_g": 0.1848
+      },
+      {
+        "index": 19,
+        "label": "heat_set_inserts_preview:1+CASE_FM2_M3x4x3:1::Body1",
+        "role": "insert",
+        "assembly_group": "heat_set_inserts_preview",
+        "insert_subgroup": "m3x4x3_case",
+        "classified_by": "name_heuristic",
+        "material": "Brass",
+        "appearance": "Misc60_3DP_Knurled_Brass_Insert",
+        "fusion_density_g_cm3": 8.49,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 4,
+        "edges_count": 4,
+        "vertices_count": 4,
+        "volume_cm3": 0.021771,
+        "volume_mm3": 21.7712,
+        "surface_area_cm2": 0.7672,
+        "surface_area_mm2": 76.7177,
+        "bbox_min_mm": [
+          53.0,
+          -55.475,
+          -3.0
+        ],
+        "bbox_max_mm": [
+          57.0,
+          -51.475,
+          0.0
+        ],
+        "bbox_size_mm": [
+          4.0,
+          4.0,
+          3.0
+        ],
+        "mass_g": 0.1848,
+        "center_of_mass_mm": [
+          55.0,
+          -53.475,
+          -1.5
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          4e-06,
+          4e-06,
+          5e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.4,
+          0.4,
+          0.53
+        ],
+        "mass_brass_847_equiv_g": 0.1844,
+        "mass_brass_849_equiv_g": 0.1848
+      },
+      {
+        "index": 20,
+        "label": "heat_set_inserts_preview:1+CASE_FR_M3x4x3:1::Body1",
+        "role": "insert",
+        "assembly_group": "heat_set_inserts_preview",
+        "insert_subgroup": "m3x4x3_case",
+        "classified_by": "name_heuristic",
+        "material": "Brass",
+        "appearance": "Misc60_3DP_Knurled_Brass_Insert",
+        "fusion_density_g_cm3": 8.49,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 4,
+        "edges_count": 4,
+        "vertices_count": 4,
+        "volume_cm3": 0.021771,
+        "volume_mm3": 21.7712,
+        "surface_area_cm2": 0.7672,
+        "surface_area_mm2": 76.7177,
+        "bbox_min_mm": [
+          144.57,
+          -54.022,
+          -3.0
+        ],
+        "bbox_max_mm": [
+          148.57,
+          -50.022,
+          0.0
+        ],
+        "bbox_size_mm": [
+          4.0,
+          4.0,
+          3.0
+        ],
+        "mass_g": 0.1848,
+        "center_of_mass_mm": [
+          146.57,
+          -52.022,
+          -1.5
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          4e-06,
+          4e-06,
+          5e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.4,
+          0.4,
+          0.53
+        ],
+        "mass_brass_847_equiv_g": 0.1844,
+        "mass_brass_849_equiv_g": 0.1848
+      },
+      {
+        "index": 21,
+        "label": "heat_set_inserts_preview:1+CASE_RL_M3x4x3:1::Body1",
+        "role": "insert",
+        "assembly_group": "heat_set_inserts_preview",
+        "insert_subgroup": "m3x4x3_case",
+        "classified_by": "name_heuristic",
+        "material": "Brass",
+        "appearance": "Misc60_3DP_Knurled_Brass_Insert",
+        "fusion_density_g_cm3": 8.49,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 4,
+        "edges_count": 4,
+        "vertices_count": 4,
+        "volume_cm3": 0.021771,
+        "volume_mm3": 21.7712,
+        "surface_area_cm2": 0.7672,
+        "surface_area_mm2": 76.7177,
+        "bbox_min_mm": [
+          -148.57,
+          62.022,
+          -3.0
+        ],
+        "bbox_max_mm": [
+          -144.57,
+          66.022,
+          0.0
+        ],
+        "bbox_size_mm": [
+          4.0,
+          4.0,
+          3.0
+        ],
+        "mass_g": 0.1848,
+        "center_of_mass_mm": [
+          -146.57,
+          64.022,
+          -1.5
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          4e-06,
+          4e-06,
+          5e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.4,
+          0.4,
+          0.53
+        ],
+        "mass_brass_847_equiv_g": 0.1844,
+        "mass_brass_849_equiv_g": 0.1848
+      },
+      {
+        "index": 22,
+        "label": "heat_set_inserts_preview:1+CASE_RM1_M3x4x3:1::Body1",
+        "role": "insert",
+        "assembly_group": "heat_set_inserts_preview",
+        "insert_subgroup": "m3x4x3_case",
+        "classified_by": "name_heuristic",
+        "material": "Brass",
+        "appearance": "Misc60_3DP_Knurled_Brass_Insert",
+        "fusion_density_g_cm3": 8.49,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 4,
+        "edges_count": 4,
+        "vertices_count": 4,
+        "volume_cm3": 0.021771,
+        "volume_mm3": 21.7712,
+        "surface_area_cm2": 0.7672,
+        "surface_area_mm2": 76.7177,
+        "bbox_min_mm": [
+          -57.0,
+          62.022,
+          -3.0
+        ],
+        "bbox_max_mm": [
+          -53.0,
+          66.022,
+          0.0
+        ],
+        "bbox_size_mm": [
+          4.0,
+          4.0,
+          3.0
+        ],
+        "mass_g": 0.1848,
+        "center_of_mass_mm": [
+          -55.0,
+          64.022,
+          -1.5
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          4e-06,
+          4e-06,
+          5e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.4,
+          0.4,
+          0.53
+        ],
+        "mass_brass_847_equiv_g": 0.1844,
+        "mass_brass_849_equiv_g": 0.1848
+      },
+      {
+        "index": 23,
+        "label": "heat_set_inserts_preview:1+CASE_RM2_M3x4x3:1::Body1",
+        "role": "insert",
+        "assembly_group": "heat_set_inserts_preview",
+        "insert_subgroup": "m3x4x3_case",
+        "classified_by": "name_heuristic",
+        "material": "Brass",
+        "appearance": "Misc60_3DP_Knurled_Brass_Insert",
+        "fusion_density_g_cm3": 8.49,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 4,
+        "edges_count": 4,
+        "vertices_count": 4,
+        "volume_cm3": 0.021771,
+        "volume_mm3": 21.7712,
+        "surface_area_cm2": 0.7672,
+        "surface_area_mm2": 76.7177,
+        "bbox_min_mm": [
+          53.0,
+          62.022,
+          -3.0
+        ],
+        "bbox_max_mm": [
+          57.0,
+          66.022,
+          0.0
+        ],
+        "bbox_size_mm": [
+          4.0,
+          4.0,
+          3.0
+        ],
+        "mass_g": 0.1848,
+        "center_of_mass_mm": [
+          55.0,
+          64.022,
+          -1.5
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          4e-06,
+          4e-06,
+          5e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.4,
+          0.4,
+          0.53
+        ],
+        "mass_brass_847_equiv_g": 0.1844,
+        "mass_brass_849_equiv_g": 0.1848
+      },
+      {
+        "index": 24,
+        "label": "heat_set_inserts_preview:1+CASE_RR_M3x4x3:1::Body1",
+        "role": "insert",
+        "assembly_group": "heat_set_inserts_preview",
+        "insert_subgroup": "m3x4x3_case",
+        "classified_by": "name_heuristic",
+        "material": "Brass",
+        "appearance": "Misc60_3DP_Knurled_Brass_Insert",
+        "fusion_density_g_cm3": 8.49,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 4,
+        "edges_count": 4,
+        "vertices_count": 4,
+        "volume_cm3": 0.021771,
+        "volume_mm3": 21.7712,
+        "surface_area_cm2": 0.7672,
+        "surface_area_mm2": 76.7177,
+        "bbox_min_mm": [
+          144.57,
+          62.022,
+          -3.0
+        ],
+        "bbox_max_mm": [
+          148.57,
+          66.022,
+          0.0
+        ],
+        "bbox_size_mm": [
+          4.0,
+          4.0,
+          3.0
+        ],
+        "mass_g": 0.1848,
+        "center_of_mass_mm": [
+          146.57,
+          64.022,
+          -1.5
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          4e-06,
+          4e-06,
+          5e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.4,
+          0.4,
+          0.53
+        ],
+        "mass_brass_847_equiv_g": 0.1844,
+        "mass_brass_849_equiv_g": 0.1848
+      },
+      {
+        "index": 25,
+        "label": "heat_set_inserts_preview:1+TAB_RL_M3x4x3:1::Body1",
+        "role": "insert",
+        "assembly_group": "heat_set_inserts_preview",
+        "insert_subgroup": "m3x4x3_plate_tab",
+        "classified_by": "name_heuristic",
+        "material": "Brass",
+        "appearance": "Misc60_3DP_Knurled_Brass_Insert",
+        "fusion_density_g_cm3": 8.49,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 4,
+        "edges_count": 4,
+        "vertices_count": 4,
+        "volume_cm3": 0.021771,
+        "volume_mm3": 21.7712,
+        "surface_area_cm2": 0.7672,
+        "surface_area_mm2": 76.7177,
+        "bbox_min_mm": [
+          -106.775,
+          51.0,
+          0.0
+        ],
+        "bbox_max_mm": [
+          -102.775,
+          55.0,
+          3.0
+        ],
+        "bbox_size_mm": [
+          4.0,
+          4.0,
+          3.0
+        ],
+        "mass_g": 0.1848,
+        "center_of_mass_mm": [
+          -104.775,
+          53.0,
+          1.5
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          4e-06,
+          4e-06,
+          5e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.4,
+          0.4,
+          0.53
+        ],
+        "mass_brass_847_equiv_g": 0.1844,
+        "mass_brass_849_equiv_g": 0.1848
+      },
+      {
+        "index": 26,
+        "label": "heat_set_inserts_preview:1+TAB_RC_M3x4x3:1::Body1",
+        "role": "insert",
+        "assembly_group": "heat_set_inserts_preview",
+        "insert_subgroup": "m3x4x3_plate_tab",
+        "classified_by": "name_heuristic",
+        "material": "Brass",
+        "appearance": "Misc60_3DP_Knurled_Brass_Insert",
+        "fusion_density_g_cm3": 8.49,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 4,
+        "edges_count": 4,
+        "vertices_count": 4,
+        "volume_cm3": 0.021771,
+        "volume_mm3": 21.7712,
+        "surface_area_cm2": 0.7672,
+        "surface_area_mm2": 76.7177,
+        "bbox_min_mm": [
+          -2.0,
+          51.0,
+          0.0
+        ],
+        "bbox_max_mm": [
+          2.0,
+          55.0,
+          3.0
+        ],
+        "bbox_size_mm": [
+          4.0,
+          4.0,
+          3.0
+        ],
+        "mass_g": 0.1848,
+        "center_of_mass_mm": [
+          -0.0,
+          53.0,
+          1.5
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          4e-06,
+          4e-06,
+          5e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.4,
+          0.4,
+          0.53
+        ],
+        "mass_brass_847_equiv_g": 0.1844,
+        "mass_brass_849_equiv_g": 0.1848
+      },
+      {
+        "index": 27,
+        "label": "heat_set_inserts_preview:1+TAB_RR_M3x4x3:1::Body1",
+        "role": "insert",
+        "assembly_group": "heat_set_inserts_preview",
+        "insert_subgroup": "m3x4x3_plate_tab",
+        "classified_by": "name_heuristic",
+        "material": "Brass",
+        "appearance": "Misc60_3DP_Knurled_Brass_Insert",
+        "fusion_density_g_cm3": 8.49,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 4,
+        "edges_count": 4,
+        "vertices_count": 4,
+        "volume_cm3": 0.021771,
+        "volume_mm3": 21.7712,
+        "surface_area_cm2": 0.7672,
+        "surface_area_mm2": 76.7177,
+        "bbox_min_mm": [
+          102.775,
+          51.0,
+          0.0
+        ],
+        "bbox_max_mm": [
+          106.775,
+          55.0,
+          3.0
+        ],
+        "bbox_size_mm": [
+          4.0,
+          4.0,
+          3.0
+        ],
+        "mass_g": 0.1848,
+        "center_of_mass_mm": [
+          104.775,
+          53.0,
+          1.5
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          4e-06,
+          4e-06,
+          5e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.4,
+          0.4,
+          0.53
+        ],
+        "mass_brass_847_equiv_g": 0.1844,
+        "mass_brass_849_equiv_g": 0.1848
+      },
+      {
+        "index": 28,
+        "label": "heat_set_inserts_preview:1+TAB_FL_M3x4x3:1::Body1",
+        "role": "insert",
+        "assembly_group": "heat_set_inserts_preview",
+        "insert_subgroup": "m3x4x3_plate_tab",
+        "classified_by": "name_heuristic",
+        "material": "Brass",
+        "appearance": "Misc60_3DP_Knurled_Brass_Insert",
+        "fusion_density_g_cm3": 8.49,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 4,
+        "edges_count": 4,
+        "vertices_count": 4,
+        "volume_cm3": 0.021771,
+        "volume_mm3": 21.7712,
+        "surface_area_cm2": 0.7672,
+        "surface_area_mm2": 76.7177,
+        "bbox_min_mm": [
+          -106.775,
+          -53.625,
+          0.0
+        ],
+        "bbox_max_mm": [
+          -102.775,
+          -49.625,
+          3.0
+        ],
+        "bbox_size_mm": [
+          4.0,
+          4.0,
+          3.0
+        ],
+        "mass_g": 0.1848,
+        "center_of_mass_mm": [
+          -104.775,
+          -51.625,
+          1.5
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          4e-06,
+          4e-06,
+          5e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.4,
+          0.4,
+          0.53
+        ],
+        "mass_brass_847_equiv_g": 0.1844,
+        "mass_brass_849_equiv_g": 0.1848
+      },
+      {
+        "index": 29,
+        "label": "heat_set_inserts_preview:1+TAB_FR_M3x4x3:1::Body1",
+        "role": "insert",
+        "assembly_group": "heat_set_inserts_preview",
+        "insert_subgroup": "m3x4x3_plate_tab",
+        "classified_by": "name_heuristic",
+        "material": "Brass",
+        "appearance": "Misc60_3DP_Knurled_Brass_Insert",
+        "fusion_density_g_cm3": 8.49,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 4,
+        "edges_count": 4,
+        "vertices_count": 4,
+        "volume_cm3": 0.021771,
+        "volume_mm3": 21.7712,
+        "surface_area_cm2": 0.7672,
+        "surface_area_mm2": 76.7177,
+        "bbox_min_mm": [
+          102.775,
+          -53.625,
+          0.0
+        ],
+        "bbox_max_mm": [
+          106.775,
+          -49.625,
+          3.0
+        ],
+        "bbox_size_mm": [
+          4.0,
+          4.0,
+          3.0
+        ],
+        "mass_g": 0.1848,
+        "center_of_mass_mm": [
+          104.775,
+          -51.625,
+          1.5
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          4e-06,
+          4e-06,
+          5e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.4,
+          0.4,
+          0.53
+        ],
+        "mass_brass_847_equiv_g": 0.1844,
+        "mass_brass_849_equiv_g": 0.1848
+      },
+      {
+        "index": 30,
+        "label": "heat_set_inserts_preview:1+UDB_1_M2x3.2x3.0:1::Body1",
+        "role": "insert",
+        "assembly_group": "heat_set_inserts_preview",
+        "insert_subgroup": "m2x3p2x3_udb",
+        "classified_by": "name_heuristic",
+        "material": "Brass",
+        "appearance": "Misc60_3DP_Knurled_Brass_Insert",
+        "fusion_density_g_cm3": 8.49,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 4,
+        "edges_count": 4,
+        "vertices_count": 4,
+        "volume_cm3": 0.018096,
+        "volume_mm3": 18.0956,
+        "surface_area_cm2": 0.573,
+        "surface_area_mm2": 57.3027,
+        "bbox_min_mm": [
+          -8.6,
+          32.66,
+          -20.5199
+        ],
+        "bbox_max_mm": [
+          -5.4,
+          36.2242,
+          -17.1279
+        ],
+        "bbox_size_mm": [
+          3.2,
+          3.5642,
+          3.392
+        ],
+        "mass_g": 0.1536,
+        "center_of_mass_mm": [
+          -7.0,
+          34.4421,
+          -18.8239
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          2e-06,
+          2e-06,
+          2e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.24,
+          0.24,
+          0.25
+        ],
+        "mass_brass_847_equiv_g": 0.1533,
+        "mass_brass_849_equiv_g": 0.1536
+      },
+      {
+        "index": 31,
+        "label": "heat_set_inserts_preview:1+UDB_2_M2x3.2x3.0:1::Body1",
+        "role": "insert",
+        "assembly_group": "heat_set_inserts_preview",
+        "insert_subgroup": "m2x3p2x3_udb",
+        "classified_by": "name_heuristic",
+        "material": "Brass",
+        "appearance": "Misc60_3DP_Knurled_Brass_Insert",
+        "fusion_density_g_cm3": 8.49,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 4,
+        "edges_count": 4,
+        "vertices_count": 4,
+        "volume_cm3": 0.018096,
+        "volume_mm3": 18.0956,
+        "surface_area_cm2": 0.573,
+        "surface_area_mm2": 57.3027,
+        "bbox_min_mm": [
+          5.4,
+          32.66,
+          -20.5199
+        ],
+        "bbox_max_mm": [
+          8.6,
+          36.2242,
+          -17.1279
+        ],
+        "bbox_size_mm": [
+          3.2,
+          3.5642,
+          3.392
+        ],
+        "mass_g": 0.1536,
+        "center_of_mass_mm": [
+          7.0,
+          34.4421,
+          -18.8239
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          2e-06,
+          2e-06,
+          2e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.24,
+          0.24,
+          0.25
+        ],
+        "mass_brass_847_equiv_g": 0.1533,
+        "mass_brass_849_equiv_g": 0.1536
+      },
+      {
+        "index": 32,
+        "label": "heat_set_inserts_preview:1+UDB_3_M2x3.2x3.0:1::Body1",
+        "role": "insert",
+        "assembly_group": "heat_set_inserts_preview",
+        "insert_subgroup": "m2x3p2x3_udb",
+        "classified_by": "name_heuristic",
+        "material": "Brass",
+        "appearance": "Misc60_3DP_Knurled_Brass_Insert",
+        "fusion_density_g_cm3": 8.49,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 4,
+        "edges_count": 4,
+        "vertices_count": 4,
+        "volume_cm3": 0.018096,
+        "volume_mm3": 18.0956,
+        "surface_area_cm2": 0.573,
+        "surface_area_mm2": 57.3027,
+        "bbox_min_mm": [
+          -8.6,
+          45.0531,
+          -22.1515
+        ],
+        "bbox_max_mm": [
+          -5.4,
+          48.6173,
+          -18.7595
+        ],
+        "bbox_size_mm": [
+          3.2,
+          3.5642,
+          3.392
+        ],
+        "mass_g": 0.1536,
+        "center_of_mass_mm": [
+          -7.0,
+          46.8352,
+          -20.4555
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          2e-06,
+          2e-06,
+          2e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.24,
+          0.24,
+          0.25
+        ],
+        "mass_brass_847_equiv_g": 0.1533,
+        "mass_brass_849_equiv_g": 0.1536
+      },
+      {
+        "index": 33,
+        "label": "heat_set_inserts_preview:1+UDB_4_M2x3.2x3.0:1::Body1",
+        "role": "insert",
+        "assembly_group": "heat_set_inserts_preview",
+        "insert_subgroup": "m2x3p2x3_udb",
+        "classified_by": "name_heuristic",
+        "material": "Brass",
+        "appearance": "Misc60_3DP_Knurled_Brass_Insert",
+        "fusion_density_g_cm3": 8.49,
+        "isSolid": true,
+        "isValid": true,
+        "faces_count": 4,
+        "edges_count": 4,
+        "vertices_count": 4,
+        "volume_cm3": 0.018096,
+        "volume_mm3": 18.0956,
+        "surface_area_cm2": 0.573,
+        "surface_area_mm2": 57.3027,
+        "bbox_min_mm": [
+          5.4,
+          45.0531,
+          -22.1515
+        ],
+        "bbox_max_mm": [
+          8.6,
+          48.6173,
+          -18.7595
+        ],
+        "bbox_size_mm": [
+          3.2,
+          3.5642,
+          3.392
+        ],
+        "mass_g": 0.1536,
+        "center_of_mass_mm": [
+          7.0,
+          46.8352,
+          -20.4555
+        ],
+        "principal_moments_of_inertia_kg_cm2": [
+          2e-06,
+          2e-06,
+          2e-06
+        ],
+        "principal_moments_of_inertia_g_mm2": [
+          0.24,
+          0.24,
+          0.25
+        ],
+        "mass_brass_847_equiv_g": 0.1533,
+        "mass_brass_849_equiv_g": 0.1536
+      }
+    ]
+  },
+  "interference_analysis": {
+    "run_a_volumetric_only": {
+      "status": "ok",
+      "body_count": 34,
+      "coincident_faces_included": false,
+      "interference_count": 21,
+      "volumetric_pairs_count": 21,
+      "coincident_face_pairs_count": 0,
+      "cross_part_structural_volumetric_pairs_count": 0,
+      "cross_part_structural_volumetric_mm3": 0.0,
+      "heat_set_insert_press_in_pairs_count": 17,
+      "heat_set_insert_press_in_mm3": 98.6502,
+      "heat_set_insert_press_in_breakdown": {
+        "m3x4x3_count": 13,
+        "m3x4x3_min_mm3": 6.6895,
+        "m3x4x3_max_mm3": 6.6895,
+        "m3x4x3_total_mm3": 86.9635,
+        "m2x3p2x3_count": 4,
+        "m2x3p2x3_min_mm3": 2.9217,
+        "m2x3p2x3_max_mm3": 2.9217,
+        "m2x3p2x3_total_mm3": 11.6867
+      },
+      "internal_waffling60_keepout_pairs_count": 4,
+      "internal_waffling60_keepout_mm3": 164.8925,
+      "total_volume_cm3": 0.263543,
+      "total_volume_mm3": 263.5427,
+      "pairs": [
+        {
+          "entity_one": "waffling60_envelope:1::Body1",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1::Body3",
+          "entity_two_group": "waffling60_envelope",
+          "category": "internal_waffling60_keepout_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.05668,
+          "volume_mm3": 56.6796
+        },
+        {
+          "entity_one": "waffling60_envelope:1::Body2",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1::Body4",
+          "entity_two_group": "waffling60_envelope",
+          "category": "internal_waffling60_keepout_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.053715,
+          "volume_mm3": 53.7154
+        },
+        {
+          "entity_one": "waffling60_envelope:1::Body2",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1::Body5",
+          "entity_two_group": "waffling60_envelope",
+          "category": "internal_waffling60_keepout_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.049,
+          "volume_mm3": 49.0001
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_FL_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_FM1_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_FM2_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_FR_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_RL_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_RM1_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_RM2_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_RR_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+TAB_RL_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+TAB_RC_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+TAB_RR_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+TAB_FL_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+TAB_FR_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "waffling60_envelope:1::Body2",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1::Body3",
+          "entity_two_group": "waffling60_envelope",
+          "category": "internal_waffling60_keepout_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.005497,
+          "volume_mm3": 5.4974
+        },
+        {
+          "entity_one": "bottom_case_3dp:1::Body1",
+          "entity_one_group": "bottom_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+UDB_1_M2x3.2x3.0:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.002922,
+          "volume_mm3": 2.9217
+        },
+        {
+          "entity_one": "bottom_case_3dp:1::Body1",
+          "entity_one_group": "bottom_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+UDB_2_M2x3.2x3.0:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.002922,
+          "volume_mm3": 2.9217
+        },
+        {
+          "entity_one": "bottom_case_3dp:1::Body1",
+          "entity_one_group": "bottom_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+UDB_3_M2x3.2x3.0:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.002922,
+          "volume_mm3": 2.9217
+        },
+        {
+          "entity_one": "bottom_case_3dp:1::Body1",
+          "entity_one_group": "bottom_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+UDB_4_M2x3.2x3.0:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.002922,
+          "volume_mm3": 2.9217
+        }
+      ]
+    },
+    "run_b_with_coincident_faces": {
+      "status": "ok",
+      "body_count": 34,
+      "coincident_faces_included": true,
+      "interference_count": 44,
+      "volumetric_pairs_count": 21,
+      "coincident_face_pairs_count": 23,
+      "cross_part_structural_volumetric_pairs_count": 0,
+      "cross_part_structural_volumetric_mm3": 0.0,
+      "heat_set_insert_press_in_pairs_count": 17,
+      "heat_set_insert_press_in_mm3": 98.6502,
+      "heat_set_insert_press_in_breakdown": {
+        "m3x4x3_count": 13,
+        "m3x4x3_min_mm3": 6.6895,
+        "m3x4x3_max_mm3": 6.6895,
+        "m3x4x3_total_mm3": 86.9635,
+        "m2x3p2x3_count": 4,
+        "m2x3p2x3_min_mm3": 2.9217,
+        "m2x3p2x3_max_mm3": 2.9217,
+        "m2x3p2x3_total_mm3": 11.6867
+      },
+      "internal_waffling60_keepout_pairs_count": 4,
+      "internal_waffling60_keepout_mm3": 164.8925,
+      "total_volume_cm3": 0.263543,
+      "total_volume_mm3": 263.5427,
+      "pairs": [
+        {
+          "entity_one": "waffling60_envelope:1::Body1",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1::Body3",
+          "entity_two_group": "waffling60_envelope",
+          "category": "internal_waffling60_keepout_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.05668,
+          "volume_mm3": 56.6796
+        },
+        {
+          "entity_one": "waffling60_envelope:1::Body2",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1::Body4",
+          "entity_two_group": "waffling60_envelope",
+          "category": "internal_waffling60_keepout_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.053715,
+          "volume_mm3": 53.7154
+        },
+        {
+          "entity_one": "waffling60_envelope:1::Body2",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1::Body5",
+          "entity_two_group": "waffling60_envelope",
+          "category": "internal_waffling60_keepout_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.049,
+          "volume_mm3": 49.0001
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_FL_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_FM1_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_FM2_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_FR_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_RL_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_RM1_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_RM2_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_RR_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+TAB_RL_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+TAB_RC_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+TAB_RR_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+TAB_FL_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+TAB_FR_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.006689,
+          "volume_mm3": 6.6895
+        },
+        {
+          "entity_one": "waffling60_envelope:1::Body2",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1::Body3",
+          "entity_two_group": "waffling60_envelope",
+          "category": "internal_waffling60_keepout_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.005497,
+          "volume_mm3": 5.4974
+        },
+        {
+          "entity_one": "bottom_case_3dp:1::Body1",
+          "entity_one_group": "bottom_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+UDB_1_M2x3.2x3.0:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.002922,
+          "volume_mm3": 2.9217
+        },
+        {
+          "entity_one": "bottom_case_3dp:1::Body1",
+          "entity_one_group": "bottom_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+UDB_2_M2x3.2x3.0:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.002922,
+          "volume_mm3": 2.9217
+        },
+        {
+          "entity_one": "bottom_case_3dp:1::Body1",
+          "entity_one_group": "bottom_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+UDB_3_M2x3.2x3.0:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.002922,
+          "volume_mm3": 2.9217
+        },
+        {
+          "entity_one": "bottom_case_3dp:1::Body1",
+          "entity_one_group": "bottom_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+UDB_4_M2x3.2x3.0:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "heat_set_insert_press_in_overlap",
+          "is_coincident_faces_flag": false,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.002922,
+          "volume_mm3": 2.9217
+        },
+        {
+          "entity_one": "waffling60_envelope:1::Body1",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1::Body2",
+          "entity_two_group": "waffling60_envelope",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "waffling60_envelope:1::Body1",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1::Body4",
+          "entity_two_group": "waffling60_envelope",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "waffling60_envelope:1::Body1",
+          "entity_one_group": "waffling60_envelope",
+          "entity_two": "waffling60_envelope:1::Body5",
+          "entity_two_group": "waffling60_envelope",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "udb_c3:1::Body9",
+          "entity_one_group": "udb_c3_mounted",
+          "entity_two": "heat_set_inserts_preview:1+UDB_1_M2x3.2x3.0:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "udb_c3:1::Body9",
+          "entity_one_group": "udb_c3_mounted",
+          "entity_two": "heat_set_inserts_preview:1+UDB_2_M2x3.2x3.0:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "udb_c3:1::Body9",
+          "entity_one_group": "udb_c3_mounted",
+          "entity_two": "heat_set_inserts_preview:1+UDB_3_M2x3.2x3.0:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "udb_c3:1::Body9",
+          "entity_one_group": "udb_c3_mounted",
+          "entity_two": "heat_set_inserts_preview:1+UDB_4_M2x3.2x3.0:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "bottom_case_3dp:1::Body1",
+          "entity_two_group": "bottom_case_3dp",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "top_case_3dp:1::Body1",
+          "entity_one_group": "top_case_3dp",
+          "entity_two": "plate_3dp_m3:1::Body1",
+          "entity_two_group": "plate_3dp_m3",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "plate_3dp_m3:1::Body1",
+          "entity_one_group": "plate_3dp_m3",
+          "entity_two": "heat_set_inserts_preview:1+TAB_RL_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "plate_3dp_m3:1::Body1",
+          "entity_one_group": "plate_3dp_m3",
+          "entity_two": "heat_set_inserts_preview:1+TAB_RC_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "plate_3dp_m3:1::Body1",
+          "entity_one_group": "plate_3dp_m3",
+          "entity_two": "heat_set_inserts_preview:1+TAB_RR_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "plate_3dp_m3:1::Body1",
+          "entity_one_group": "plate_3dp_m3",
+          "entity_two": "heat_set_inserts_preview:1+TAB_FL_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "plate_3dp_m3:1::Body1",
+          "entity_one_group": "plate_3dp_m3",
+          "entity_two": "heat_set_inserts_preview:1+TAB_FR_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "bottom_case_3dp:1::Body1",
+          "entity_one_group": "bottom_case_3dp",
+          "entity_two": "udb_c3:1::Body9",
+          "entity_two_group": "udb_c3_mounted",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "bottom_case_3dp:1::Body1",
+          "entity_one_group": "bottom_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_FL_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "bottom_case_3dp:1::Body1",
+          "entity_one_group": "bottom_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_FM1_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "bottom_case_3dp:1::Body1",
+          "entity_one_group": "bottom_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_FM2_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "bottom_case_3dp:1::Body1",
+          "entity_one_group": "bottom_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_FR_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "bottom_case_3dp:1::Body1",
+          "entity_one_group": "bottom_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_RL_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "bottom_case_3dp:1::Body1",
+          "entity_one_group": "bottom_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_RM1_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "bottom_case_3dp:1::Body1",
+          "entity_one_group": "bottom_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_RM2_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        },
+        {
+          "entity_one": "bottom_case_3dp:1::Body1",
+          "entity_one_group": "bottom_case_3dp",
+          "entity_two": "heat_set_inserts_preview:1+CASE_RR_M3x4x3:1::Body1",
+          "entity_two_group": "heat_set_inserts_preview",
+          "category": "coincident_flush_contact",
+          "is_coincident_faces_flag": true,
+          "fusion_is_coincident_faces_prop": false,
+          "volume_cm3": 0.0,
+          "volume_mm3": 0.0
+        }
+      ]
+    }
+  },
+  "dfm_inspection": {
+    "analyses_cleared_after_capture": 1,
+    "analyses_lightbulb_off": true,
+    "items": [
+      {
+        "name": "01_draft_overhang_top_z",
+        "analysis_type": "draftAnalyses",
+        "requested_resolution": "1600x1000",
+        "resolution": "1600x1000",
+        "parameters": {
+          "target_body": "top_case_3dp",
+          "direction_entity": "zConstructionAxis (+Z print build direction)",
+          "requested_overhang_threshold_deg": 45.0,
+          "draft_angle_positive_deg": 15.0,
+          "draft_angle_negative_deg": -15.0,
+          "api_note": "Fusion 2706 DraftAnalysisInput clamps draftAnglePositive/Negative to [-15, +15] deg; Fusion displays blue (< -15 deg downward overhang), red (+/-15 deg vertical walls/steps), and green (> +15 deg upward self-supporting faces), with no yellow zone when isToleranceShown=False.",
+          "isHighQuality": true,
+          "opacity": 100,
+          "process_note": "MJF/SLS PA12 powder bed is self-supporting (zero supports); SLA 9000R requires supports on horizontal internal cavity ceiling & tab pocket overhangs (45 deg exterior chamfers are self-supporting)."
+        },
+        "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\3dp\\dfm\\01_draft_overhang_top_z.png",
+        "success": true,
+        "size_bytes": 68311,
+        "actual_dimensions_px": "1600x1000",
+        "pixel_stats": {
+          "mean_luminance": 46.72,
+          "pct_pure_black": 0.0,
+          "pct_lum_lt_10": 0.013,
+          "pct_lum_lt_20": 9.608,
+          "pct_white_clip_ge_250": 0.0,
+          "pct_pure_white_rgb255": 0.0
+        }
+      },
+      {
+        "name": "02_draft_overhang_bottom_z",
+        "analysis_type": "draftAnalyses",
+        "requested_resolution": "1600x1000",
+        "resolution": "1600x1000",
+        "parameters": {
+          "target_body": "bottom_case_3dp",
+          "direction_entity": "zConstructionAxis (+Z print build direction)",
+          "requested_overhang_threshold_deg": 45.0,
+          "draft_angle_positive_deg": 15.0,
+          "draft_angle_negative_deg": -15.0,
+          "api_note": "Fusion 2706 DraftAnalysisInput clamps draftAnglePositive/Negative to [-15, +15] deg; Fusion displays blue (< -15 deg downward overhang), red (+/-15 deg vertical walls/steps), and green (> +15 deg upward self-supporting floors/strips), with no yellow zone when isToleranceShown=False.",
+          "isHighQuality": true,
+          "opacity": 100,
+          "process_note": "MJF/SLS PA12 requires zero supports; SLA 9000R needs supports beneath 7.5 deg tilted underside, rear USB-C cutout bridge, and counterbore ledges."
+        },
+        "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\3dp\\dfm\\02_draft_overhang_bottom_z.png",
+        "success": true,
+        "size_bytes": 119957,
+        "actual_dimensions_px": "1600x1000",
+        "pixel_stats": {
+          "mean_luminance": 74.03,
+          "pct_pure_black": 0.0,
+          "pct_lum_lt_10": 0.0,
+          "pct_lum_lt_20": 0.432,
+          "pct_white_clip_ge_250": 0.0,
+          "pct_pure_white_rgb255": 0.0
+        }
+      },
+      {
+        "name": "03_section_top_m3_inserts",
+        "analysis_type": "sectionAnalyses",
+        "requested_resolution": "1600x1000",
+        "resolution": "1600x1000",
+        "parameters": {
+          "plane": "YZ (X = 0.000 mm, slicing TAB_RC_M3x4x3 at Y = +53.000 mm)",
+          "offset_cm": 0.0,
+          "isHatchShown": true,
+          "verified_features": "M3x4x3 brass insert seated in Ø3.60 x 5.00 mm PA12 blind bore, 2.00 mm molten-plastic reservoir, 3.075 mm (>= 3.05 mm) radial wall to keywell (+48.125 mm), and 2.70 mm top ceiling to Z=+7.70 mm."
+        },
+        "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\3dp\\dfm\\03_section_top_m3_inserts.png",
+        "success": true,
+        "size_bytes": 219997,
+        "actual_dimensions_px": "1600x1000",
+        "pixel_stats": {
+          "mean_luminance": 79.09,
+          "pct_pure_black": 3.104,
+          "pct_lum_lt_10": 4.028,
+          "pct_lum_lt_20": 13.608,
+          "pct_white_clip_ge_250": 0.0,
+          "pct_pure_white_rgb255": 0.0
+        }
+      },
+      {
+        "name": "04_section_bottom_udb_m2_inserts",
+        "analysis_type": "sectionAnalyses",
+        "requested_resolution": "1600x1000",
+        "resolution": "1600x1000",
+        "parameters": {
+          "plane": "XZ (Y = +46.80 mm, slicing UDB_3 & UDB_4 M2x3.2x3.0 inserts at X = +/-7.0 mm)",
+          "y_mm": 46.8,
+          "isHatchShown": true,
+          "verified_features": "7.5 deg UDB C3 raised solid mounting strips (w=5.50 mm, 6.50 mm wide in u), Ø3.00 x 3.80 mm M2 blind bores (1.70 mm remaining floor), central 9.00 mm solder relief trench (w=5.00 mm, 0.50 mm step), and rear 10.40 x 4.65 mm USB-C obround cutout behind."
+        },
+        "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\3dp\\dfm\\04_section_bottom_udb_m2_inserts.png",
+        "success": true,
+        "size_bytes": 141024,
+        "actual_dimensions_px": "1600x1000",
+        "pixel_stats": {
+          "mean_luminance": 92.29,
+          "pct_pure_black": 4.459,
+          "pct_lum_lt_10": 5.38,
+          "pct_lum_lt_20": 9.876,
+          "pct_white_clip_ge_250": 0.0,
+          "pct_pure_white_rgb255": 0.0
+        }
+      },
+      {
+        "name": "05_section_bottom_m3_bhcs_relief",
+        "analysis_type": "sectionAnalyses",
+        "requested_resolution": "1600x1000",
+        "resolution": "1600x1000",
+        "parameters": {
+          "plane": "YZ (X = +104.775 mm, slicing TAB_FR front rim M3 BHCS relief pocket at Y = -51.625 mm)",
+          "x_mm": 104.775,
+          "isHatchShown": true,
+          "verified_features": "Ø7.50 x 0.80 mm M3 ISO 7380 BHCS relief pocket on bottom_case_3dp rim (Z=-3.00 to -3.80 mm, 0.65 mm clearance below 1.65 mm head at Z=-3.15 mm) aligned beneath plate_3dp_m3 Ø3.20 mm tab hole and top_case_3dp TAB_FR_M3x4x3 insert."
+        },
+        "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\3dp\\dfm\\05_section_bottom_m3_bhcs_relief.png",
+        "success": true,
+        "size_bytes": 109715,
+        "actual_dimensions_px": "1600x1000",
+        "pixel_stats": {
+          "mean_luminance": 93.43,
+          "pct_pure_black": 4.397,
+          "pct_lum_lt_10": 5.043,
+          "pct_lum_lt_20": 13.83,
+          "pct_white_clip_ge_250": 0.0,
+          "pct_pure_white_rgb255": 0.0
+        }
+      }
+    ]
+  },
+  "jlc3dp_build_envelopes": {
+    "MJF_PA12": {
+      "bed_size_mm": [
+        380.0,
+        284.0,
+        380.0
+      ],
+      "all_parts_fit": true,
+      "status": "PASS",
+      "parts": {
+        "top_case_3dp": {
+          "part_size_mm": [
+            306.75,
+            132.25,
+            10.7
+          ],
+          "margin_mm": [
+            73.25,
+            151.75,
+            369.3
+          ],
+          "min_margin_mm": 73.25,
+          "fits": true,
+          "status": "PASS"
+        },
+        "bottom_case_3dp": {
+          "part_size_mm": [
+            306.75,
+            132.25,
+            23.2697
+          ],
+          "margin_mm": [
+            73.25,
+            151.75,
+            356.7303
+          ],
+          "min_margin_mm": 73.25,
+          "fits": true,
+          "status": "PASS"
+        },
+        "plate_3dp_m3": {
+          "part_size_mm": [
+            285.75,
+            110.625,
+            1.5
+          ],
+          "margin_mm": [
+            94.25,
+            173.375,
+            378.5
+          ],
+          "min_margin_mm": 94.25,
+          "fits": true,
+          "status": "PASS"
+        }
+      }
+    },
+    "SLS_PA12": {
+      "bed_size_mm": [
+        330.0,
+        330.0,
+        420.0
+      ],
+      "all_parts_fit": true,
+      "status": "PASS",
+      "parts": {
+        "top_case_3dp": {
+          "part_size_mm": [
+            306.75,
+            132.25,
+            10.7
+          ],
+          "margin_mm": [
+            23.25,
+            197.75,
+            409.3
+          ],
+          "min_margin_mm": 23.25,
+          "fits": true,
+          "status": "PASS"
+        },
+        "bottom_case_3dp": {
+          "part_size_mm": [
+            306.75,
+            132.25,
+            23.2697
+          ],
+          "margin_mm": [
+            23.25,
+            197.75,
+            396.7303
+          ],
+          "min_margin_mm": 23.25,
+          "fits": true,
+          "status": "PASS"
+        },
+        "plate_3dp_m3": {
+          "part_size_mm": [
+            285.75,
+            110.625,
+            1.5
+          ],
+          "margin_mm": [
+            44.25,
+            219.375,
+            418.5
+          ],
+          "min_margin_mm": 44.25,
+          "fits": true,
+          "status": "PASS"
+        }
+      }
+    },
+    "SLA_9000R": {
+      "bed_size_mm": [
+        600.0,
+        600.0,
+        400.0
+      ],
+      "all_parts_fit": true,
+      "status": "PASS",
+      "parts": {
+        "top_case_3dp": {
+          "part_size_mm": [
+            306.75,
+            132.25,
+            10.7
+          ],
+          "margin_mm": [
+            293.25,
+            467.75,
+            389.3
+          ],
+          "min_margin_mm": 293.25,
+          "fits": true,
+          "status": "PASS"
+        },
+        "bottom_case_3dp": {
+          "part_size_mm": [
+            306.75,
+            132.25,
+            23.2697
+          ],
+          "margin_mm": [
+            293.25,
+            467.75,
+            376.7303
+          ],
+          "min_margin_mm": 293.25,
+          "fits": true,
+          "status": "PASS"
+        },
+        "plate_3dp_m3": {
+          "part_size_mm": [
+            285.75,
+            110.625,
+            1.5
+          ],
+          "margin_mm": [
+            314.25,
+            489.375,
+            398.5
+          ],
+          "min_margin_mm": 314.25,
+          "fits": true,
+          "status": "PASS"
+        }
+      }
+    }
+  },
+  "additive_cam_probe": {
+    "workspace_activated": true,
+    "cam_product_found": true,
+    "additive_setup_created": false,
+    "note": "AdditiveOperation requires printer/machine preset or print setting: 3 : Setup creation failed"
+  },
+  "fusion_stl_exports_temp": {
+    "top_case_3dp": {
+      "path": "C:\\Users\\jguo121\\AppData\\Roaming\\orca\\acp-temp\\antigravity\\run-RawweP\\misc60_fusion_stl_check\\fusion_top_case_3dp.stl",
+      "success": true,
+      "size_bytes": 281484,
+      "mesh_refinement": "MeshRefinementHigh",
+      "requested_unit_type": "MillimeterMeshUnit",
+      "actual_unit_type_enum": 1,
+      "is_binary": true
+    },
+    "bottom_case_3dp": {
+      "path": "C:\\Users\\jguo121\\AppData\\Roaming\\orca\\acp-temp\\antigravity\\run-RawweP\\misc60_fusion_stl_check\\fusion_bottom_case_3dp.stl",
+      "success": true,
+      "size_bytes": 348684,
+      "mesh_refinement": "MeshRefinementHigh",
+      "requested_unit_type": "MillimeterMeshUnit",
+      "actual_unit_type_enum": 1,
+      "is_binary": true
+    }
+  },
+  "f3d_archive": {
+    "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\3dp\\misc60_3dp_studio.f3d",
+    "success": true,
+    "size_bytes": 2173096
+  },
+  "shaded_renders": [
+    {
+      "view": "01_hero_iso",
+      "mode": "perspective",
+      "requested_resolution": "1600x1000",
+      "resolution": "1600x1000",
+      "visibility": "all",
+      "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\3dp\\01_hero_iso.png",
+      "success": true,
+      "size_bytes": 236972,
+      "actual_dimensions_px": "1600x1000",
+      "pixel_stats": {
+        "mean_luminance": 48.53,
+        "pct_pure_black": 0.0,
+        "pct_lum_lt_10": 0.267,
+        "pct_lum_lt_20": 5.895,
+        "pct_white_clip_ge_250": 0.0,
+        "pct_pure_white_rgb255": 0.0
+      }
+    },
+    {
+      "view": "02_bottom_iso",
+      "mode": "perspective",
+      "requested_resolution": "1600x1000",
+      "resolution": "1600x1000",
+      "visibility": "all",
+      "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\3dp\\02_bottom_iso.png",
+      "success": true,
+      "size_bytes": 57471,
+      "actual_dimensions_px": "1600x1000",
+      "pixel_stats": {
+        "mean_luminance": 45.05,
+        "pct_pure_black": 0.0,
+        "pct_lum_lt_10": 9.173,
+        "pct_lum_lt_20": 10.327,
+        "pct_white_clip_ge_250": 0.0,
+        "pct_pure_white_rgb255": 0.0
+      }
+    },
+    {
+      "view": "03_side_profile",
+      "mode": "orthographic",
+      "requested_resolution": "1600x1000",
+      "resolution": "1600x1000",
+      "visibility": "all",
+      "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\3dp\\03_side_profile.png",
+      "success": true,
+      "size_bytes": 15557,
+      "actual_dimensions_px": "1600x1000",
+      "pixel_stats": {
+        "mean_luminance": 47.46,
+        "pct_pure_black": 0.0,
+        "pct_lum_lt_10": 0.018,
+        "pct_lum_lt_20": 5.218,
+        "pct_white_clip_ge_250": 0.0,
+        "pct_pure_white_rgb255": 0.0
+      }
+    },
+    {
+      "view": "04_rear_usb_bay",
+      "mode": "perspective",
+      "requested_resolution": "1600x1000",
+      "resolution": "1600x1000",
+      "visibility": "all",
+      "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\3dp\\04_rear_usb_bay.png",
+      "success": true,
+      "size_bytes": 38587,
+      "actual_dimensions_px": "1600x1000",
+      "pixel_stats": {
+        "mean_luminance": 43.31,
+        "pct_pure_black": 0.021,
+        "pct_lum_lt_10": 0.104,
+        "pct_lum_lt_20": 15.498,
+        "pct_white_clip_ge_250": 0.0,
+        "pct_pure_white_rgb255": 0.0
+      }
+    },
+    {
+      "view": "05_top_plan",
+      "mode": "orthographic",
+      "requested_resolution": "1600x1000",
+      "resolution": "1600x1000",
+      "visibility": "all",
+      "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\3dp\\05_top_plan.png",
+      "success": true,
+      "size_bytes": 141563,
+      "actual_dimensions_px": "1600x1000",
+      "pixel_stats": {
+        "mean_luminance": 51.43,
+        "pct_pure_black": 0.005,
+        "pct_lum_lt_10": 0.011,
+        "pct_lum_lt_20": 15.549,
+        "pct_white_clip_ge_250": 0.0,
+        "pct_pure_white_rgb255": 0.0
+      }
+    },
+    {
+      "view": "06_inserts_closeup",
+      "mode": "perspective",
+      "requested_resolution": "1600x1000",
+      "resolution": "1600x1000",
+      "visibility": "top_and_top_inserts",
+      "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\3dp\\06_inserts_closeup.png",
+      "success": true,
+      "size_bytes": 42400,
+      "actual_dimensions_px": "1600x1000",
+      "pixel_stats": {
+        "mean_luminance": 48.22,
+        "pct_pure_black": 0.0,
+        "pct_lum_lt_10": 0.002,
+        "pct_lum_lt_20": 0.186,
+        "pct_white_clip_ge_250": 0.0,
+        "pct_pure_white_rgb255": 0.0
+      }
+    }
+  ],
+  "raytraced_renders": {
+    "render_workspace_activated": true,
+    "scene_settings": {
+      "environment": "Soft Light",
+      "brightness": 1000.0,
+      "isGroundDisplayed": true,
+      "isGroundFlattened": true,
+      "isGroundReflections": false,
+      "cameraFocalLength": 65.0,
+      "rendering_width_requested": 1681,
+      "rendering_height_requested": 800
+    },
+    "available_environments": [
+      "Sharp Highlights",
+      "Rim Highlights",
+      "Cool Light",
+      "Warm Light",
+      "Soft Light",
+      "Grid Light",
+      "Custom...",
+      "Crossroads",
+      "Dry lake bed",
+      "Field",
+      "Photobooth",
+      "Plaza",
+      "Skylight",
+      "Snow Field"
+    ],
+    "renders": [
+      {
+        "view": "01_hero_iso",
+        "requested_resolution": "1280x800",
+        "resolution": "1681x800",
+        "quality": 60,
+        "environment": "Photobooth",
+        "brightness": 950.0,
+        "isGroundDisplayed": true,
+        "isGroundReflections": false,
+        "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\3dp\\01_hero_iso_raytraced.png",
+        "success": true,
+        "render_state": "FinishedLocalRenderState",
+        "progress": 1.0,
+        "elapsed_s": 7.63,
+        "size_bytes": 202284,
+        "actual_dimensions_px": "1681x800",
+        "pixel_stats": {
+          "mean_luminance": 114.18,
+          "pct_pure_black": 1.385,
+          "pct_lum_lt_10": 4.664,
+          "pct_lum_lt_20": 5.922,
+          "pct_white_clip_ge_250": 0.408,
+          "pct_pure_white_rgb255": 0.035
+        }
+      },
+      {
+        "view": "02_bottom_iso",
+        "requested_resolution": "1280x800",
+        "resolution": "1681x800",
+        "quality": 60,
+        "environment": "Soft Light",
+        "brightness": 1150.0,
+        "isGroundDisplayed": false,
+        "isGroundReflections": false,
+        "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\3dp\\02_bottom_iso_raytraced.png",
+        "success": true,
+        "render_state": "FinishedLocalRenderState",
+        "progress": 1.0,
+        "elapsed_s": 6.33,
+        "size_bytes": 135831,
+        "actual_dimensions_px": "1681x800",
+        "pixel_stats": {
+          "mean_luminance": 151.18,
+          "pct_pure_black": 0.006,
+          "pct_lum_lt_10": 0.05,
+          "pct_lum_lt_20": 0.597,
+          "pct_white_clip_ge_250": 0.0,
+          "pct_pure_white_rgb255": 0.0
+        }
+      },
+      {
+        "view": "04_rear_usb_bay",
+        "requested_resolution": "1280x800",
+        "resolution": "1681x800",
+        "quality": 60,
+        "environment": "Soft Light",
+        "brightness": 1150.0,
+        "isGroundDisplayed": false,
+        "isGroundReflections": false,
+        "path": "C:\\Users\\jguo121\\Documents\\miscellaneous60\\renders\\fusion360\\3dp\\04_rear_usb_bay_raytraced.png",
+        "success": true,
+        "render_state": "FinishedLocalRenderState",
+        "progress": 1.0,
+        "elapsed_s": 7.32,
+        "size_bytes": 159408,
+        "actual_dimensions_px": "1681x800",
+        "pixel_stats": {
+          "mean_luminance": 123.82,
+          "pct_pure_black": 0.049,
+          "pct_lum_lt_10": 0.126,
+          "pct_lum_lt_20": 0.678,
+          "pct_white_clip_ge_250": 0.0,
+          "pct_pure_white_rgb255": 0.0
+        }
+      }
+    ]
+  },
+  "total_fusion_elapsed_s": 28.14,
+  "host_elapsed_s": 28.22,
+  "stl_mesh_crosscheck": {
+    "status": "ok",
+    "trimesh_version": "5.2.6",
+    "parts": {
+      "top_case_3dp": {
+        "fusion_stl": {
+          "exists": true,
+          "file_size_bytes": 281484,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "is_volume": true,
+          "euler_number": 0,
+          "vertex_count": 2814,
+          "face_count": 5628,
+          "volume_mm3": 132.0893,
+          "volume_cm3": 0.132089,
+          "bbox_min_mm": [
+            -15.3375,
+            -6.0125,
+            -0.3
+          ],
+          "bbox_max_mm": [
+            15.3375,
+            7.2125,
+            0.77
+          ],
+          "bbox_size_mm": [
+            30.675,
+            13.225,
+            1.07
+          ],
+          "raw_stl_units_detected": "cm (Fusion API internal units; normalized x10 linear / x1000 volume to mm)",
+          "normalized_volume_mm3": 132089.3,
+          "normalized_volume_cm3": 132.0893,
+          "normalized_bbox_min_mm": [
+            -153.375,
+            -60.125,
+            -3.0
+          ],
+          "normalized_bbox_max_mm": [
+            153.375,
+            72.125,
+            7.7
+          ],
+          "normalized_bbox_size_mm": [
+            306.75,
+            132.25,
+            10.7
+          ]
+        },
+        "cadquery_stl": {
+          "exists": true,
+          "file_size_bytes": 1435684,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "is_volume": true,
+          "euler_number": 0,
+          "vertex_count": 14356,
+          "face_count": 28712,
+          "volume_mm3": 132087.1757,
+          "volume_cm3": 132.087176,
+          "bbox_min_mm": [
+            -153.375,
+            -60.125,
+            -3.0
+          ],
+          "bbox_max_mm": [
+            153.375,
+            72.125,
+            7.7
+          ],
+          "bbox_size_mm": [
+            306.75,
+            132.25,
+            10.7
+          ]
+        },
+        "comparison": {
+          "fusion_stl_units_detected": "cm (Fusion API internal units; normalized x10 linear / x1000 volume to mm)",
+          "fusion_volume_mm3": 132089.3,
+          "cadquery_volume_mm3": 132087.1757,
+          "delta_volume_mm3": 2.1243,
+          "delta_volume_pct": 0.001608,
+          "abs_delta_volume_pct": 0.001608,
+          "tolerance_pct": 0.05,
+          "fusion_vertex_count": 2814,
+          "cadquery_vertex_count": 14356,
+          "fusion_face_count": 5628,
+          "cadquery_face_count": 28712,
+          "euler_match": true,
+          "max_abs_delta_bbox_mm": 0.0,
+          "pass": true
+        }
+      },
+      "bottom_case_3dp": {
+        "fusion_stl": {
+          "exists": true,
+          "file_size_bytes": 348684,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "is_volume": true,
+          "euler_number": -16,
+          "vertex_count": 3470,
+          "face_count": 6972,
+          "volume_mm3": 337.7052,
+          "volume_cm3": 0.337705,
+          "bbox_min_mm": [
+            -15.3375,
+            -6.0125,
+            -2.527
+          ],
+          "bbox_max_mm": [
+            15.3375,
+            7.2125,
+            -0.2
+          ],
+          "bbox_size_mm": [
+            30.675,
+            13.225,
+            2.327
+          ],
+          "raw_stl_units_detected": "cm (Fusion API internal units; normalized x10 linear / x1000 volume to mm)",
+          "normalized_volume_mm3": 337705.2,
+          "normalized_volume_cm3": 337.7052,
+          "normalized_bbox_min_mm": [
+            -153.375,
+            -60.125,
+            -25.27
+          ],
+          "normalized_bbox_max_mm": [
+            153.375,
+            72.125,
+            -2.0
+          ],
+          "normalized_bbox_size_mm": [
+            306.75,
+            132.25,
+            23.27
+          ]
+        },
+        "cadquery_stl": {
+          "exists": true,
+          "file_size_bytes": 1490284,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "is_volume": true,
+          "euler_number": -16,
+          "vertex_count": 14886,
+          "face_count": 29804,
+          "volume_mm3": 337694.0135,
+          "volume_cm3": 337.694013,
+          "bbox_min_mm": [
+            -153.375,
+            -60.125,
+            -25.2697
+          ],
+          "bbox_max_mm": [
+            153.375,
+            72.125,
+            -2.0
+          ],
+          "bbox_size_mm": [
+            306.75,
+            132.25,
+            23.2697
+          ]
+        },
+        "comparison": {
+          "fusion_stl_units_detected": "cm (Fusion API internal units; normalized x10 linear / x1000 volume to mm)",
+          "fusion_volume_mm3": 337705.2,
+          "cadquery_volume_mm3": 337694.0135,
+          "delta_volume_mm3": 11.1865,
+          "delta_volume_pct": 0.003313,
+          "abs_delta_volume_pct": 0.003313,
+          "tolerance_pct": 0.05,
+          "fusion_vertex_count": 3470,
+          "cadquery_vertex_count": 14886,
+          "fusion_face_count": 6972,
+          "cadquery_face_count": 29804,
+          "euler_match": true,
+          "max_abs_delta_bbox_mm": 0.0003,
+          "pass": true
+        }
+      }
+    },
+    "all_pass": true,
+    "temp_stl_dir_cleaned": true
+  },
+  "cross_kernel_comparison": {
+    "expected_solid_count": 34,
+    "fusion_solid_count": 34,
+    "solid_count_match": true,
+    "expected_insert_count": 17,
+    "fusion_insert_count": 17,
+    "insert_count_match": true,
+    "all_solids_valid": true,
+    "max_abs_delta_volume_pct": 0.000998,
+    "tolerance_volume_pct": 0.5,
+    "overall_assembly": {
+      "fusion_volume_mm3": 576924.5841,
+      "cadquery_volume_mm3": 576924.6274,
+      "delta_volume_mm3": -0.0433,
+      "delta_volume_pct": -8e-06,
+      "bbox_comparison": {
+        "delta_min_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta_max_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta_size_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_abs_delta_bbox_mm": 0.0
+      }
+    },
+    "parts_and_groups": {
+      "top_case_3dp": {
+        "fusion_volume_mm3": 132087.5373,
+        "cadquery_volume_mm3": 132087.5373,
+        "delta_volume_mm3": -0.0,
+        "delta_volume_pct": -0.0,
+        "fusion_area_mm2": 44176.2042,
+        "cadquery_area_mm2": 44176.2042,
+        "delta_area_mm2": 0.0,
+        "bbox_comparison": {
+          "delta_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_max_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_size_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_delta_bbox_mm": 0.0
+        },
+        "fusion_native_mass_g": 131.1431,
+        "fusion_mjf_pa12_1p01_equiv_g": 133.4084,
+        "cadquery_mass_mjf_pa12_g": 133.4084,
+        "fusion_sla_9000r_1p18_equiv_g": 155.8633,
+        "cadquery_mass_sla_9000r_g": 155.8633,
+        "fusion_sla_tough2000_equiv_g": 154.7564
+      },
+      "bottom_case_3dp": {
+        "fusion_volume_mm3": 337693.5769,
+        "cadquery_volume_mm3": 337693.6142,
+        "delta_volume_mm3": -0.0373,
+        "delta_volume_pct": -1.1e-05,
+        "fusion_area_mm2": 97825.2078,
+        "cadquery_area_mm2": 97825.2024,
+        "delta_area_mm2": 0.0054,
+        "bbox_comparison": {
+          "delta_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_max_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_size_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_delta_bbox_mm": 0.0
+        },
+        "fusion_native_mass_g": 335.2791,
+        "fusion_mjf_pa12_1p01_equiv_g": 341.0705,
+        "cadquery_mass_mjf_pa12_g": 341.0706,
+        "fusion_sla_9000r_1p18_equiv_g": 398.4784,
+        "cadquery_mass_sla_9000r_g": 398.4785,
+        "fusion_sla_tough2000_equiv_g": 395.6485
+      },
+      "plate_3dp_m3": {
+        "fusion_volume_mm3": 22534.5072,
+        "cadquery_volume_mm3": 22534.5072,
+        "delta_volume_mm3": 0.0,
+        "delta_volume_pct": 0.0,
+        "fusion_area_mm2": 36720.3847,
+        "cadquery_area_mm2": 36720.3847,
+        "delta_area_mm2": 0.0,
+        "bbox_comparison": {
+          "delta_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_max_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_size_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_delta_bbox_mm": 0.0
+        },
+        "fusion_native_mass_g": 60.8432,
+        "fusion_al6061_2p70_equiv_g": 60.8432,
+        "cadquery_mass_al6061_recommended_g": 60.8432,
+        "fusion_brass_847_equiv_g": 190.8673,
+        "fusion_brass_849_equiv_g": 191.318,
+        "fusion_mjf_pa12_1p01_equiv_g": 22.7599,
+        "fusion_sla_9000r_1p18_equiv_g": 26.5907
+      },
+      "heat_set_inserts_preview": {
+        "fusion_solid_count": 17,
+        "cadquery_solid_count": 17,
+        "fusion_volume_mm3": 355.408,
+        "cadquery_volume_mm3": 355.4084,
+        "delta_volume_mm3": -0.0004,
+        "delta_volume_pct": -0.000106,
+        "fusion_native_brass_mass_g": 3.0168,
+        "cadquery_mass_brass_847_g": 3.0103,
+        "cadquery_mass_brass_849_g": 3.0174,
+        "bbox_comparison": {
+          "delta_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_max_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_size_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_delta_bbox_mm": 0.0
+        },
+        "subgroups": {
+          "m3x4x3_case_8x": {
+            "fusion_count": 8,
+            "cadquery_count": 8,
+            "fusion_volume_mm3": 174.1696,
+            "cadquery_volume_mm3": 174.1699,
+            "delta_volume_mm3": -0.0003,
+            "delta_volume_pct": -0.00017,
+            "fusion_native_brass_mass_g": 1.4784,
+            "cadquery_mass_brass_849_g": 1.4787
+          },
+          "m3x4x3_plate_tab_5x": {
+            "fusion_count": 5,
+            "cadquery_count": 5,
+            "fusion_volume_mm3": 108.856,
+            "cadquery_volume_mm3": 108.8562,
+            "delta_volume_mm3": -0.0002,
+            "delta_volume_pct": -0.00017,
+            "fusion_native_brass_mass_g": 0.924,
+            "cadquery_mass_brass_849_g": 0.9242
+          },
+          "m2x3p2x3_udb_4x": {
+            "fusion_count": 4,
+            "cadquery_count": 4,
+            "fusion_volume_mm3": 72.3824,
+            "cadquery_volume_mm3": 72.3823,
+            "delta_volume_mm3": 0.0001,
+            "delta_volume_pct": 0.000144,
+            "fusion_native_brass_mass_g": 0.6144,
+            "cadquery_mass_brass_849_g": 0.6145
+          }
+        }
+      },
+      "udb_c3_mounted": {
+        "fusion_solid_count": 9,
+        "cadquery_solid_count": 9,
+        "fusion_volume_mm3": 604.1077,
+        "cadquery_volume_mm3": 604.1137,
+        "delta_volume_mm3": -0.006,
+        "delta_volume_pct": -0.000998,
+        "bbox_comparison": {
+          "delta_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_max_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_size_mm": [
+            0.0,
+            0.0,
+            0.0001
+          ],
+          "max_abs_delta_bbox_mm": 0.0
+        }
+      },
+      "waffling60_envelope": {
+        "fusion_solid_count": 5,
+        "cadquery_solid_count": 5,
+        "fusion_volume_mm3": 83649.4468,
+        "cadquery_volume_mm3": 83649.4467,
+        "delta_volume_mm3": 0.0001,
+        "delta_volume_pct": 0.0,
+        "bbox_comparison": {
+          "delta_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_max_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_size_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_abs_delta_bbox_mm": 0.0
+        }
+      }
+    },
+    "kit_mass_comparison": {
+      "densities_g_cm3": {
+        "fusion_hp_pa12": 0.99285,
+        "jlc_mjf_pa12": 1.01,
+        "fusion_formlabs_tough_2000": 1.17162,
+        "jlc_sla_9000r": 1.18,
+        "aluminum_6061": 2.7,
+        "brass_baseline_847": 8.47,
+        "brass_fusion_and_params_849": 8.49
+      },
+      "shells_only_top_plus_bottom_g": {
+        "fusion_hp_pa12_native": 466.4222,
+        "jlc_mjf_pa12_1p01": 474.4789,
+        "cadquery_mjf_pa12": 474.479,
+        "fusion_sla_tough2000_equiv": 550.4049,
+        "jlc_sla_9000r_1p18": 554.3417,
+        "cadquery_sla_9000r": 554.3418
+      },
+      "heat_set_inserts_17x_brass_g": {
+        "fusion_native_brass": 3.0168,
+        "brass_849_equiv": 3.0174,
+        "brass_847_equiv": 3.0103,
+        "cadquery_brass_849": 3.0174
+      },
+      "plate_3dp_m3_material_equivalents_g": {
+        "al6061_2p70_recommended_fusion_native": 60.8432,
+        "al6061_2p70_equiv": 60.8432,
+        "brass_847_equiv": 190.8673,
+        "brass_849_equiv": 191.318,
+        "mjf_pa12_1p01_equiv": 22.7599,
+        "sla_9000r_1p18_equiv": 26.5907
+      },
+      "full_kit_shells_17inserts_al6061_plate_g": {
+        "fusion_native_hp_pa12_al_brass": 530.2822,
+        "jlc_mjf_pa12_al_brass_849": 538.3395,
+        "cadquery_mjf_pa12_al_brass_849": 538.3396,
+        "jlc_sla_9000r_al_brass_849": 618.2023,
+        "cadquery_sla_9000r_al_brass_849": 618.2024,
+        "fusion_sla_tough2000_al_brass_849": 614.2655
+      },
+      "full_kit_shells_17inserts_brass_plate_g": {
+        "jlc_mjf_pa12_brass847": 668.3565,
+        "jlc_mjf_pa12_brass849": 668.8143,
+        "jlc_sla_9000r_brass849": 748.6771
+      }
+    },
+    "flags": [],
+    "cross_kernel_pass": true
+  },
+  "artifact_verification": {
+    "png_count_expected": 14,
+    "png_count_valid_gt_10kb": 14,
+    "png_files": [
+      {
+        "path": "renders/fusion360/3dp/dfm/01_draft_overhang_top_z.png",
+        "exists": true,
+        "size_bytes": 68311,
+        "gt_10kb": true,
+        "actual_dimensions_px": "1600x1000",
+        "pixel_stats": {
+          "mean_luminance": 46.72,
+          "pct_pure_black": 0.0,
+          "pct_lum_lt_10": 0.013,
+          "pct_lum_lt_20": 9.608,
+          "pct_white_clip_ge_250": 0.0,
+          "pct_pure_white_rgb255": 0.0
+        }
+      },
+      {
+        "path": "renders/fusion360/3dp/dfm/02_draft_overhang_bottom_z.png",
+        "exists": true,
+        "size_bytes": 119957,
+        "gt_10kb": true,
+        "actual_dimensions_px": "1600x1000",
+        "pixel_stats": {
+          "mean_luminance": 74.03,
+          "pct_pure_black": 0.0,
+          "pct_lum_lt_10": 0.0,
+          "pct_lum_lt_20": 0.432,
+          "pct_white_clip_ge_250": 0.0,
+          "pct_pure_white_rgb255": 0.0
+        }
+      },
+      {
+        "path": "renders/fusion360/3dp/dfm/03_section_top_m3_inserts.png",
+        "exists": true,
+        "size_bytes": 219997,
+        "gt_10kb": true,
+        "actual_dimensions_px": "1600x1000",
+        "pixel_stats": {
+          "mean_luminance": 79.09,
+          "pct_pure_black": 3.104,
+          "pct_lum_lt_10": 4.028,
+          "pct_lum_lt_20": 13.608,
+          "pct_white_clip_ge_250": 0.0,
+          "pct_pure_white_rgb255": 0.0
+        }
+      },
+      {
+        "path": "renders/fusion360/3dp/dfm/04_section_bottom_udb_m2_inserts.png",
+        "exists": true,
+        "size_bytes": 141024,
+        "gt_10kb": true,
+        "actual_dimensions_px": "1600x1000",
+        "pixel_stats": {
+          "mean_luminance": 92.29,
+          "pct_pure_black": 4.459,
+          "pct_lum_lt_10": 5.38,
+          "pct_lum_lt_20": 9.876,
+          "pct_white_clip_ge_250": 0.0,
+          "pct_pure_white_rgb255": 0.0
+        }
+      },
+      {
+        "path": "renders/fusion360/3dp/dfm/05_section_bottom_m3_bhcs_relief.png",
+        "exists": true,
+        "size_bytes": 109715,
+        "gt_10kb": true,
+        "actual_dimensions_px": "1600x1000",
+        "pixel_stats": {
+          "mean_luminance": 93.43,
+          "pct_pure_black": 4.397,
+          "pct_lum_lt_10": 5.043,
+          "pct_lum_lt_20": 13.83,
+          "pct_white_clip_ge_250": 0.0,
+          "pct_pure_white_rgb255": 0.0
+        }
+      },
+      {
+        "path": "renders/fusion360/3dp/01_hero_iso.png",
+        "exists": true,
+        "size_bytes": 236972,
+        "gt_10kb": true,
+        "actual_dimensions_px": "1600x1000",
+        "pixel_stats": {
+          "mean_luminance": 48.53,
+          "pct_pure_black": 0.0,
+          "pct_lum_lt_10": 0.267,
+          "pct_lum_lt_20": 5.895,
+          "pct_white_clip_ge_250": 0.0,
+          "pct_pure_white_rgb255": 0.0
+        }
+      },
+      {
+        "path": "renders/fusion360/3dp/02_bottom_iso.png",
+        "exists": true,
+        "size_bytes": 57471,
+        "gt_10kb": true,
+        "actual_dimensions_px": "1600x1000",
+        "pixel_stats": {
+          "mean_luminance": 45.05,
+          "pct_pure_black": 0.0,
+          "pct_lum_lt_10": 9.173,
+          "pct_lum_lt_20": 10.327,
+          "pct_white_clip_ge_250": 0.0,
+          "pct_pure_white_rgb255": 0.0
+        }
+      },
+      {
+        "path": "renders/fusion360/3dp/03_side_profile.png",
+        "exists": true,
+        "size_bytes": 15557,
+        "gt_10kb": true,
+        "actual_dimensions_px": "1600x1000",
+        "pixel_stats": {
+          "mean_luminance": 47.46,
+          "pct_pure_black": 0.0,
+          "pct_lum_lt_10": 0.018,
+          "pct_lum_lt_20": 5.218,
+          "pct_white_clip_ge_250": 0.0,
+          "pct_pure_white_rgb255": 0.0
+        }
+      },
+      {
+        "path": "renders/fusion360/3dp/04_rear_usb_bay.png",
+        "exists": true,
+        "size_bytes": 38587,
+        "gt_10kb": true,
+        "actual_dimensions_px": "1600x1000",
+        "pixel_stats": {
+          "mean_luminance": 43.31,
+          "pct_pure_black": 0.021,
+          "pct_lum_lt_10": 0.104,
+          "pct_lum_lt_20": 15.498,
+          "pct_white_clip_ge_250": 0.0,
+          "pct_pure_white_rgb255": 0.0
+        }
+      },
+      {
+        "path": "renders/fusion360/3dp/05_top_plan.png",
+        "exists": true,
+        "size_bytes": 141563,
+        "gt_10kb": true,
+        "actual_dimensions_px": "1600x1000",
+        "pixel_stats": {
+          "mean_luminance": 51.43,
+          "pct_pure_black": 0.005,
+          "pct_lum_lt_10": 0.011,
+          "pct_lum_lt_20": 15.549,
+          "pct_white_clip_ge_250": 0.0,
+          "pct_pure_white_rgb255": 0.0
+        }
+      },
+      {
+        "path": "renders/fusion360/3dp/06_inserts_closeup.png",
+        "exists": true,
+        "size_bytes": 42400,
+        "gt_10kb": true,
+        "actual_dimensions_px": "1600x1000",
+        "pixel_stats": {
+          "mean_luminance": 48.22,
+          "pct_pure_black": 0.0,
+          "pct_lum_lt_10": 0.002,
+          "pct_lum_lt_20": 0.186,
+          "pct_white_clip_ge_250": 0.0,
+          "pct_pure_white_rgb255": 0.0
+        }
+      },
+      {
+        "path": "renders/fusion360/3dp/01_hero_iso_raytraced.png",
+        "exists": true,
+        "size_bytes": 202284,
+        "gt_10kb": true,
+        "actual_dimensions_px": "1681x800",
+        "pixel_stats": {
+          "mean_luminance": 114.18,
+          "pct_pure_black": 1.385,
+          "pct_lum_lt_10": 4.664,
+          "pct_lum_lt_20": 5.922,
+          "pct_white_clip_ge_250": 0.408,
+          "pct_pure_white_rgb255": 0.035
+        }
+      },
+      {
+        "path": "renders/fusion360/3dp/02_bottom_iso_raytraced.png",
+        "exists": true,
+        "size_bytes": 135831,
+        "gt_10kb": true,
+        "actual_dimensions_px": "1681x800",
+        "pixel_stats": {
+          "mean_luminance": 151.18,
+          "pct_pure_black": 0.006,
+          "pct_lum_lt_10": 0.05,
+          "pct_lum_lt_20": 0.597,
+          "pct_white_clip_ge_250": 0.0,
+          "pct_pure_white_rgb255": 0.0
+        }
+      },
+      {
+        "path": "renders/fusion360/3dp/04_rear_usb_bay_raytraced.png",
+        "exists": true,
+        "size_bytes": 159408,
+        "gt_10kb": true,
+        "actual_dimensions_px": "1681x800",
+        "pixel_stats": {
+          "mean_luminance": 123.82,
+          "pct_pure_black": 0.049,
+          "pct_lum_lt_10": 0.126,
+          "pct_lum_lt_20": 0.678,
+          "pct_white_clip_ge_250": 0.0,
+          "pct_pure_white_rgb255": 0.0
+        }
+      }
+    ],
+    "all_pngs_gt_10kb": true,
+    "f3d_archive": {
+      "path": "renders/fusion360/3dp/misc60_3dp_studio.f3d",
+      "exists": true,
+      "size_bytes": 2173096
+    }
+  }
+}

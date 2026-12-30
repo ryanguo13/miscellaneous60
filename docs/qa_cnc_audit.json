@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "misc60_fusion360_cnc_visual_and_engineering_qa",
+  "auditor": "CNC Polished QA Verifier (post-polish read-only disk verification)",
+  "post_polish_verified": true,
+  "audited_sources": [
+    "docs/fusion360_cnc_report.json",
+    "docs/cadquery_baseline_for_fusion.json",
+    "renders/fusion360/cnc/misc60_cnc_studio.f3d",
+    "renders/fusion360/cnc/*.png (8 files)",
+    "renders/fusion360/cnc/dfm/*.png (6 files)"
+  ],
+  "timestamp_utc": "2026-12-30T03:37:00Z",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "summary": "Post-polish verification confirms all engineering, B-Rep, cross-kernel, kit-mass, interference, CAM WCS orientation, billet-economics, document-safety, .f3d archive, and PNG IHDR dimension checks PASS. Compared to pre-polish: (1) Setup2_TopCase_Cavity and Setup3_BottomCase_Cavity are FIXED with wcs_orientation_flipZ=true and wcs_z_axis=[0,0,-1], while Setup4 remains 7.5003 deg indexed; (2) kit_mass_verification.note now accurately cites Fusion brass density 8.49 g/cm^3; (3) all 14 PNG IHDR dimensions match fusion360_cnc_report.json (shaded/DFM 1600x1000, raytraced 1681x800); (4) Fusion layout grid and origin axes are completely eliminated from all 14 PNGs; (5) dfm/05_min_radius_cases.png cleanly isolates bottom_case with isSharpEdgesShown=false so curved fillets read clearly; and (6) 01_hero_iso_raytraced.png near-white clipping dropped from 14.95% to 0.230% (RGB>=253) / 0.530% (RGB>=250). Status remains PASS_WITH_WARNINGS due to two residual visual defects plus one minor report-byte drift: (a) 01_hero_iso_raytraced.png still floats above a stark diagonal dark/grey studio background edge and shows an intruding white-beveled softbox light panel in the bottom-right corner (100.0% of all RGB>=250 pixels), (b) stray white-outlined black linear viewport artifacts with rounded ends persist in dfm/03, dfm/04, and dfm/05 (plus thin inner-lip lines in dfm/01 and dfm/02; dfm/06 heavy corner artifact is gone), and (c) 04_rear_usb_bay_raytraced.png flushed on disk ~77.7 s after fusion360_cnc_report.json was written (279182 bytes vs reported 273860 bytes, mean_luma 100.13 vs 98.03, still valid 1681x800 CNC macro).",
+  "f3d_archive_bytes": 2053951,
+  "f3d_archive_metadata": {
+    "path": "renders/fusion360/cnc/misc60_cnc_studio.f3d",
+    "exists": true,
+    "size_bytes": 2053951,
+    "report_size_bytes": 2053951,
+    "artifact_verification_size_bytes": 2053951,
+    "matches_report": true,
+    "size_mib": 1.9588,
+    "size_mb_decimal": 2.054,
+    "under_15mb_github_limit": true
+  },
+  "numeric_checks": {
+    "solid_count": {
+      "expected": 17,
+      "actual": 17,
+      "status": "PASS",
+      "notes": "Breakdown matches baseline: top_case=1, bottom_case=1, plate=1, udb_c3_mounted=9, waffling60_envelope=5."
+    },
+    "all_solids_valid": {
+      "expected": true,
+      "actual": true,
+      "status": "PASS",
+      "notes": "Independently verified all 17 body entries have isSolid=true and isValid=true."
+    },
+    "document_safety_pre_existing_docs_intact": {
+      "expected": true,
+      "actual": true,
+      "status": "PASS",
+      "notes": "pre_existing_count=1 ('Untitled', isModified=true, isSaved=false), imported_doc_closed=true, close_error=null, post_existing_count=1, pre_existing_docs_intact=true, independent_post_ping_docs count=1 ('Untitled')."
+    },
+    "viewport_grid_control": {
+      "expected": "layout grid disabled during capture",
+      "actual_original_on": false,
+      "disable_success": true,
+      "restore_success": true,
+      "status": "PASS",
+      "notes": "ViewLayoutGridOnCommand was already false; visually confirmed zero layout grid lines and zero origin axes across all 14 PNGs."
+    },
+    "cross_kernel_max_abs_delta_volume_pct": {
+      "expected": "< 0.05%",
+      "actual_pct": 0.000998,
+      "status": "PASS",
+      "notes": "Reported max_abs_delta_volume_pct=0.000998% (tolerance 0.5%), cross_kernel_pass=true, flags=[]. Total volume sum=577.377763 cm^3 (reported 577.377764 cm^3)."
+    },
+    "cross_kernel_max_abs_delta_bbox_mm": {
+      "expected": "<= 0.01 mm",
+      "actual_mm": 0.0,
+      "status": "PASS",
+      "notes": "Overall and part/group max_abs_delta_bbox_mm=0.0 mm."
+    },
+    "kit_mass_al6061_t6_g": {
+      "expected_g": 1331.4355,
+      "actual_g": 1331.4354,
+      "delta_g": -0.0001,
+      "status": "PASS",
+      "notes": "Recomputed from Fusion volumes at 2.70 g/cm^3: (132.621004 + 337.978321 + 22.524884) * 2.70 = 1331.4354 g; shells only = 1270.6182 g."
+    },
+    "kit_mass_al_shells_brass_plate_847_g": {
+      "expected_g": 1461.4041,
+      "actual_g": 1461.4039,
+      "delta_g": -0.0002,
+      "status": "PASS",
+      "notes": "Exact 2.70 g/cm^3 shells + 8.47 g/cm^3 brass plate comparison."
+    },
+    "kit_mass_al_shells_brass_plate_849_g": {
+      "expected_g": 1461.8544,
+      "actual_native_3part_g": 1461.8545,
+      "plate_fusion_density_g_cm3": 8.49,
+      "note_cites_849_g_cm3": true,
+      "status": "PASS",
+      "notes": "FIXED: kit_mass_verification.note now reads: 'Fusion built-in Aluminum 6061 (2.70 g/cm^3) and Brass (8.49 g/cm^3) densities tracked alongside exact 2.70 / 8.47 g/cm^3 reference densities.'"
+    },
+    "total_fusion_mass_all_17_bodies_g": {
+      "reported_g": 1560.558,
+      "recomputed_sum_g": 1560.5582,
+      "status": "PASS",
+      "notes": "Matches within rounding (0.0002 g)."
+    },
+    "interference_run_a_cross_part": {
+      "expected_pairs": 0,
+      "actual_pairs": 0,
+      "expected_mm3": 0.0,
+      "actual_mm3": 0.0,
+      "status": "PASS",
+      "notes": "Zero cross-part volumetric interferences across top_case, bottom_case, plate, and udb_c3_mounted."
+    },
+    "interference_run_a_internal_waffling60": {
+      "actual_pairs": 4,
+      "reported_total_mm3": 164.8925,
+      "status": "PASS",
+      "notes": "All 4 volumetric pairs remain strictly internal to waffling60_envelope keepout proxy boxes."
+    },
+    "interference_run_b_coincident_contacts": {
+      "actual_total_pairs": 10,
+      "actual_volumetric_pairs": 4,
+      "actual_coincident_pairs": 6,
+      "status": "PASS",
+      "notes": "6 flush zero-volume contacts plus 4 internal waffling60 keepout overlaps."
+    },
+    "cam_setups_presence_and_orientation": {
+      "expected_count": 4,
+      "actual_count": 4,
+      "setups": [
+        "Setup1_TopCase_Exterior (modelOrientation, flipZ expr='false' val=false, wcs_z_axis=[0.0, 0.0, 1.0], det=1.0)",
+        "Setup2_TopCase_Cavity (axesZX, flipZ expr='true' val=true, wcs_z_axis=[-0.0, -0.0, -1.0], det=1.0)",
+        "Setup3_BottomCase_Cavity (axesZX, flipZ expr='true' val=true, wcs_z_axis=[-0.0, -0.0, -1.0], det=1.0)",
+        "Setup4_BottomCase_USB_7p5deg (axesZX, flipZ expr='false' val=false, wcs_z_axis=[0.0, 0.99144, -0.13053], det=0.999991, tilt=7.5003 deg)"
+      ],
+      "setup2_flipz_verified": true,
+      "setup3_flipz_verified": true,
+      "setup4_angle_check": {
+        "expected_deg": 7.5,
+        "actual_deg": 7.5003,
+        "orthonormal_det": 0.999991,
+        "status": "PASS"
+      },
+      "status": "PASS",
+      "notes": "FIXED: Both Setup2_TopCase_Cavity and Setup3_BottomCase_Cavity now use axesZX with wcs_orientation_flipZ expression='true', value_mm_or_raw=true, and flipped wcs_z_axis=[-0.0, -0.0, -1.0]. Setup4_BottomCase_USB_7p5deg remains accurately indexed at 7.5003 deg."
+    },
+    "cam_billet_economics_recomputation": {
+      "status": "PASS",
+      "notes": "Recomputed billet_volume_cm3, billet_mass_g, material_removal_pct, and buy_to_fly_ratio for top_case, bottom_case, and plate; max rounding residual is 0.004 percentage points on removal_pct and 0.0002 on buy_to_fly_ratio."
+    },
+    "png_ihdr_dimensions_match_report": {
+      "total_pngs": 14,
+      "dimension_mismatches": 0,
+      "size_bytes_mismatches": 1,
+      "status": "WARN",
+      "notes": "All 14 actual PNG IHDR dimensions match fusion360_cnc_report.json actual_dimensions_px and resolution fields (5 shaded + 6 DFM = 1600x1000; 3 raytraced = 1681x800). Minor metadata nit: raytraced requested_resolution still reads '1280x800' while rendering_width_requested=1681/height=800. Byte-size mismatch on 1 file: 04_rear_usb_bay_raytraced.png was 273860 bytes (matching report) at initial listing and flushed on disk at 2026-12-30T03:36:28.5117973Z (77.7 s after report write at 03:35:10.8303947Z) to 279182 bytes (still valid 1681x800 CNC rear USB bay macro)."
+    },
+    "raytraced_pixel_stats": {
+      "clipping_target_pct": "< 2.0%",
+      "prior_hero_ge_253_pct": 14.95,
+      "status": "PASS_WITH_WARNING",
+      "images": {
+        "01_hero_iso_raytraced.png": {
+          "dimensions_px": "1681x800",
+          "total_pixels": 1344800,
+          "size_bytes_disk": 336330,
+          "rgb_ge_253_count": 3089,
+          "rgb_ge_253_pct": 0.23,
+          "rgb_ge_250_count": 7128,
+          "rgb_ge_250_pct": 0.53,
+          "rgb_eq_255_count": 197,
+          "rgb_eq_255_pct": 0.015,
+          "rgb_le_2_pct": 4.001,
+          "rgb_le_5_pct": 4.807,
+          "rgb_le_10_pct": 7.526,
+          "mean_luma_bt709": 119.07,
+          "bottom_right_corner_share_of_ge_250_pct": 100.0,
+          "matches_report": true,
+          "notes": "Clipping dropped from 14.95% to 0.230% (RGB>=253) / 0.530% (RGB>=250), passing <2%. However, 100.0% of all RGB>=250 pixels (7128/7128) belong to an intruding white softbox panel in the bottom-right corner (x>=85%, y>=65%)."
+        },
+        "02_bottom_iso_raytraced.png": {
+          "dimensions_px": "1681x800",
+          "total_pixels": 1344800,
+          "size_bytes_disk": 315708,
+          "rgb_ge_253_count": 0,
+          "rgb_ge_253_pct": 0.0,
+          "rgb_ge_250_count": 0,
+          "rgb_ge_250_pct": 0.0,
+          "rgb_eq_255_count": 0,
+          "rgb_eq_255_pct": 0.0,
+          "rgb_le_2_pct": 0.122,
+          "rgb_le_5_pct": 0.153,
+          "rgb_le_10_pct": 0.185,
+          "mean_luma_bt709": 137.72,
+          "matches_report": true
+        },
+        "04_rear_usb_bay_raytraced.png": {
+          "dimensions_px": "1681x800",
+          "total_pixels": 1344800,
+          "size_bytes_disk": 279182,
+          "size_bytes_report": 273860,
+          "rgb_ge_253_count": 0,
+          "rgb_ge_253_pct": 0.0,
+          "rgb_ge_250_count": 0,
+          "rgb_ge_250_pct": 0.0,
+          "rgb_eq_255_count": 0,
+          "rgb_eq_255_pct": 0.0,
+          "rgb_le_2_pct": 0.139,
+          "rgb_le_5_pct": 0.206,
+          "rgb_le_10_pct": 0.307,
+          "mean_luma_bt709": 100.13,
+          "report_mean_luma": 98.03,
+          "matches_report": false,
+          "notes": "File updated on disk at 2026-12-30T03:36:28.5117973Z after report JSON write; visually confirmed it remains the crisp CNC rear USB-C bay render with zero white clipping."
+        }
+      }
+    }
+  },
+  "image_audits": [
+    {
+      "path": "renders/fusion360/cnc/01_hero_iso.png",
+      "size_bytes": 231378,
+      "dimensions_px": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "status": "PASS",
+      "notes": "Clean post-polish capture. Layout grid and origin axes are completely gone. Silver anodized bevels, dark slate bottom rim, WKL blockers, and brass plate read cleanly with no clutter (mean luma 53.92, brass slightly dark but legible).",
+      "needs_rerender": false
+    },
+    {
+      "path": "renders/fusion360/cnc/02_bottom_iso.png",
+      "size_bytes": 95195,
+      "dimensions_px": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "status": "PASS",
+      "notes": "Clean post-polish capture. Layout grid and axes are completely gone; soft shadow beneath the 7.5 deg wedge reads nicely. USB-C bay, stainless shell, M3 counterbores, and foot recesses are visible; dark slate underside remains dark (mean luma 48.93) against the dark viewport background, but geometry is legible.",
+      "needs_rerender": false
+    },
+    {
+      "path": "renders/fusion360/cnc/03_side_profile.png",
+      "size_bytes": 23820,
+      "dimensions_px": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "status": "PASS",
+      "notes": "Spotless orthographic side profile with zero layout grid or axes. Clean 5 mm x 45 deg front bevel, seam line, and 7.5 deg wedge rising to rear ridge. Lower wedge face is dark against the dark viewport background, but full silhouette is crisp.",
+      "needs_rerender": false
+    },
+    {
+      "path": "renders/fusion360/cnc/04_rear_usb_bay.png",
+      "size_bytes": 92209,
+      "dimensions_px": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "status": "PASS",
+      "notes": "Clean rear closeup centered on the trapezoidal USB-C bay with zero grid or axis clutter. Stainless USB-C shell and uniform obround slot clearance read cleanly.",
+      "needs_rerender": false
+    },
+    {
+      "path": "renders/fusion360/cnc/05_top_plan.png",
+      "size_bytes": 75558,
+      "dimensions_px": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "status": "PASS",
+      "notes": "Spotless orthographic top plan with generous margins, zero grid/axes, symmetric WKL blockers, crisp R10 front corners, and clear brass plate cutouts.",
+      "needs_rerender": false
+    },
+    {
+      "path": "renders/fusion360/cnc/01_hero_iso_raytraced.png",
+      "size_bytes": 336330,
+      "dimensions_px": "1681x800",
+      "reported_resolution": "1681x800",
+      "status": "WARN",
+      "notes": "Near-white clipping dropped dramatically from 14.95% to 0.230% (RGB>=253) / 0.530% (RGB>=250), and the anodized silver bevel + warm gold brass look sharp. However, the Soft Light HDRI environment is poorly framed: a white rectangular softbox light panel with a black frame intrudes into the bottom-right corner (100.0% of all RGB>=250 pixels), a harsh diagonal dark-to-light studio/horizon band crosses directly behind the keyboard, and the keyboard appears to float without a grounded matte contact shadow underneath it.",
+      "needs_rerender": true
+    },
+    {
+      "path": "renders/fusion360/cnc/02_bottom_iso_raytraced.png",
+      "size_bytes": 315708,
+      "dimensions_px": "1681x800",
+      "reported_resolution": "1681x800",
+      "status": "PASS",
+      "notes": "Excellent Soft Light matte-shadow render: 0.000% white clipping, 0.122% near-black (<=2), smooth noise-free gradient background, grounded soft matte shadow, crisp silver/slate contrast, and clearly legible USB-C bay, stainless shell, M3 counterbores, and foot recesses.",
+      "needs_rerender": false
+    },
+    {
+      "path": "renders/fusion360/cnc/04_rear_usb_bay_raytraced.png",
+      "size_bytes": 279182,
+      "dimensions_px": "1681x800",
+      "reported_resolution": "1681x800",
+      "status": "PASS",
+      "notes": "Clean, noise-free macro closeup (0.000% white clipping, 0.139% near-black <=2, mean luma 100.13) with soft matte backdrop, crisp seam contrast, flanking M3 counterbores, and bright stainless USB-C shell centered in the obround slot. Note: disk file updated from 273860 B to 279182 B ~77.7 s after report JSON write.",
+      "needs_rerender": false
+    },
+    {
+      "path": "renders/fusion360/cnc/dfm/01_section_centerline_yz.png",
+      "size_bytes": 159632,
+      "dimensions_px": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "status": "PASS",
+      "notes": "Major improvement: layout grid and moire are completely gone. Hatched cyan top_case, lavender bottom_case, gold plate ribs, orange waffling60 envelope, rear udb_c3 daughterboard, USB-C bay, and M2.5 blind tap are razor clear. Minor note: a very thin white/black edge line appears along the inner front top lip beside the WKL blocker.",
+      "needs_rerender": false
+    },
+    {
+      "path": "renders/fusion360/cnc/dfm/02_section_wkl_tab_xz.png",
+      "size_bytes": 258774,
+      "dimensions_px": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "status": "PASS",
+      "notes": "Clean close-up XZ cut with zero layout grid: hatched cyan top_case, lavender bottom_case, recessed brass plate tab under M2.5 blind tap hole, and M3 counterbores/thru-holes are completely legible. Minor note: thin white/grey dashed edge line along the front inner lip left of the WKL blocker.",
+      "needs_rerender": false
+    },
+    {
+      "path": "renders/fusion360/cnc/dfm/03_accessibility_top_cavity.png",
+      "size_bytes": 54772,
+      "dimensions_px": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "status": "WARN",
+      "notes": "Layout grid is gone and solid green confirms 100% -Z vertical 3-axis tool accessibility (zero red undercuts). However, the stray white-outlined black horizontal linear artifact with rounded ends is STILL present across the front lower rim of the cavity.",
+      "needs_rerender": true
+    },
+    {
+      "path": "renders/fusion360/cnc/dfm/04_accessibility_bottom_cavity.png",
+      "size_bytes": 98941,
+      "dimensions_px": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "status": "WARN",
+      "notes": "Layout grid is gone and the red vertical wall inside the rear USB-C pocket clearly highlights the +Z vertical undercut requiring Setup4_BottomCase_USB_7p5deg. However, the stray white-outlined black linear artifact with rounded ends is STILL present behind/along the rear exterior edge.",
+      "needs_rerender": true
+    },
+    {
+      "path": "renders/fusion360/cnc/dfm/05_min_radius_cases.png",
+      "size_bytes": 103699,
+      "dimensions_px": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "status": "WARN",
+      "notes": "Huge readability win: sharp-edge red wireframe is completely gone (isSharpEdgesShown=false), layout grid is gone, and bottom_case is cleanly isolated so green/red curved-radius bottlenecks read effortlessly (green at inner rear corners and M3 bores, red at sub-R0.8 mm USB pocket inner corners and M2 standoff bores). However, a long stray white-outlined black linear artifact with rounded ends runs parallel to X across the interior cavity floor.",
+      "needs_rerender": true
+    },
+    {
+      "path": "renders/fusion360/cnc/dfm/06_zebra_top_bevel.png",
+      "size_bytes": 331020,
+      "dimensions_px": "1600x1000",
+      "reported_resolution": "1600x1000",
+      "status": "PASS",
+      "notes": "Clean post-polish closeup! Heavy layout grid and the prior stray linear artifact across the front-right corner bevel are completely gone. High-quality zebra stripes cleanly verify tangent transitions across the 5 mm x 45 deg chamfers, R10.0 mm corner cone, and right WKL blocker (only faint normal edge aliasing on the inner front lip left of the WKL blocker).",
+      "needs_rerender": false
+    }
+  ],
+  "rerender_recommendations": [
+    {
+      "images": [
+        "01_hero_iso_raytraced.png"
+      ],
+      "priority": "high",
+      "action": "Keep Soft Light / matte shadow (ground reflections off), but rotate the HDRI environment (environmentRotation / background = solid neutral light grey #D8DCE2 instead of raw HDRI dome) to eliminate the intruding white softbox panel in the bottom-right corner and the diagonal dark/light background seam, and confirm camera/ground-plane height so the keyboard casts a tight grounded contact shadow like 02_bottom_iso_raytraced.png."
+    },
+    {
+      "images": [
+        "dfm/03_accessibility_top_cavity.png",
+        "dfm/04_accessibility_bottom_cavity.png",
+        "dfm/05_min_radius_cases.png"
+      ],
+      "priority": "medium",
+      "action": "Diagnose and suppress the persistent capsule-capped white-outlined black linear viewport overlay (parallel to X, ~200+ mm length) appearing during DFM analysis captures — check activeSelections, origin/sketch visibility, construction geometry, or section-analysis plane remnant before calling saveAsImageFile()."
+    },
+    {
+      "images": [
+        "04_rear_usb_bay_raytraced.png"
+      ],
+      "priority": "low",
+      "action": "Re-sync report JSON size_bytes (279182 vs 273860) and mean_luma (100.13 vs 98.03) — or wait briefly / stop local render worker cleanly before recording artifact hashes so no post-report frame flush occurs. Optionally update raytraced requested_resolution label from '1280x800' to match actual '1681x800'."
+    }
+  ]
+}
